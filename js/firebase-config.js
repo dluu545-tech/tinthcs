@@ -20,14 +20,13 @@
   'use strict';
 
   const firebaseConfig = {
-    apiKey: "AIzaSyCff1nnmUBKONN8JnzoWuitvIi3ewM1oi4",
-    authDomain: "data-ic3.firebaseapp.com",
-    databaseURL: "https://data-ic3-default-rtdb.firebaseio.com",
-    projectId: "data-ic3",
-    storageBucket: "data-ic3.firebasestorage.app",
-    messagingSenderId: "1087430420781",
-    appId: "1:1087430420781:web:d126581d25aaf6d853cba4",
-    measurementId: "G-2EMBPZXCX1"
+    apiKey: "AIzaSyBA_tDHHC24PJwHVxklK7wCLEmTm3GNHQg",
+    authDomain: "tinthcs.firebaseapp.com",
+    projectId: "tinthcs",
+    storageBucket: "tinthcs.firebasestorage.app",
+    messagingSenderId: "343400121503",
+    appId: "1:343400121503:web:43eadb88600d082e558eaa",
+    measurementId: "G-S1GT63M7Y7"
   };
 
   if (!window.firebase) {
