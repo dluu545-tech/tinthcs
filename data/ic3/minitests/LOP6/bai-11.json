@@ -1,0 +1,192 @@
+[
+    {
+        "question": "Định dạng văn bản là gì?",
+        "type": "single",
+        "options": [
+            "Thay đổi kiểu dáng, bố cục của các thành phần trong văn bản để văn bản đẹp, rõ ràng và dễ đọc hơn.",
+            "Sửa lỗi chính tả và viết lại toàn bộ nội dung câu chuyện.",
+            "Xóa toàn bộ hình ảnh có trong tài liệu.",
+            "Đổi tên tệp tin trong thư mục."
+        ],
+        "correct": [
+            "Thay đổi kiểu dáng, bố cục của các thành phần trong văn bản để văn bản đẹp, rõ ràng và dễ đọc hơn."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__b11__q1",
+        "explanation": "Định dạng văn bản gồm định dạng kí tự, định dạng đoạn văn bản và định dạng trang."
+    },
+    {
+        "question": "Định dạng kí tự bao gồm các thuộc tính cơ bản nào?",
+        "type": "single",
+        "options": [
+            "Phông chữ, cỡ chữ, kiểu chữ (đậm, nghiêng, gạch chân) và màu chữ.",
+            "Căn lề đoạn văn và khoảng cách giữa các đoạn.",
+            "Hướng trang giấy và kích thước lề trang.",
+            "Đánh số trang ở chân trang."
+        ],
+        "correct": [
+            "Phông chữ, cỡ chữ, kiểu chữ (đậm, nghiêng, gạch chân) và màu chữ."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__b11__q2",
+        "explanation": "Các lệnh định dạng kí tự nằm trong nhóm lệnh Font trên thẻ Home của phần mềm soạn thảo."
+    },
+    {
+        "question": "Trong phần mềm soạn thảo văn bản Microsoft Word, tổ hợp phím nào dùng để định dạng chữ in đậm?",
+        "type": "single",
+        "options": [
+            "Ctrl + B",
+            "Ctrl + I",
+            "Ctrl + U",
+            "Ctrl + E"
+        ],
+        "correct": [
+            "Ctrl + B"
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__b11__q3",
+        "explanation": "Ctrl + B (Bold: in đậm), Ctrl + I (Italic: in nghiêng), Ctrl + U (Underline: gạch chân)."
+    },
+    {
+        "question": "Để căn thẳng lề hai bên (căn đều) cho một đoạn văn bản, em chọn nút lệnh nào trong nhóm Paragraph?",
+        "type": "single",
+        "options": [
+            "Justify (Ctrl + J).",
+            "Align Left (Ctrl + L).",
+            "Center (Ctrl + E).",
+            "Align Right (Ctrl + R)."
+        ],
+        "correct": [
+            "Justify (Ctrl + J)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__b11__q4",
+        "explanation": "Justify căn thẳng cả lề trái và lề phải của đoạn văn bản, thường dùng cho nội dung chính."
+    },
+    {
+        "question": "Tiêu đề của một văn bản (ví dụ: 'ĐƠN XIN NGHỈ HỌC' hoặc tên bài thơ) thường được căn lề theo kiểu nào?",
+        "type": "single",
+        "options": [
+            "Căn giữa (Center).",
+            "Căn thẳng lề phải.",
+            "Thụt lề dòng cuối.",
+            "Xếp dọc theo lề trái."
+        ],
+        "correct": [
+            "Căn giữa (Center)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__b11__q5",
+        "explanation": "Tiêu đề văn bản thường được căn giữa, in đậm và cỡ chữ lớn hơn nội dung để làm nổi bật."
+    },
+    {
+        "question": "Định dạng trang văn bản bao gồm những thiết lập nào?",
+        "type": "single",
+        "options": [
+            "Chọn hướng trang (đứng hoặc ngang), khổ giấy và đặt kích thước lề trang (trên, dưới, trái, phải).",
+            "Chọn màu chữ và kiểu chữ nghiêng.",
+            "Tăng giảm khoảng cách giữa hai từ.",
+            "Chèn thêm bảng biểu vào văn bản."
+        ],
+        "correct": [
+            "Chọn hướng trang (đứng hoặc ngang), khổ giấy và đặt kích thước lề trang (trên, dưới, trái, phải)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__b11__q6",
+        "explanation": "Định dạng trang áp dụng cho toàn bộ các trang của văn bản (thường thiết lập trong thẻ Layout / Page Layout)."
+    },
+    {
+        "question": "Hai hướng trang giấy cơ bản trong phần mềm soạn thảo văn bản là gì?",
+        "type": "single",
+        "options": [
+            "Trang đứng (Portrait) và trang ngang (Landscape).",
+            "Trang vuông và trang tròn.",
+            "Trang trên và trang dưới.",
+            "Trang chẵn và trang lẻ."
+        ],
+        "correct": [
+            "Trang đứng (Portrait) và trang ngang (Landscape)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__b11__q7",
+        "explanation": "Portrait là hướng trang thẳng đứng; Landscape là hướng trang nằm ngang."
+    },
+    {
+        "question": "Trước khi thực hiện định dạng cho một cụm từ hoặc đoạn văn bản đã có sẵn, thao tác đầu tiên em cần làm là gì?",
+        "type": "single",
+        "options": [
+            "Chọn (bôi đen) phần văn bản cần định dạng.",
+            "Lưu tệp và đóng phần mềm.",
+            "Nhấn phím Delete.",
+            "Đổi hướng trang giấy."
+        ],
+        "correct": [
+            "Chọn (bôi đen) phần văn bản cần định dạng."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__b11__q8",
+        "explanation": "Cần chọn đối tượng văn bản trước để phần mềm biết vùng nào cần áp dụng định dạng."
+    },
+    {
+        "question": "Khi trích dẫn một đoạn văn bản hoặc tài liệu từ Internet vào bài viết của mình, em cần tuân thủ quy tắc nào?",
+        "type": "single",
+        "options": [
+            "Ghi rõ nguồn trích dẫn, tên tác giả và tôn trọng bản quyền tài liệu.",
+            "Tự nhận mình là tác giả của đoạn văn bản đó.",
+            "Không bao giờ được trích dẫn bất kì tài liệu nào.",
+            "Xóa tên tác giả gốc."
+        ],
+        "correct": [
+            "Ghi rõ nguồn trích dẫn, tên tác giả và tôn trọng bản quyền tài liệu."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__b11__q9",
+        "explanation": "Trích dẫn rõ nguồn thể hiện sự trung thực học thuật và tôn trọng quyền tác giả."
+    },
+    {
+        "question": "Tính năng tự động gạch chân đỏ/xanh dưới các từ viết sai chính tả hoặc ngữ pháp trong phần mềm soạn thảo ứng dụng công nghệ gì?",
+        "type": "single",
+        "options": [
+            "Công nghệ xử lí ngôn ngữ và Trí tuệ nhân tạo (AI) kiểm tra chính tả tự động.",
+            "Công nghệ nén dữ liệu hình ảnh.",
+            "Thiết bị quét mã vạch.",
+            "Phần mềm quản lí pin."
+        ],
+        "correct": [
+            "Công nghệ xử lí ngôn ngữ và Trí tuệ nhân tạo (AI) kiểm tra chính tả tự động."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__b11__q10",
+        "explanation": "Công cụ kiểm tra chính tả tự động hỗ trợ phát hiện lỗi gõ từ, nhưng người viết vẫn là người quyết định nội dung cuối cùng."
+    }
+]

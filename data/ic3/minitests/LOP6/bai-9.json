@@ -1,0 +1,192 @@
+[
+    {
+        "question": "Những nguy cơ và tác hại nào có thể xảy ra khi sử dụng Internet thiếu an toàn?",
+        "type": "single",
+        "options": [
+            "Lộ thông tin cá nhân, máy tính nhiễm virus/mã độc, bị lừa đảo/bắt nạt trên mạng, nghiện Internet.",
+            "Máy tính chạy nhanh hơn và tăng dung lượng ổ cứng.",
+            "Tự động giỏi tất cả các môn học.",
+            "Không bao giờ gặp phải tin giả."
+        ],
+        "correct": [
+            "Lộ thông tin cá nhân, máy tính nhiễm virus/mã độc, bị lừa đảo/bắt nạt trên mạng, nghiện Internet."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__b9__q1",
+        "explanation": "Internet tiềm ẩn 5 nguy cơ chính: lộ thông tin cá nhân, nhiễm mã độc, lừa đảo/bắt nạt, tin sai sự thật và nghiện mạng."
+    },
+    {
+        "question": "Thông tin cá nhân nào sau đây cần được giữ bí mật và không chia sẻ công khai trên mạng xã hội?",
+        "type": "single",
+        "options": [
+            "Số căn cước, mật khẩu tài khoản, địa chỉ nhà riêng, số điện thoại cá nhân.",
+            "Tên một cuốn sách hay em vừa đọc.",
+            "Màu sắc yêu thích của em.",
+            "Tên một loài hoa đẹp."
+        ],
+        "correct": [
+            "Số căn cước, mật khẩu tài khoản, địa chỉ nhà riêng, số điện thoại cá nhân."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__b9__q2",
+        "explanation": "Thông tin định danh và mật khẩu nếu bị lộ có thể bị kẻ xấu lợi dụng để chiếm đoạt tài khoản, lừa đảo."
+    },
+    {
+        "question": "Mật khẩu nào sau đây được đánh giá là mật khẩu mạnh và an toàn nhất?",
+        "type": "single",
+        "options": [
+            "Thcs@Lc2026#",
+            "12345678",
+            "nguyenvana",
+            "01012014"
+        ],
+        "correct": [
+            "Thcs@Lc2026#"
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__b9__q3",
+        "explanation": "Mật khẩu mạnh có độ dài từ 8 kí tự trở lên, kết hợp chữ hoa, chữ thường, chữ số và kí tự đặc biệt."
+    },
+    {
+        "question": "Khi nhận được một tin nhắn từ người lạ thông báo em trúng thưởng lớn và yêu cầu nhấp vào đường link lạ để nhập mật khẩu nhận quà, em nên làm gì?",
+        "type": "single",
+        "options": [
+            "Tuyệt đối không nhấp vào đường link, không cung cấp thông tin và báo cho bố mẹ hoặc thầy cô.",
+            "Nhấp ngay vào link và nhập mật khẩu để nhận thưởng.",
+            "Chuyển tiếp đường link đó cho tất cả bạn bè trong lớp.",
+            "Gửi ảnh chụp thẻ học sinh cho người lạ đó."
+        ],
+        "correct": [
+            "Tuyệt đối không nhấp vào đường link, không cung cấp thông tin và báo cho bố mẹ hoặc thầy cô."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__b9__q4",
+        "explanation": "Đây là chiêu trò lừa đảo đánh cắp tài khoản (phishing) rất phổ biến trên mạng."
+    },
+    {
+        "question": "Hành động nào giúp phòng tránh máy tính bị nhiễm virus và mã độc?",
+        "type": "single",
+        "options": [
+            "Không tải và cài đặt phần mềm không rõ nguồn gốc, luôn bật phần mềm diệt virus.",
+            "Tải mọi tệp đính kèm trong thư rác để mở xem.",
+            "Tắt hết các phần mềm bảo vệ trên máy tính.",
+            "Cắm USB lạ nhặt được vào máy tính và mở ngay các tệp thực thi."
+        ],
+        "correct": [
+            "Không tải và cài đặt phần mềm không rõ nguồn gốc, luôn bật phần mềm diệt virus."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__b9__q5",
+        "explanation": "Virus thường ẩn trong các phần mềm bẻ khóa, trò chơi không rõ nguồn gốc hoặc liên kết độc hại."
+    },
+    {
+        "question": "Nếu gặp tình huống bị đe dọa, bắt nạt hoặc quấy rối trên mạng Internet, học sinh nên xử lí như thế nào?",
+        "type": "single",
+        "options": [
+            "Lưu lại bằng chứng, chặn tài khoản kẻ xấu và chia sẻ ngay với bố mẹ, thầy cô để được hỗ trợ.",
+            "Im lặng chịu đựng một mình và làm theo yêu cầu của kẻ xấu.",
+            "Nhắn tin chửi bới, đe dọa lại kẻ xấu.",
+            "Cung cấp thêm địa chỉ nhà để hẹn gặp trực tiếp."
+        ],
+        "correct": [
+            "Lưu lại bằng chứng, chặn tài khoản kẻ xấu và chia sẻ ngay với bố mẹ, thầy cô để được hỗ trợ."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__b9__q6",
+        "explanation": "Sự hỗ trợ kịp thời của người lớn và nhà trường là cách bảo vệ an toàn hiệu quả nhất."
+    },
+    {
+        "question": "Phát biểu nào sau đây là SAI khi nói về thông tin trên Internet?",
+        "type": "single",
+        "options": [
+            "Mọi thông tin đăng tải trên Internet đều chính xác và đáng tin cậy tuyệt đối.",
+            "Trên Internet có nhiều thông tin sai sự thật chưa được kiểm duyệt.",
+            "Cần kiểm tra nguồn gốc thông tin trước khi tin và chia sẻ.",
+            "Chia sẻ thông tin bịa đặt gây hại cho người khác là vi phạm pháp luật."
+        ],
+        "correct": [
+            "Mọi thông tin đăng tải trên Internet đều chính xác và đáng tin cậy tuyệt đối."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__b9__q7",
+        "explanation": "Thông tin trên Internet rất đa dạng nhưng không phải nguồn nào cũng chính xác; người dùng cần sàng lọc."
+    },
+    {
+        "question": "Trước khi cài đặt một ứng dụng mới có tích hợp AI lên điện thoại hoặc máy tính, em cần lưu ý điều gì về quyền riêng tư?",
+        "type": "single",
+        "options": [
+            "Kiểm tra nguồn gốc nhà phát triển uy tín và xem ứng dụng có yêu cầu quyền truy cập dữ liệu cá nhân bất thường không.",
+            "Đồng ý cấp mọi quyền truy cập danh bạ, hình ảnh mà không cần đọc.",
+            "Nhập mật khẩu ngân hàng của bố mẹ vào ứng dụng.",
+            "Chia sẻ tài khoản cho nhiều người lạ dùng chung."
+        ],
+        "correct": [
+            "Kiểm tra nguồn gốc nhà phát triển uy tín và xem ứng dụng có yêu cầu quyền truy cập dữ liệu cá nhân bất thường không."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__b9__q8",
+        "explanation": "Kiểm tra tính minh bạch và quyền truy cập dữ liệu giúp bảo vệ thông tin cá nhân trên nền tảng số."
+    },
+    {
+        "question": "Việc làm nào được khuyến khích để sử dụng Internet lành mạnh và an toàn?",
+        "type": "single",
+        "options": [
+            "Sắp xếp thời gian sử dụng Internet hợp lí, ưu tiên tìm kiếm tài liệu học tập và giao tiếp văn minh.",
+            "Thức khuya chơi trò chơi trực tuyến suốt đêm.",
+            "Đăng ảnh riêng tư của bạn bè lên mạng khi chưa được đồng ý.",
+            "Tin theo mọi lời rủ rê của người mới quen qua mạng."
+        ],
+        "correct": [
+            "Sắp xếp thời gian sử dụng Internet hợp lí, ưu tiên tìm kiếm tài liệu học tập và giao tiếp văn minh."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__b9__q9",
+        "explanation": "Sử dụng Internet có kế hoạch, văn minh giúp phát huy lợi ích và tránh nghiện mạng."
+    },
+    {
+        "question": "Virus máy tính là gì?",
+        "type": "single",
+        "options": [
+            "Một loại chương trình máy tính có khả năng tự nhân bản và gây hại, làm mất dữ liệu hoặc rối loạn hoạt động máy tính.",
+            "Một loại vi khuẩn sinh học bám trên bàn phím.",
+            "Một bộ phận làm mát bên trong nguồn máy tính.",
+            "Một phần mềm giúp tăng tốc độ Internet."
+        ],
+        "correct": [
+            "Một loại chương trình máy tính có khả năng tự nhân bản và gây hại, làm mất dữ liệu hoặc rối loạn hoạt động máy tính."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__b9__q10",
+        "explanation": "Virus máy tính là phần mềm độc hại do con người viết ra nhằm phá hoại hoặc đánh cắp dữ liệu."
+    }
+]

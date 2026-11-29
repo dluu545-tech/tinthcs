@@ -1,0 +1,192 @@
+[
+    {
+        "question": "Để sản phẩm 'Sổ lưu niệm' của lớp thêm sinh động và trực quan, em có thể kết hợp những dạng thông tin nào vào trang văn bản?",
+        "type": "single",
+        "options": [
+            "Văn bản định dạng đẹp, hình ảnh kỉ niệm và bảng biểu danh sách thành viên.",
+            "Chỉ có duy nhất một dòng chữ đen trên nền trắng.",
+            "Chỉ có các con số nhị phân 0 và 1.",
+            "Chỉ có các công thức toán học."
+        ],
+        "correct": [
+            "Văn bản định dạng đẹp, hình ảnh kỉ niệm và bảng biểu danh sách thành viên."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__b14__q1",
+        "explanation": "Sổ lưu niệm kết hợp hài hòa văn bản, hình ảnh minh họa và bảng thông tin tạo nên sản phẩm số hấp dẫn."
+    },
+    {
+        "question": "Trong phần mềm soạn thảo văn bản, lệnh nào dùng để chèn hình ảnh từ máy tính vào trang sổ lưu niệm?",
+        "type": "single",
+        "options": [
+            "Insert → Pictures.",
+            "Insert → Page Number.",
+            "Home → Font Color.",
+            "Layout → Margins."
+        ],
+        "correct": [
+            "Insert → Pictures."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__b14__q2",
+        "explanation": "Thẻ Insert → Pictures cho phép chọn tệp ảnh từ thiết bị để chèn vào vị trí con trỏ."
+    },
+    {
+        "question": "Khi chèn ảnh vào văn bản, muốn chữ bao quanh hình ảnh hoặc đưa ảnh làm nền dưới chữ, em sử dụng tùy chọn nào của ảnh?",
+        "type": "single",
+        "options": [
+            "Wrap Text (như Square, Tight, Behind Text...).",
+            "Crop (Cắt ảnh).",
+            "Find and Replace.",
+            "Sort (Sắp xếp)."
+        ],
+        "correct": [
+            "Wrap Text (như Square, Tight, Behind Text...)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__b14__q3",
+        "explanation": "Wrap Text quy định cách bố trí văn bản xung quanh đối tượng hình ảnh."
+    },
+    {
+        "question": "Quy trình hợp lí nhất để tạo ra một sản phẩm số hoàn chỉnh như cuốn Sổ lưu niệm lớp là gì?",
+        "type": "single",
+        "options": [
+            "Lên ý tưởng (sơ đồ tư duy) → Thu thập nội dung, hình ảnh → Soạn thảo, định dạng, chèn bảng/ảnh → Kiểm tra, chỉnh sửa và lưu tệp.",
+            "In trang giấy trống → Lưu tệp → Nghĩ ý tưởng.",
+            "Xóa hết hình ảnh → Gõ văn bản không dấu → Đóng máy.",
+            "Chỉ làm trang bìa mà không cần nội dung bên trong."
+        ],
+        "correct": [
+            "Lên ý tưởng (sơ đồ tư duy) → Thu thập nội dung, hình ảnh → Soạn thảo, định dạng, chèn bảng/ảnh → Kiểm tra, chỉnh sửa và lưu tệp."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__b14__q4",
+        "explanation": "Lập dàn ý trước giúp cấu trúc sản phẩm mạch lạc, đầy đủ nội dung và tiết kiệm thời gian trình bày."
+    },
+    {
+        "question": "Tổ hợp phím nào dùng để lưu lại các thay đổi của tệp văn bản trong quá trình thực hành?",
+        "type": "single",
+        "options": [
+            "Ctrl + S",
+            "Ctrl + P",
+            "Ctrl + X",
+            "Ctrl + Z"
+        ],
+        "correct": [
+            "Ctrl + S"
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__b14__q5",
+        "explanation": "Nên nhấn Ctrl + S thường xuyên trong lúc làm bài để tránh mất dữ liệu nếu mất điện đột ngột."
+    },
+    {
+        "question": "Khi chèn thông tin cá nhân của các bạn trong lớp (ảnh chân dung, sở thích, địa chỉ...) vào Sổ lưu niệm để chia sẻ lên mạng, em cần lưu ý nguyên tắc nào?",
+        "type": "single",
+        "options": [
+            "Xin phép sự đồng ý của các bạn và không công khai thông tin nhạy cảm như số điện thoại, địa chỉ nhà riêng.",
+            "Đăng công khai toàn bộ số điện thoại và mật khẩu của cả lớp.",
+            "Tự ý lấy ảnh trêu chọc bạn bè đưa vào sổ lưu niệm.",
+            "Không cần hỏi ý kiến bất kì ai."
+        ],
+        "correct": [
+            "Xin phép sự đồng ý của các bạn và không công khai thông tin nhạy cảm như số điện thoại, địa chỉ nhà riêng."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__b14__q6",
+        "explanation": "Tôn trọng quyền riêng tư và bảo vệ thông tin cá nhân của bạn bè là quy tắc văn minh, an toàn số."
+    },
+    {
+        "question": "Để kiểm tra lỗi chính tả và rà soát bố cục toàn bộ cuốn Sổ lưu niệm trước khi hoàn thiện, ai là người đưa ra quyết định chỉnh sửa cuối cùng?",
+        "type": "single",
+        "options": [
+            "Chính học sinh (con người) tự đọc kiểm tra, đánh giá và quyết định sản phẩm cuối cùng.",
+            "Máy in tự động sửa nội dung.",
+            "Màn hình máy tính tự quyết định.",
+            "Chuột máy tính tự viết thêm bài."
+        ],
+        "correct": [
+            "Chính học sinh (con người) tự đọc kiểm tra, đánh giá và quyết định sản phẩm cuối cùng."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__b14__q7",
+        "explanation": "Các công cụ phần mềm chỉ hỗ trợ định dạng và gợi ý; con người chịu trách nhiệm kiểm duyệt chất lượng sản phẩm."
+    },
+    {
+        "question": "Để danh sách thành viên tổ 1 trong sổ lưu niệm thẳng hàng gồm các cột: STT, Họ và tên, Ngày sinh, Sở thích, em nên dùng công cụ nào?",
+        "type": "single",
+        "options": [
+            "Tạo bảng (Insert → Table).",
+            "Dùng phím cách (Spacebar) đẩy từng chữ.",
+            "Vẽ từng đường thẳng rời rạc.",
+            "Dùng công cụ Tìm kiếm."
+        ],
+        "correct": [
+            "Tạo bảng (Insert → Table)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__b14__q8",
+        "explanation": "Bảng biểu giúp căn chỉnh các cột thông tin thẳng hàng, đều đẹp và dễ bổ sung."
+    },
+    {
+        "question": "Nếu lỡ thao tác xóa nhầm một bức ảnh vừa chèn vào sổ lưu niệm, tổ hợp phím nào giúp em khôi phục lại ngay thao tác trước đó?",
+        "type": "single",
+        "options": [
+            "Ctrl + Z (Undo).",
+            "Ctrl + B.",
+            "Ctrl + F.",
+            "Ctrl + H."
+        ],
+        "correct": [
+            "Ctrl + Z (Undo)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__b14__q9",
+        "explanation": "Ctrl + Z hoàn tác thao tác vừa thực hiện."
+    },
+    {
+        "question": "Tệp văn bản tạo bởi Microsoft Word (phiên bản 2007 trở lên) thường có phần mở rộng mặc định là gì?",
+        "type": "single",
+        "options": [
+            ".docx",
+            ".xlsx",
+            ".pptx",
+            ".mp3"
+        ],
+        "correct": [
+            ".docx"
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__b14__q10",
+        "explanation": ".docx là định dạng tệp của Word; .xlsx của Excel; .pptx của PowerPoint."
+    }
+]

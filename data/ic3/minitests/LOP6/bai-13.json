@@ -1,0 +1,192 @@
+[
+    {
+        "question": "Công cụ 'Tìm kiếm và thay thế' (Find and Replace) trong phần mềm soạn thảo văn bản có tác dụng gì?",
+        "type": "single",
+        "options": [
+            "Tìm nhanh vị trí của một từ/cụm từ trong văn bản và tự động thay thế bằng từ/cụm từ khác.",
+            "Tìm kiếm hình ảnh trên mạng Internet.",
+            "Thay thế màn hình máy tính.",
+            "Dịch văn bản sang tiếng Pháp."
+        ],
+        "correct": [
+            "Tìm nhanh vị trí của một từ/cụm từ trong văn bản và tự động thay thế bằng từ/cụm từ khác."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__b13__q1",
+        "explanation": "Find and Replace giúp sửa lỗi lặp lại hoặc cập nhật từ ngữ trên văn bản dài cực kì nhanh chóng."
+    },
+    {
+        "question": "Trong Microsoft Word, tổ hợp phím tắt nào dùng để mở nhanh hộp thoại Tìm kiếm (Find)?",
+        "type": "single",
+        "options": [
+            "Ctrl + F",
+            "Ctrl + H",
+            "Ctrl + P",
+            "Ctrl + N"
+        ],
+        "correct": [
+            "Ctrl + F"
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__b13__q2",
+        "explanation": "Ctrl + F (Find) mở khung tìm kiếm; Ctrl + H mở hộp thoại Tìm kiếm và Thay thế (Find and Replace)."
+    },
+    {
+        "question": "Tổ hợp phím tắt nào mở nhanh hộp thoại Tìm kiếm và Thay thế (Find and Replace) trong Word?",
+        "type": "single",
+        "options": [
+            "Ctrl + H",
+            "Ctrl + F",
+            "Ctrl + A",
+            "Ctrl + X"
+        ],
+        "correct": [
+            "Ctrl + H"
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__b13__q3",
+        "explanation": "Ctrl + H mở trực tiếp thẻ Replace với hai ô Find what và Replace with."
+    },
+    {
+        "question": "Trong hộp thoại Find and Replace, ô 'Find what' dùng để nhập nội dung gì?",
+        "type": "single",
+        "options": [
+            "Từ hoặc cụm từ cần tìm kiếm trong văn bản.",
+            "Từ hoặc cụm từ mới sẽ thay thế.",
+            "Tên tệp văn bản cần lưu.",
+            "Số trang cần in."
+        ],
+        "correct": [
+            "Từ hoặc cụm từ cần tìm kiếm trong văn bản."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__b13__q4",
+        "explanation": "Find what: nhập từ cần tìm; Replace with: nhập từ dùng để thay thế."
+    },
+    {
+        "question": "Ô 'Replace with' trong hộp thoại Find and Replace dùng để nhập nội dung gì?",
+        "type": "single",
+        "options": [
+            "Từ hoặc cụm từ mới dùng để thay thế cho từ tìm được.",
+            "Từ cũ cần xóa bỏ.",
+            "Mật khẩu bảo vệ tệp.",
+            "Địa chỉ email người nhận."
+        ],
+        "correct": [
+            "Từ hoặc cụm từ mới dùng để thay thế cho từ tìm được."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__b13__q5",
+        "explanation": "Nội dung trong ô Replace with sẽ thay thế cho cụm từ khớp với ô Find what."
+    },
+    {
+        "question": "Nút lệnh 'Replace All' khác với nút 'Replace' ở điểm nào?",
+        "type": "single",
+        "options": [
+            "Replace All thay thế đồng loạt tất cả các từ tìm thấy trong toàn bộ văn bản; Replace chỉ thay thế từng từ một.",
+            "Replace All xóa toàn bộ văn bản; Replace lưu văn bản.",
+            "Hai nút lệnh có chức năng hoàn toàn giống nhau.",
+            "Replace All chỉ hoạt động ở trang đầu tiên."
+        ],
+        "correct": [
+            "Replace All thay thế đồng loạt tất cả các từ tìm thấy trong toàn bộ văn bản; Replace chỉ thay thế từng từ một."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__b13__q6",
+        "explanation": "Dùng Replace khi muốn kiểm tra từng vị trí trước khi thay; dùng Replace All khi chắc chắn muốn đổi toàn bộ."
+    },
+    {
+        "question": "Trong một văn bản dài 20 trang, bạn An viết nhầm tên trường 'THCS Long Can' thành 'THCS Long Cang' ở 35 chỗ. Cách sửa nhanh và chính xác nhất là gì?",
+        "type": "single",
+        "options": [
+            "Dùng công cụ Tìm kiếm và thay thế (Ctrl + H), nhập 'THCS Long Can' vào Find what, 'THCS Long Cang' vào Replace with rồi chọn Replace All.",
+            "Đọc từng dòng từ trang 1 đến trang 20 và xóa sửa thủ công từng chữ.",
+            "Xóa toàn bộ tệp văn bản và gõ lại từ đầu.",
+            "Dùng lệnh Insert Table."
+        ],
+        "correct": [
+            "Dùng công cụ Tìm kiếm và thay thế (Ctrl + H), nhập 'THCS Long Can' vào Find what, 'THCS Long Cang' vào Replace with rồi chọn Replace All."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__b13__q7",
+        "explanation": "Find and Replace giúp sửa hàng loạt lỗi nhất quán chỉ trong vài giây, tránh bỏ sót."
+    },
+    {
+        "question": "Nếu muốn xóa bỏ hàng loạt một cụm từ dư thừa trong văn bản bằng công cụ Replace, ở ô 'Replace with' em sẽ làm gì?",
+        "type": "single",
+        "options": [
+            "Để trống ô 'Replace with' và nhấn Replace All.",
+            "Gõ chữ 'Xóa' vào ô 'Replace with'.",
+            "Gõ lại chính từ đó vào ô 'Replace with'.",
+            "Tắt hộp thoại Replace."
+        ],
+        "correct": [
+            "Để trống ô 'Replace with' và nhấn Replace All."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__b13__q8",
+        "explanation": "Thay thế bằng chuỗi rỗng tương đương với việc xóa bỏ cụm từ tìm được."
+    },
+    {
+        "question": "Vì sao khi dùng lệnh 'Replace All', người soạn thảo cần cẩn trọng với các từ ngắn (ví dụ thay chữ 'an' thành 'bình')?",
+        "type": "single",
+        "options": [
+            "Vì phần mềm có thể thay cả những từ chứa cụm chữ cái đó như 'bàn', 'lan', 'toàn' gây sai nghĩa văn bản.",
+            "Vì lệnh Replace All làm hỏng bàn phím.",
+            "Vì Word không cho phép tìm từ có 2 chữ cái.",
+            "Vì tệp văn bản sẽ bị khóa vĩnh viễn."
+        ],
+        "correct": [
+            "Vì phần mềm có thể thay cả những từ chứa cụm chữ cái đó như 'bàn', 'lan', 'toàn' gây sai nghĩa văn bản."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__b13__q9",
+        "explanation": "Nếu không bật tùy chọn tìm nguyên từ (Find whole words only), Replace All sẽ thay cả chuỗi con bên trong từ khác."
+    },
+    {
+        "question": "Công cụ Tìm kiếm và thay thế hoạt động dựa trên nguyên lí nào của Tin học?",
+        "type": "single",
+        "options": [
+            "Thuật toán đối khớp và xử lí chuỗi kí tự tự động trên máy tính.",
+            "Thuật toán nén video.",
+            "Giao thức truyền tải âm thanh.",
+            "Cảm biến nhiệt độ CPU."
+        ],
+        "correct": [
+            "Thuật toán đối khớp và xử lí chuỗi kí tự tự động trên máy tính."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__b13__q10",
+        "explanation": "Máy tính duyệt qua dãy kí tự văn bản, so khớp mẫu cần tìm và thực hiện thay thế theo thuật toán lập trình sẵn."
+    }
+]

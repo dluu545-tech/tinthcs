@@ -1,0 +1,192 @@
+[
+    {
+        "question": "Phát biểu nào sau đây phân biệt đúng nhất giữa thông tin và dữ liệu?",
+        "type": "single",
+        "options": [
+            "Dữ liệu là các con số, chữ viết, hình ảnh, âm thanh được ghi trên vật mang tin; thông tin là sự hiểu biết rút ra từ dữ liệu đó.",
+            "Thông tin là các con số chưa qua xử lí; dữ liệu là kết quả sau khi bộ não hiểu được.",
+            "Thông tin và dữ liệu hoàn toàn giống nhau, chỉ khác cách gọi tên.",
+            "Dữ liệu chỉ tồn tại bên trong máy tính, còn thông tin chỉ tồn tại trên sách báo."
+        ],
+        "correct": [
+            "Dữ liệu là các con số, chữ viết, hình ảnh, âm thanh được ghi trên vật mang tin; thông tin là sự hiểu biết rút ra từ dữ liệu đó."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__b1__q1",
+        "explanation": "Dữ liệu là hình thức thể hiện (số, văn bản, hình ảnh, âm thanh) lưu trên vật mang tin; thông tin là ý nghĩa, sự hiểu biết mà con người thu nhận được."
+    },
+    {
+        "question": "Vật nào sau đây đóng vai trò là vật mang tin?",
+        "type": "single",
+        "options": [
+            "Tờ giấy ghi thời khóa biểu của lớp.",
+            "Sự hiểu biết của em về giờ vào học tiết 1.",
+            "Suy nghĩ của em khi chuẩn bị sách vở.",
+            "Quyết định đi học đúng giờ của học sinh."
+        ],
+        "correct": [
+            "Tờ giấy ghi thời khóa biểu của lớp."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__b1__q2",
+        "explanation": "Vật mang tin là phương tiện dùng để lưu trữ và truyền tải dữ liệu (như giấy viết, đĩa CD, thẻ nhớ, bảng hiệu...)."
+    },
+    {
+        "question": "Bạn An xem bản tin dự báo thời tiết trên ti vi thấy biểu tượng đám mây mưa và con số 24°C, từ đó An biết hôm nay trời mưa và mát nên mang theo áo mưa. Đâu là thông tin trong tình huống này?",
+        "type": "single",
+        "options": [
+            "Hôm nay trời mưa và mát.",
+            "Chiếc ti vi đang phát sóng.",
+            "Con số 24°C hiển thị trên màn hình.",
+            "Biểu tượng đám mây có hạt mưa."
+        ],
+        "correct": [
+            "Hôm nay trời mưa và mát."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__b1__q3",
+        "explanation": "Con số 24°C và hình đám mây là dữ liệu; ti vi là vật mang tin; điều An hiểu ra 'hôm nay trời mưa và mát' chính là thông tin."
+    },
+    {
+        "question": "Cùng một bản tin dự báo thời tiết bằng tiếng Việt, người lớn đọc hiểu được còn em bé 3 tuổi chưa biết chữ thì không hiểu gì. Điều này cho thấy đặc điểm gì của thông tin?",
+        "type": "single",
+        "options": [
+            "Sự hiểu biết mà thông tin đem lại phụ thuộc vào người tiếp nhận.",
+            "Bản tin dự báo thời tiết không chứa dữ liệu.",
+            "Ti vi không phải là vật mang tin.",
+            "Dữ liệu chỉ có ý nghĩa với trẻ nhỏ."
+        ],
+        "correct": [
+            "Sự hiểu biết mà thông tin đem lại phụ thuộc vào người tiếp nhận."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__b1__q4",
+        "explanation": "Cùng một dữ liệu nhưng khả năng tiếp nhận và hiểu biết của mỗi người khác nhau sẽ đem lại thông tin khác nhau."
+    },
+    {
+        "question": "Dòng chữ '16:00' và dãy số '0123456789' đứng riêng lẻ chưa rõ ngữ cảnh được gọi là gì?",
+        "type": "single",
+        "options": [
+            "Dữ liệu.",
+            "Thông tin đầy đủ.",
+            "Vật mang tin.",
+            "Bộ xử lí."
+        ],
+        "correct": [
+            "Dữ liệu."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__b1__q5",
+        "explanation": "Các con số, kí tự rời rạc chưa gắn với ngữ cảnh cụ thể là dữ liệu."
+    },
+    {
+        "question": "Tầm quan trọng của thông tin đối với con người là gì?",
+        "type": "single",
+        "options": [
+            "Đem lại hiểu biết và giúp con người đưa ra những lựa chọn, hành động đúng đắn.",
+            "Thay thế hoàn toàn mọi hoạt động lao động của con người.",
+            "Chỉ dùng để giải trí sau giờ học.",
+            "Giúp máy tính hoạt động mà không cần điện."
+        ],
+        "correct": [
+            "Đem lại hiểu biết và giúp con người đưa ra những lựa chọn, hành động đúng đắn."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__b1__q6",
+        "explanation": "Thông tin đem lại hiểu biết và giúp con người ra quyết định, điều chỉnh hành động phù hợp và hiệu quả."
+    },
+    {
+        "question": "Khi đang đi trên đường, em thấy đèn tín hiệu giao thông chuyển sang màu đỏ nên dừng xe lại. Trong tình huống này, cột đèn giao thông là gì?",
+        "type": "single",
+        "options": [
+            "Vật mang tin.",
+            "Thông tin.",
+            "Dữ liệu số.",
+            "Bộ nhớ ngoài."
+        ],
+        "correct": [
+            "Vật mang tin."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__b1__q7",
+        "explanation": "Đèn giao thông là vật chứa và truyền tín hiệu màu sắc tới người đi đường nên gọi là vật mang tin."
+    },
+    {
+        "question": "Dữ liệu có thể được thể hiện dưới những dạng cơ bản nào?",
+        "type": "single",
+        "options": [
+            "Chữ viết, con số, hình ảnh, âm thanh.",
+            "Chỉ gồm các con số từ 0 đến 9.",
+            "Chỉ gồm văn bản in trên giấy.",
+            "Chỉ gồm sóng âm thanh."
+        ],
+        "correct": [
+            "Chữ viết, con số, hình ảnh, âm thanh."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__b1__q8",
+        "explanation": "Dữ liệu tồn tại đa dạng dưới các dạng: con số, văn bản (chữ viết), hình ảnh và âm thanh."
+    },
+    {
+        "question": "Ví dụ nào sau đây cho thấy thông tin giúp con người lựa chọn trang phục phù hợp?",
+        "type": "single",
+        "options": [
+            "Biết ngày mai có không khí lạnh tràn về nên chuẩn bị áo ấm.",
+            "Đọc truyện cổ tích trước khi đi ngủ.",
+            "Nghe bản nhạc yêu thích trên điện thoại.",
+            "Lưu ảnh chụp kỉ niệm vào thẻ nhớ."
+        ],
+        "correct": [
+            "Biết ngày mai có không khí lạnh tràn về nên chuẩn bị áo ấm."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__b1__q9",
+        "explanation": "Thông tin thời tiết lạnh giúp con người điều chỉnh hành động chọn trang phục giữ ấm cơ thể."
+    },
+    {
+        "question": "Trong các công cụ sau, công cụ nào có ứng dụng Trí tuệ nhân tạo (AI) để thu nhận và xử lí dữ liệu giọng nói?",
+        "type": "single",
+        "options": [
+            "Trợ lí ảo trên điện thoại thông minh.",
+            "Chiếc máy tính bỏ túi thông thường.",
+            "Tấm bảng đen viết phấn.",
+            "Cuốn sách giáo khoa in giấy."
+        ],
+        "correct": [
+            "Trợ lí ảo trên điện thoại thông minh."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__b1__q10",
+        "explanation": "Trợ lí ảo sử dụng AI để nhận dạng giọng nói, hiểu ngôn ngữ tự nhiên và phản hồi yêu cầu của người dùng."
+    }
+]

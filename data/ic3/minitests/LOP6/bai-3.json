@@ -1,0 +1,192 @@
+[
+    {
+        "question": "Trong máy tính, mọi thông tin (số, văn bản, hình ảnh, âm thanh) đều được biểu diễn dưới dạng nào?",
+        "type": "single",
+        "options": [
+            "Dãy bit (chỉ gồm hai kí hiệu 0 và 1).",
+            "Các chữ số thập phân từ 0 đến 9.",
+            "Bảng chữ cái tiếng Việt.",
+            "Các kí hiệu hình học."
+        ],
+        "correct": [
+            "Dãy bit (chỉ gồm hai kí hiệu 0 và 1)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__b3__q1",
+        "explanation": "Máy tính sử dụng hệ nhị phân với hai kí hiệu 0 và 1 (dãy bit) để biểu diễn mọi loại thông tin."
+    },
+    {
+        "question": "Đơn vị nhỏ nhất dùng để đo dung lượng thông tin trong máy tính là gì?",
+        "type": "single",
+        "options": [
+            "Bit.",
+            "Byte.",
+            "Kilobyte (KB).",
+            "Megabyte (MB)."
+        ],
+        "correct": [
+            "Bit."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__b3__q2",
+        "explanation": "Bit (viết tắt của Binary digIT) là đơn vị nhỏ nhất trong lưu trữ thông tin, nhận giá trị 0 hoặc 1."
+    },
+    {
+        "question": "1 Byte bằng bao nhiêu bit?",
+        "type": "single",
+        "options": [
+            "8 bit.",
+            "2 bit.",
+            "10 bit.",
+            "1024 bit."
+        ],
+        "correct": [
+            "8 bit."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__b3__q3",
+        "explanation": "Một byte gồm 8 bit liên tiếp nhau (ví dụ: 01000001)."
+    },
+    {
+        "question": "Thứ tự sắp xếp các đơn vị đo dung lượng thông tin từ nhỏ đến lớn nào sau đây là đúng?",
+        "type": "single",
+        "options": [
+            "Byte → KB → MB → GB → TB.",
+            "Byte → MB → KB → GB → TB.",
+            "KB → Byte → MB → TB → GB.",
+            "TB → GB → MB → KB → Byte."
+        ],
+        "correct": [
+            "Byte → KB → MB → GB → TB."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__b3__q4",
+        "explanation": "Mỗi đơn vị liền sau lớn gấp 1024 lần đơn vị liền trước: B < KB < MB < GB < TB."
+    },
+    {
+        "question": "1 Megabyte (MB) bằng bao nhiêu Kilobyte (KB)?",
+        "type": "single",
+        "options": [
+            "1024 KB.",
+            "100 KB.",
+            "8 KB.",
+            "10000 KB."
+        ],
+        "correct": [
+            "1024 KB."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__b3__q5",
+        "explanation": "Theo quy ước đo dung lượng bộ nhớ máy tính, 1 MB = 1024 KB."
+    },
+    {
+        "question": "1 Gigabyte (GB) có độ lớn xấp xỉ bao nhiêu byte?",
+        "type": "single",
+        "options": [
+            "Một tỉ byte.",
+            "Một nghìn byte.",
+            "Một triệu byte.",
+            "Một nghìn tỉ byte."
+        ],
+        "correct": [
+            "Một tỉ byte."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__b3__q6",
+        "explanation": "1 KB ≈ 1 nghìn byte, 1 MB ≈ 1 triệu byte, 1 GB ≈ 1 tỉ byte, 1 TB ≈ 1 nghìn tỉ byte."
+    },
+    {
+        "question": "Hình ảnh kĩ thuật số trên màn hình được tạo thành từ các ô vuông nhỏ gọi là gì?",
+        "type": "single",
+        "options": [
+            "Điểm ảnh (pixel).",
+            "Đoạn văn bản.",
+            "Sóng âm thanh.",
+            "Thư mục."
+        ],
+        "correct": [
+            "Điểm ảnh (pixel)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__b3__q7",
+        "explanation": "Hình ảnh số gồm lưới các điểm ảnh (pixel), mỗi pixel được mã hóa bằng một hoặc nhiều bit màu."
+    },
+    {
+        "question": "Với ảnh đen trắng chỉ có 2 màu, mỗi điểm ảnh (pixel) cần dùng bao nhiêu bit để biểu diễn?",
+        "type": "single",
+        "options": [
+            "1 bit (ví dụ: 1 là đen, 0 là trắng).",
+            "8 bit.",
+            "16 bit.",
+            "1024 bit."
+        ],
+        "correct": [
+            "1 bit (ví dụ: 1 là đen, 0 là trắng)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__b3__q8",
+        "explanation": "Chỉ có hai trạng thái màu đen hoặc trắng nên chỉ cần 1 bit (0 hoặc 1) cho mỗi pixel."
+    },
+    {
+        "question": "Một bức ảnh có dung lượng khoảng 8 MB. Một thẻ nhớ dung lượng 1 GB (1024 MB) có thể chứa tối đa bao nhiêu bức ảnh như vậy?",
+        "type": "single",
+        "options": [
+            "128 bức ảnh.",
+            "12 bức ảnh.",
+            "1024 bức ảnh.",
+            "80 bức ảnh."
+        ],
+        "correct": [
+            "128 bức ảnh."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__b3__q9",
+        "explanation": "1 GB = 1024 MB. Số ảnh chứa được là 1024 : 8 = 128 bức ảnh."
+    },
+    {
+        "question": "Thiết bị nhớ nào sau đây thường có dung lượng từ vài trăm GB đến vài TB trong máy tính?",
+        "type": "single",
+        "options": [
+            "Đĩa cứng (HDD/SSD).",
+            "Đĩa mềm.",
+            "Đĩa CD tiêu chuẩn (700 MB).",
+            "Bộ nhớ đệm 1 KB."
+        ],
+        "correct": [
+            "Đĩa cứng (HDD/SSD)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__b3__q10",
+        "explanation": "Đĩa cứng hiện nay có dung lượng lớn từ vài trăm GB đến hàng TB để lưu trữ hệ điều hành và dữ liệu."
+    }
+]

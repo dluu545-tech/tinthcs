@@ -1,0 +1,192 @@
+[
+    {
+        "question": "Quá trình xử lí thông tin của con người và máy tính gồm bốn hoạt động cơ bản nào?",
+        "type": "single",
+        "options": [
+            "Thu nhận, lưu trữ, xử lí và truyền thông tin.",
+            "Nhập văn bản, vẽ hình, tính toán và in ấn.",
+            "Bật máy, gõ phím, lưu tệp và tắt máy.",
+            "Đọc sách, ghi vở, học thuộc và làm bài."
+        ],
+        "correct": [
+            "Thu nhận, lưu trữ, xử lí và truyền thông tin."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__b2__q1",
+        "explanation": "Bốn hoạt động cơ bản trong quá trình xử lí thông tin là: Thu nhận, Lưu trữ, Xử lí (biến đổi) và Truyền thông tin."
+    },
+    {
+        "question": "Hoạt động nào sau đây thuộc bước 'Thu nhận thông tin' của con người?",
+        "type": "single",
+        "options": [
+            "Mắt quan sát thấy xe cộ đang đi lại trên đường.",
+            "Ghi chép nội dung bài học vào vở.",
+            "Tính nhẩm kết quả phép cộng hai số.",
+            "Thuyết trình bài làm trước cả lớp."
+        ],
+        "correct": [
+            "Mắt quan sát thấy xe cộ đang đi lại trên đường."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__b2__q2",
+        "explanation": "Con người thu nhận thông tin từ thế giới bên ngoài thông qua các giác quan (thị giác, thính giác, xúc giác...)."
+    },
+    {
+        "question": "Việc em chép nội dung bài giảng trên bảng vào vở thuộc hoạt động nào trong quá trình xử lí thông tin?",
+        "type": "single",
+        "options": [
+            "Lưu trữ thông tin.",
+            "Thu nhận thông tin.",
+            "Xử lí thông tin.",
+            "Tiêu hủy thông tin."
+        ],
+        "correct": [
+            "Lưu trữ thông tin."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__b2__q3",
+        "explanation": "Ghi chép vào vở giúp lưu giữ thông tin ra vật mang tin bên ngoài để tránh bị quên."
+    },
+    {
+        "question": "Máy tính có đủ bốn thành phần thực hiện các hoạt động xử lí thông tin gồm:",
+        "type": "single",
+        "options": [
+            "Thiết bị vào, bộ nhớ, bộ xử lí và thiết bị ra.",
+            "Màn hình, loa, máy in và máy chiếu.",
+            "Bàn phím, chuột, máy quét và micro.",
+            "Đĩa cứng, thẻ nhớ, USB và đĩa CD."
+        ],
+        "correct": [
+            "Thiết bị vào, bộ nhớ, bộ xử lí và thiết bị ra."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__b2__q4",
+        "explanation": "Thiết bị vào (thu nhận), bộ nhớ (lưu trữ), bộ xử lí CPU (xử lí), thiết bị ra (truyền/chia sẻ thông tin)."
+    },
+    {
+        "question": "Trong máy tính, thành phần nào đóng vai trò thực hiện các phép tính toán và biến đổi dữ liệu theo chương trình?",
+        "type": "single",
+        "options": [
+            "Bộ xử lí (CPU).",
+            "Thiết bị vào.",
+            "Thiết bị ra.",
+            "Vỏ máy tính."
+        ],
+        "correct": [
+            "Bộ xử lí (CPU)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__b2__q5",
+        "explanation": "Bộ xử lí (CPU) thực hiện các câu lệnh của chương trình để xử lí, biến đổi thông tin."
+    },
+    {
+        "question": "Chức năng của bộ nhớ máy tính là gì?",
+        "type": "single",
+        "options": [
+            "Lưu trữ dữ liệu và chương trình.",
+            "Hiển thị hình ảnh lên màn hình.",
+            "Thu nhận âm thanh từ bên ngoài.",
+            "In văn bản ra giấy."
+        ],
+        "correct": [
+            "Lưu trữ dữ liệu và chương trình."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__b2__q6",
+        "explanation": "Bộ nhớ (RAM, ổ cứng, thẻ nhớ...) có chức năng lưu trữ thông tin phục vụ quá trình xử lí."
+    },
+    {
+        "question": "Vì sao máy tính được xem là công cụ hiệu quả hỗ trợ con người xử lí thông tin?",
+        "type": "single",
+        "options": [
+            "Tính toán tốc độ rất cao, chính xác, bền bỉ, lưu trữ lượng thông tin lớn và xử lí đa dạng dữ liệu.",
+            "Có thể tự suy nghĩ sáng tạo và có cảm xúc như con người.",
+            "Hoạt động không cần bất kì phần mềm hay hướng dẫn nào.",
+            "Chỉ làm việc được với dữ liệu dạng chữ viết."
+        ],
+        "correct": [
+            "Tính toán tốc độ rất cao, chính xác, bền bỉ, lưu trữ lượng thông tin lớn và xử lí đa dạng dữ liệu."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__b2__q7",
+        "explanation": "Máy tính thực hiện hàng tỉ phép tính mỗi giây, chính xác, làm việc liên tục và lưu trữ khổng lồ."
+    },
+    {
+        "question": "Thiết bị nào sau đây là thiết bị vào giúp máy tính thu nhận thông tin?",
+        "type": "single",
+        "options": [
+            "Bàn phím, chuột, máy quét.",
+            "Màn hình, máy in, loa.",
+            "Máy chiếu, tai nghe.",
+            "Đĩa quang CD, thẻ nhớ."
+        ],
+        "correct": [
+            "Bàn phím, chuột, máy quét."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__b2__q8",
+        "explanation": "Bàn phím, chuột, máy quét dùng để đưa dữ liệu từ bên ngoài vào máy tính."
+    },
+    {
+        "question": "Thiết bị nào sau đây là thiết bị ra giúp máy tính truyền thông tin tới con người?",
+        "type": "single",
+        "options": [
+            "Màn hình, máy in, loa.",
+            "Bàn phím, chuột.",
+            "Micro, máy ảnh số.",
+            "Máy quét ảnh (Scanner)."
+        ],
+        "correct": [
+            "Màn hình, máy in, loa."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__b2__q9",
+        "explanation": "Màn hình, máy in, loa xuất thông tin từ máy tính ra dạng hình ảnh, văn bản giấy hoặc âm thanh."
+    },
+    {
+        "question": "Việc bạn Minh thuyết trình chủ đề 'Tình bạn' trước lớp thuộc hoạt động nào?",
+        "type": "single",
+        "options": [
+            "Truyền thông tin.",
+            "Thu nhận thông tin.",
+            "Lưu trữ thông tin.",
+            "Mã hóa dữ liệu."
+        ],
+        "correct": [
+            "Truyền thông tin."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__b2__q10",
+        "explanation": "Thuyết trình là quá trình chia sẻ, truyền đạt thông tin tới người nghe."
+    }
+]

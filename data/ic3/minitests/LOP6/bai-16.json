@@ -1,0 +1,192 @@
+[
+    {
+        "question": "Ba cấu trúc điều khiển cơ bản dùng để mô tả mọi thuật toán là gì?",
+        "type": "single",
+        "options": [
+            "Cấu trúc tuần tự, cấu trúc rẽ nhánh và cấu trúc lặp.",
+            "Cấu trúc nhập, cấu trúc lưu và cấu trúc in.",
+            "Cấu trúc bảng, cấu trúc hàng và cấu trúc cột.",
+            "Cấu trúc tệp, cấu trúc thư mục và cấu trúc ổ đĩa."
+        ],
+        "correct": [
+            "Cấu trúc tuần tự, cấu trúc rẽ nhánh và cấu trúc lặp."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__b16__q1",
+        "explanation": "Mọi thuật toán đều được xây dựng từ 3 cấu trúc cơ bản: Tuần tự, Rẽ nhánh và Lặp."
+    },
+    {
+        "question": "Cấu trúc tuần tự là gì?",
+        "type": "single",
+        "options": [
+            "Các bước được thực hiện lần lượt theo đúng trình tự từ trên xuống dưới, mỗi bước thực hiện đúng một lần.",
+            "Kiểm tra điều kiện rồi chọn một trong hai hướng đi.",
+            "Lặp đi lặp lại một công việc nhiều lần.",
+            "Nhảy cóc qua các bước một cách ngẫu nhiên."
+        ],
+        "correct": [
+            "Các bước được thực hiện lần lượt theo đúng trình tự từ trên xuống dưới, mỗi bước thực hiện đúng một lần."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__b16__q2",
+        "explanation": "Trong cấu trúc tuần tự, việc sau chỉ thực hiện khi việc trước đã hoàn thành."
+    },
+    {
+        "question": "Tình huống nào sau đây trong đời sống thể hiện cấu trúc rẽ nhánh?",
+        "type": "single",
+        "options": [
+            "Nếu trời mưa thì em mang áo mưa, ngược lại thì em đội mũ.",
+            "Buổi sáng em thức dậy, đánh răng, ăn sáng rồi đi học.",
+            "Em nhảy dây đủ 20 vòng rồi nghỉ.",
+            "Em đọc lần lượt từ trang 1 đến trang 10 của cuốn sách."
+        ],
+        "correct": [
+            "Nếu trời mưa thì em mang áo mưa, ngược lại thì em đội mũ."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__b16__q3",
+        "explanation": "Cấu trúc rẽ nhánh (Nếu... thì... ngược lại...) phụ thuộc vào việc kiểm tra một điều kiện đúng hay sai."
+    },
+    {
+        "question": "Cấu trúc rẽ nhánh có hai dạng phổ biến là gì?",
+        "type": "single",
+        "options": [
+            "Rẽ nhánh dạng thiếu (Nếu <điều kiện> thì <công việc>) và rẽ nhánh dạng đủ (Nếu <điều kiện> thì <việc 1> ngược lại <việc 2>).",
+            "Rẽ nhánh trên và rẽ nhánh dưới.",
+            "Rẽ nhánh số học và rẽ nhánh văn bản.",
+            "Rẽ nhánh nhanh và rẽ nhánh chậm."
+        ],
+        "correct": [
+            "Rẽ nhánh dạng thiếu (Nếu <điều kiện> thì <công việc>) và rẽ nhánh dạng đủ (Nếu <điều kiện> thì <việc 1> ngược lại <việc 2>)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__b16__q4",
+        "explanation": "Dạng thiếu chỉ làm việc khi điều kiện đúng; dạng đủ có phương án xử lí cho cả trường hợp đúng và sai."
+    },
+    {
+        "question": "Hoạt động nào sau đây thể hiện cấu trúc lặp?",
+        "type": "single",
+        "options": [
+            "Em chép từ mới tiếng Anh mỗi từ 5 lần để ghi nhớ.",
+            "Nếu điểm kiểm tra từ 8 trở lên thì đạt loại Giỏi.",
+            "Mở cửa phòng, bật đèn và ngồi vào bàn học.",
+            "Chọn một cuốn sách trên giá."
+        ],
+        "correct": [
+            "Em chép từ mới tiếng Anh mỗi từ 5 lần để ghi nhớ."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__b16__q5",
+        "explanation": "Cấu trúc lặp diễn tả một thao tác hoặc nhóm thao tác được thực hiện lặp đi lặp lại nhiều lần."
+    },
+    {
+        "question": "Câu lệnh 'Lặp cho đến khi trời tạnh mưa thì dừng trú mưa' thuộc loại cấu trúc lặp nào?",
+        "type": "single",
+        "options": [
+            "Lặp với số lần chưa biết trước (phụ thuộc vào điều kiện dừng).",
+            "Lặp với số lần biết trước cố định.",
+            "Cấu trúc tuần tự.",
+            "Cấu trúc không lặp."
+        ],
+        "correct": [
+            "Lặp với số lần chưa biết trước (phụ thuộc vào điều kiện dừng)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__b16__q6",
+        "explanation": "Không biết trước phải trú bao nhiêu phút, việc lặp dừng lại khi điều kiện 'trời tạnh mưa' thỏa mãn."
+    },
+    {
+        "question": "Trong ngôn ngữ lập trình trực quan Scratch, khối lệnh 'nếu ... thì ...' (if ... then ...) thuộc nhóm cấu trúc điều khiển nào?",
+        "type": "single",
+        "options": [
+            "Cấu trúc rẽ nhánh dạng thiếu.",
+            "Cấu trúc rẽ nhánh dạng đủ.",
+            "Cấu trúc lặp vô hạn.",
+            "Cấu trúc tuần tự."
+        ],
+        "correct": [
+            "Cấu trúc rẽ nhánh dạng thiếu."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__b16__q7",
+        "explanation": "Khối 'nếu ... thì ...' chỉ thực hiện các lệnh bên trong khi điều kiện kiểm tra là đúng."
+    },
+    {
+        "question": "Trong Scratch, khối lệnh 'lặp lại 10 lần' (repeat 10) thuộc cấu trúc điều khiển nào?",
+        "type": "single",
+        "options": [
+            "Cấu trúc lặp với số lần biết trước.",
+            "Cấu trúc rẽ nhánh.",
+            "Cấu trúc tuần tự.",
+            "Cấu trúc dừng chương trình."
+        ],
+        "correct": [
+            "Cấu trúc lặp với số lần biết trước."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__b16__q8",
+        "explanation": "Số lần lặp đã được xác định cụ thể là 10 lần."
+    },
+    {
+        "question": "Cho thuật toán kiểm tra số N: 'Nếu N chia hết cho 2 thì thông báo Số chẵn, ngược lại thông báo Số lẻ'. Nếu N = 15, thuật toán sẽ thông báo gì?",
+        "type": "single",
+        "options": [
+            "Số lẻ.",
+            "Số chẵn.",
+            "Cả hai thông báo.",
+            "Không thông báo gì."
+        ],
+        "correct": [
+            "Số lẻ."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__b16__q9",
+        "explanation": "15 không chia hết cho 2 nên điều kiện sai, thực hiện nhánh 'ngược lại' thông báo Số lẻ."
+    },
+    {
+        "question": "Các hệ thống AI (như xe tự lái hoặc robot hút bụi) xử lí tình huống gặp vật cản dựa trên cấu trúc điều khiển nào?",
+        "type": "single",
+        "options": [
+            "Cấu trúc lặp kiểm tra cảm biến liên tục kết hợp cấu trúc rẽ nhánh (Nếu gặp vật cản thì rẽ hướng khác).",
+            "Chỉ đi thẳng một đường duy nhất không bao giờ rẽ.",
+            "Tắt nguồn ngay khi khởi động.",
+            "Chỉ sử dụng định dạng bảng."
+        ],
+        "correct": [
+            "Cấu trúc lặp kiểm tra cảm biến liên tục kết hợp cấu trúc rẽ nhánh (Nếu gặp vật cản thì rẽ hướng khác)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__b16__q10",
+        "explanation": "AI vận hành theo logic lập trình kết hợp vòng lặp quét dữ liệu và điều kiện rẽ nhánh để ra quyết định."
+    }
+]

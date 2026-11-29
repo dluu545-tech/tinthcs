@@ -1,0 +1,40 @@
+[
+    {
+        "question": "Phát biểu nào sau đây phân biệt đúng giữa thông tin và dữ liệu?",
+        "type": "single",
+        "options": [
+            "Dữ liệu là các con số, chữ viết, hình ảnh được lưu trên vật mang tin; thông tin là sự hiểu biết rút ra từ dữ liệu đó.",
+            "Thông tin là các con số chưa qua xử lí; dữ liệu là kết quả sau khi bộ não hiểu được.",
+            "Thông tin và dữ liệu hoàn toàn giống nhau, chỉ khác tên gọi.",
+            "Dữ liệu chỉ tồn tại trong máy tính, còn thông tin chỉ tồn tại trong sách báo."
+        ],
+        "correct": [
+            "Dữ liệu là các con số, chữ viết, hình ảnh được lưu trên vật mang tin; thông tin là sự hiểu biết rút ra từ dữ liệu đó."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__t1__q1",
+        "explanation": "Dữ liệu là hình thức thể hiện (con số, văn bản, hình ảnh, âm thanh) được ghi lại trên vật mang tin; còn thông tin là ý nghĩa, sự hiểu biết mà con người thu nhận được khi tiếp nhận dữ liệu đó."
+    },
+    {
+        "question": "Trong máy tính, thông tin được biểu diễn dưới dạng nào để bộ xử lí có thể làm việc?",
+        "type": "single",
+        "options": [
+            "Dãy bit (gồm hai kí hiệu 0 và 1).",
+            "Dãy các chữ số thập phân từ 0 đến 9.",
+            "Các kí tự chữ cái Latinh.",
+            "Sóng âm thanh tương tự."
+        ],
+        "correct": [
+            "Dãy bit (gồm hai kí hiệu 0 và 1)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__t1__q2",
+        "explanation": "Mọi loại thông tin (số, văn bản, hình ảnh, âm thanh) khi đưa vào máy tính đều được mã hóa thành dãy bit chỉ gồm hai kí hiệu 0 và 1."
+    }
+]

@@ -1,0 +1,192 @@
+[
+    {
+        "question": "Chương trình máy tính là gì?",
+        "type": "single",
+        "options": [
+            "Một dãy các câu lệnh (chỉ dẫn) được viết bằng ngôn ngữ lập trình để điều khiển máy tính thực hiện một thuật toán.",
+            "Một thiết bị phần cứng gắn ngoài thùng máy.",
+            "Một cuốn sách hướng dẫn sử dụng bàn phím.",
+            "Một tệp hình ảnh chụp màn hình."
+        ],
+        "correct": [
+            "Một dãy các câu lệnh (chỉ dẫn) được viết bằng ngôn ngữ lập trình để điều khiển máy tính thực hiện một thuật toán."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__b17__q1",
+        "explanation": "Máy tính không tự hiểu ngôn ngữ tự nhiên của người mà thực hiện thuật toán thông qua chương trình máy tính."
+    },
+    {
+        "question": "Ngôn ngữ lập trình là gì?",
+        "type": "single",
+        "options": [
+            "Ngôn ngữ dùng để viết các chương trình máy tính.",
+            "Tiếng Anh giao tiếp hằng ngày.",
+            "Ngôn ngữ kí hiệu của người khiếm thính.",
+            "Một loại phông chữ trong Word."
+        ],
+        "correct": [
+            "Ngôn ngữ dùng để viết các chương trình máy tính."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__b17__q2",
+        "explanation": "Ngôn ngữ lập trình (như Scratch, Python, C++...) cung cấp từ vựng và quy tắc để viết lệnh cho máy tính."
+    },
+    {
+        "question": "Môi trường lập trình trực quan Scratch thích hợp cho học sinh lớp 6 vì đặc điểm nào?",
+        "type": "single",
+        "options": [
+            "Sử dụng các khối lệnh màu sắc lắp ghép với nhau như trò chơi xếp hình, dễ hiểu và sinh động.",
+            "Bắt buộc phải gõ hàng nghìn dòng mã tiếng Anh phức tạp.",
+            "Chỉ chạy được trên siêu máy tính.",
+            "Không thể tạo ra trò chơi hay hoạt cảnh."
+        ],
+        "correct": [
+            "Sử dụng các khối lệnh màu sắc lắp ghép với nhau như trò chơi xếp hình, dễ hiểu và sinh động."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__b17__q3",
+        "explanation": "Scratch giúp học sinh làm quen tư duy lập trình bằng cách kéo thả và ghép các khối lệnh trực quan."
+    },
+    {
+        "question": "Trong phần mềm Scratch, khu vực nào là nơi nhân vật di chuyển và biểu diễn kết quả của chương trình?",
+        "type": "single",
+        "options": [
+            "Sân khấu (Stage).",
+            "Khu vực nhóm lệnh.",
+            "Thanh tiêu đề.",
+            "Thùng rác."
+        ],
+        "correct": [
+            "Sân khấu (Stage)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__b17__q4",
+        "explanation": "Sân khấu (Stage) hiển thị phông nền và hoạt động của các nhân vật (Sprites) khi chạy chương trình."
+    },
+    {
+        "question": "Trong Scratch, nhân vật (ví dụ chú mèo mặc định) được gọi là gì?",
+        "type": "single",
+        "options": [
+            "Sprite (Nhân vật).",
+            "Backdrop (Phông nền).",
+            "Script (Kịch bản).",
+            "Sound (Âm thanh)."
+        ],
+        "correct": [
+            "Sprite (Nhân vật)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__b17__q5",
+        "explanation": "Sprite là các đối tượng nhân vật có thể lập trình hành động, trang phục và âm thanh trên sân khấu."
+    },
+    {
+        "question": "Khối lệnh sự kiện nào thường được đặt ở đầu chương trình Scratch để bắt đầu chạy khi người dùng nháy vào biểu tượng lá cờ xanh?",
+        "type": "single",
+        "options": [
+            "Khi bấm vào lá cờ xanh (when green flag clicked).",
+            "Đợi 1 giây (wait 1 seconds).",
+            "Dừng lại tất cả (stop all).",
+            "Di chuyển 10 bước (move 10 steps)."
+        ],
+        "correct": [
+            "Khi bấm vào lá cờ xanh (when green flag clicked)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__b17__q6",
+        "explanation": "Khối 'Khi bấm vào lá cờ xanh' kích hoạt chuỗi lệnh bên dưới chạy khi người dùng bấm nút lá cờ trên sân khấu."
+    },
+    {
+        "question": "Để nhân vật trong Scratch vẽ một hình vuông có cạnh 100 bước, ta lặp lại 4 lần cặp lệnh nào?",
+        "type": "single",
+        "options": [
+            "Di chuyển 100 bước và Xoay phải 90 độ.",
+            "Di chuyển 100 bước và Xoay phải 45 độ.",
+            "Di chuyển 10 bước và Xoay phải 180 độ.",
+            "Nói 'Xin chào' và Đợi 2 giây."
+        ],
+        "correct": [
+            "Di chuyển 100 bước và Xoay phải 90 độ."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__b17__q7",
+        "explanation": "Hình vuông có 4 cạnh bằng nhau (100 bước) và 4 góc vuông (90 độ)."
+    },
+    {
+        "question": "Thứ tự các bước giải quyết một bài toán trên máy tính là gì?",
+        "type": "single",
+        "options": [
+            "Xác định bài toán → Xây dựng thuật toán → Viết chương trình → Chạy thử và hiệu chỉnh.",
+            "Viết chương trình → Tắt máy tính → Xác định bài toán.",
+            "Chạy thử → Xóa thuật toán → Nhập dữ liệu.",
+            "Chỉ cần mở phần mềm và lưu tệp trống."
+        ],
+        "correct": [
+            "Xác định bài toán → Xây dựng thuật toán → Viết chương trình → Chạy thử và hiệu chỉnh."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__b17__q8",
+        "explanation": "Đây là quy trình chuẩn từ phân tích bài toán, thiết kế thuật toán đến lập trình và kiểm thử."
+    },
+    {
+        "question": "Vì sao sau khi viết xong chương trình máy tính, lập trình viên cần chạy thử (kiểm thử) với nhiều bộ dữ liệu khác nhau?",
+        "type": "single",
+        "options": [
+            "Để phát hiện lỗi cú pháp hoặc lỗi logic thuật toán và sửa chữa cho chương trình chạy đúng.",
+            "Để làm đầy dung lượng ổ cứng.",
+            "Để đổi màu vỏ máy tính.",
+            "Không cần chạy thử vì chương trình viết xong luôn đúng 100%."
+        ],
+        "correct": [
+            "Để phát hiện lỗi cú pháp hoặc lỗi logic thuật toán và sửa chữa cho chương trình chạy đúng."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__b17__q9",
+        "explanation": "Chạy thử giúp kiểm chứng đầu ra có khớp với yêu cầu bài toán ở mọi trường hợp hay không."
+    },
+    {
+        "question": "Nhận định nào sau đây đúng về giới hạn của chương trình máy tính và ứng dụng AI?",
+        "type": "single",
+        "options": [
+            "Chương trình máy tính chỉ thực hiện đúng theo những gì con người đã lập trình và dữ liệu được huấn luyện.",
+            "Chương trình máy tính có thể tự phá vỡ mọi quy tắc vật lí.",
+            "Con người không cần kiểm soát hoạt động của các chương trình máy tính.",
+            "Chương trình máy tính tự viết ra mà không cần người lập trình."
+        ],
+        "correct": [
+            "Chương trình máy tính chỉ thực hiện đúng theo những gì con người đã lập trình và dữ liệu được huấn luyện."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__b17__q10",
+        "explanation": "Con người là chủ thể thiết kế thuật toán, viết chương trình và kiểm soát mục đích sử dụng công nghệ."
+    }
+]

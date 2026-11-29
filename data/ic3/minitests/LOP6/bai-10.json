@@ -1,0 +1,192 @@
+[
+    {
+        "question": "Sơ đồ tư duy là gì?",
+        "type": "single",
+        "options": [
+            "Phương pháp trình bày thông tin một cách trực quan bằng cách sử dụng từ khóa, hình ảnh và các đường nhánh nối từ chủ đề trung tâm.",
+            "Một bảng tính chỉ gồm các con số thống kê.",
+            "Một đoạn văn bản dài viết liền mạch không xuống dòng.",
+            "Một tệp âm thanh ghi âm bài giảng."
+        ],
+        "correct": [
+            "Phương pháp trình bày thông tin một cách trực quan bằng cách sử dụng từ khóa, hình ảnh và các đường nhánh nối từ chủ đề trung tâm."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__b10__q1",
+        "explanation": "Sơ đồ tư duy hệ thống hóa ý tưởng xung quanh một chủ đề trung tâm thông qua các nhánh chính và nhánh phụ."
+    },
+    {
+        "question": "Thành phần nằm ở vị trí trung tâm của một sơ đồ tư duy là gì?",
+        "type": "single",
+        "options": [
+            "Tên chủ đề chính (ý tưởng trung tâm) của sơ đồ.",
+            "Tên tác giả phần mềm.",
+            "Danh sách tài liệu tham khảo.",
+            "Số trang của văn bản."
+        ],
+        "correct": [
+            "Tên chủ đề chính (ý tưởng trung tâm) của sơ đồ."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__b10__q2",
+        "explanation": "Chủ đề trung tâm đặt ở giữa trang, từ đó tỏa ra các nhánh ý chính."
+    },
+    {
+        "question": "Lợi ích nổi bật nhất của sơ đồ tư duy trong học tập là gì?",
+        "type": "single",
+        "options": [
+            "Giúp tóm tắt kiến thức trực quan, dễ nhìn thấy mối liên hệ giữa các ý và ghi nhớ lâu hơn.",
+            "Tự động giải các phương trình toán học phức tạp.",
+            "Thay thế hoàn toàn việc làm bài tập thực hành.",
+            "Giúp máy tính kết nối Wi-Fi nhanh hơn."
+        ],
+        "correct": [
+            "Giúp tóm tắt kiến thức trực quan, dễ nhìn thấy mối liên hệ giữa các ý và ghi nhớ lâu hơn."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__b10__q3",
+        "explanation": "Sơ đồ tư duy tận dụng màu sắc, hình ảnh và cấu trúc phân cấp giúp não bộ ghi nhớ hiệu quả."
+    },
+    {
+        "question": "Khi viết nội dung trên các nhánh của sơ đồ tư duy, ta nên trình bày như thế nào cho hiệu quả?",
+        "type": "single",
+        "options": [
+            "Sử dụng các từ khóa ngắn gọn, súc tích kết hợp hình ảnh minh họa.",
+            "Chép nguyên văn cả đoạn văn dài từ sách giáo khoa lên nhánh.",
+            "Chỉ dùng duy nhất một màu đen cho toàn bộ các nhánh.",
+            "Vẽ các nhánh chồng chéo lên nhau."
+        ],
+        "correct": [
+            "Sử dụng các từ khóa ngắn gọn, súc tích kết hợp hình ảnh minh họa."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__b10__q4",
+        "explanation": "Từ khóa ngắn gọn giúp sơ đồ thoáng, dễ đọc và kích thích tư duy liên kết."
+    },
+    {
+        "question": "Ưu điểm của việc tạo sơ đồ tư duy bằng phần mềm máy tính (như MindMaple, XMind) so với vẽ thủ công trên giấy là gì?",
+        "type": "single",
+        "options": [
+            "Dễ dàng chỉnh sửa, thêm bớt nhánh, chèn hình ảnh, thay đổi bố cục và chia sẻ tệp nhanh chóng.",
+            "Không cần có ý tưởng vẫn tạo được sơ đồ hoàn chỉnh.",
+            "Không cần dùng điện hay máy tính.",
+            "Không thể lưu lại tệp sau khi vẽ."
+        ],
+        "correct": [
+            "Dễ dàng chỉnh sửa, thêm bớt nhánh, chèn hình ảnh, thay đổi bố cục và chia sẻ tệp nhanh chóng."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__b10__q5",
+        "explanation": "Phần mềm sơ đồ tư duy cho phép sắp xếp, chỉnh sửa linh hoạt và xuất ra nhiều định dạng."
+    },
+    {
+        "question": "Phần mềm nào sau đây là phần mềm chuyên dụng để tạo sơ đồ tư duy được giới thiệu trong SGK Tin học 6?",
+        "type": "single",
+        "options": [
+            "MindMaple Lite.",
+            "Unikey.",
+            "Windows Media Player.",
+            "Calculator."
+        ],
+        "correct": [
+            "MindMaple Lite."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__b10__q6",
+        "explanation": "MindMaple Lite là phần mềm miễn phí trực quan giúp tạo sơ đồ tư duy trên máy tính."
+    },
+    {
+        "question": "Trong phần mềm MindMaple Lite, thao tác tạo nhánh con từ một chủ đề đang chọn thường dùng phím tắt nào?",
+        "type": "single",
+        "options": [
+            "Phím Insert (hoặc Tab).",
+            "Phím Esc.",
+            "Phím Caps Lock.",
+            "Phím Print Screen."
+        ],
+        "correct": [
+            "Phím Insert (hoặc Tab)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__b10__q7",
+        "explanation": "Phím Insert (hoặc Tab) tạo nhánh con (Subtopic), phím Enter tạo nhánh ngang cấp (Topic)."
+    },
+    {
+        "question": "Việc sử dụng nhiều màu sắc khác nhau cho từng nhánh chính trong sơ đồ tư duy có tác dụng gì?",
+        "type": "single",
+        "options": [
+            "Phân biệt rõ ràng từng mảng nội dung và tăng tính thẩm mĩ, dễ ghi nhớ.",
+            "Làm tăng dung lượng tệp lên hàng trăm GB.",
+            "Khiến người đọc không thể phân biệt các nhánh.",
+            "Bắt buộc phải in bằng máy in đen trắng."
+        ],
+        "correct": [
+            "Phân biệt rõ ràng từng mảng nội dung và tăng tính thẩm mĩ, dễ ghi nhớ."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__b10__q8",
+        "explanation": "Mỗi nhánh chính một màu giúp phân nhóm thông tin trực quan."
+    },
+    {
+        "question": "Khi sử dụng công cụ AI để gợi ý dàn ý sơ đồ tư duy cho một bài học, học sinh nên làm gì để sản phẩm đạt chất lượng tốt nhất?",
+        "type": "single",
+        "options": [
+            "Kiểm tra lại nội dung AI gợi ý theo sách giáo khoa, chọn lọc từ khóa và sáng tạo thêm hình ảnh phù hợp.",
+            "Sao chép y nguyên mà không cần đọc lại nội dung.",
+            "Xóa bỏ toàn bộ chủ đề trung tâm.",
+            "Không chỉnh sửa bất kì lỗi sai nào nếu có."
+        ],
+        "correct": [
+            "Kiểm tra lại nội dung AI gợi ý theo sách giáo khoa, chọn lọc từ khóa và sáng tạo thêm hình ảnh phù hợp."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__b10__q9",
+        "explanation": "AI hỗ trợ gợi ý nhanh ý tưởng, còn học sinh cần kiểm chứng kiến thức và sáng tạo cách trình bày."
+    },
+    {
+        "question": "Thứ tự các bước hợp lí để vẽ một sơ đồ tư duy là gì?",
+        "type": "single",
+        "options": [
+            "Xác định chủ đề trung tâm → Vẽ các nhánh chính → Phát triển các nhánh phụ → Bổ sung hình ảnh, màu sắc.",
+            "Vẽ các nhánh phụ → Trang trí màu sắc → Xác định chủ đề trung tâm.",
+            "In trang giấy trắng → Đóng phần mềm → Nhập văn bản.",
+            "Tô màu toàn bộ trang giấy → Xóa chủ đề chính."
+        ],
+        "correct": [
+            "Xác định chủ đề trung tâm → Vẽ các nhánh chính → Phát triển các nhánh phụ → Bổ sung hình ảnh, màu sắc."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__b10__q10",
+        "explanation": "Sơ đồ tư duy phát triển từ tổng quát (trung tâm) ra chi tiết (nhánh chính, nhánh phụ)."
+    }
+]

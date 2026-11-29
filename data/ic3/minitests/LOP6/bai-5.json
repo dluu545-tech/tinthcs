@@ -1,0 +1,192 @@
+[
+    {
+        "question": "Internet là gì?",
+        "type": "single",
+        "options": [
+            "Mạng kết nối hàng triệu mạng máy tính trên phạm vi toàn cầu.",
+            "Mạng nội bộ chỉ kết nối các máy tính trong một phòng học.",
+            "Tên của một phần mềm soạn thảo văn bản.",
+            "Một thiết bị phần cứng gắn bên trong thùng máy."
+        ],
+        "correct": [
+            "Mạng kết nối hàng triệu mạng máy tính trên phạm vi toàn cầu."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__b5__q1",
+        "explanation": "Internet là mạng của các mạng máy tính liên kết với nhau trên toàn thế giới."
+    },
+    {
+        "question": "Bốn đặc điểm chính của Internet là gì?",
+        "type": "single",
+        "options": [
+            "Tính toàn cầu, tính tương tác, tính dễ tiếp cận và tính không chủ sở hữu.",
+            "Tính bí mật, tính một chiều, tính độc quyền và tính cục bộ.",
+            "Tính trả phí cao, tính cố định, tính hữu hạn và tính riêng tư tuyệt đối.",
+            "Tính không dây, tính tự động, tính miễn phí hoàn toàn và tính an toàn tuyệt đối."
+        ],
+        "correct": [
+            "Tính toàn cầu, tính tương tác, tính dễ tiếp cận và tính không chủ sở hữu."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__b5__q2",
+        "explanation": "Theo SGK Tin học 6, 4 đặc điểm chính của Internet là: Toàn cầu, Tương tác, Dễ tiếp cận, Không chủ sở hữu."
+    },
+    {
+        "question": "Đặc điểm 'Tính không chủ sở hữu' của Internet có nghĩa là gì?",
+        "type": "single",
+        "options": [
+            "Internet là mạng công cộng toàn cầu, không thuộc sở hữu hay do bất kì cá nhân, tổ chức nào độc quyền điều hành.",
+            "Không ai được phép đưa thông tin lên Internet.",
+            "Mọi dữ liệu trên Internet đều không có bản quyền.",
+            "Chỉ một công ti duy nhất quản lí toàn bộ Internet."
+        ],
+        "correct": [
+            "Internet là mạng công cộng toàn cầu, không thuộc sở hữu hay do bất kì cá nhân, tổ chức nào độc quyền điều hành."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__b5__q3",
+        "explanation": "Internet hoạt động theo các giao thức chuẩn chung trên toàn cầu mà không thuộc quyền sở hữu riêng của tổ chức nào."
+    },
+    {
+        "question": "Đặc điểm 'Tính tương tác' của Internet thể hiện ở điểm nào?",
+        "type": "single",
+        "options": [
+            "Người dùng có thể tức thời gửi và nhận thông tin hai chiều, trao đổi trực tiếp với nhau.",
+            "Người dùng chỉ được đọc thông tin mà không thể phản hồi.",
+            "Mọi thông tin chỉ được phát sóng vào một khung giờ cố định.",
+            "Chỉ có thể gửi thư giấy qua bưu điện."
+        ],
+        "correct": [
+            "Người dùng có thể tức thời gửi và nhận thông tin hai chiều, trao đổi trực tiếp với nhau."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__b5__q4",
+        "explanation": "Khác với truyền hình hay báo giấy một chiều, Internet cho phép tương tác tức thời đa chiều."
+    },
+    {
+        "question": "Để máy tính hoặc điện thoại kết nối được vào Internet, người dùng cần thực hiện điều gì?",
+        "type": "single",
+        "options": [
+            "Đăng kí dịch vụ với một nhà cung cấp dịch vụ Internet (ISP) và kết nối qua thiết bị mạng.",
+            "Chỉ cần bật màn hình máy tính lên là tự có Internet.",
+            "Cài đặt phần mềm vẽ tranh Paint.",
+            "Mua một chiếc máy in màu."
+        ],
+        "correct": [
+            "Đăng kí dịch vụ với một nhà cung cấp dịch vụ Internet (ISP) và kết nối qua thiết bị mạng."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__b5__q5",
+        "explanation": "Cần kết nối thông qua nhà cung cấp dịch vụ Internet (Viettel, VNPT, FPT...) bằng đường truyền có dây hoặc không dây."
+    },
+    {
+        "question": "Dịch vụ nào sau đây KHÔNG phải là dịch vụ trên Internet?",
+        "type": "single",
+        "options": [
+            "Chuyển phát thư giấy truyền thống qua nhân viên bưu tá.",
+            "Thư điện tử (Email).",
+            "Tìm kiếm thông tin trực tuyến.",
+            "Học trực tuyến và hội nghị truyền hình."
+        ],
+        "correct": [
+            "Chuyển phát thư giấy truyền thống qua nhân viên bưu tá."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__b5__q6",
+        "explanation": "Chuyển thư giấy truyền thống thuộc dịch vụ bưu chính vật lí, không chạy trên mạng Internet."
+    },
+    {
+        "question": "Lợi ích của Internet trong lĩnh vực giáo dục là gì?",
+        "type": "single",
+        "options": [
+            "Giúp học sinh và giáo viên truy cập kho học liệu phong phú, học trực tuyến mọi lúc mọi nơi.",
+            "Giúp học sinh không cần học bài vẫn đạt điểm cao.",
+            "Thay thế hoàn toàn vai trò định hướng của thầy cô giáo.",
+            "Chỉ dùng để chơi trò chơi điện tử trong giờ học."
+        ],
+        "correct": [
+            "Giúp học sinh và giáo viên truy cập kho học liệu phong phú, học trực tuyến mọi lúc mọi nơi."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__b5__q7",
+        "explanation": "Internet mở rộng không gian lớp học, cung cấp kho tri thức số đa dạng và kết nối học tập từ xa."
+    },
+    {
+        "question": "Ứng dụng nào trên Internet sử dụng Trí tuệ nhân tạo (AI) để hỗ trợ người dùng tra cứu đường đi và chỉ dẫn giao thông theo thời gian thực?",
+        "type": "single",
+        "options": [
+            "Bản đồ số trực tuyến (như Google Maps).",
+            "Phần mềm soạn thảo văn bản Notepad.",
+            "Trình quản lí tệp File Explorer.",
+            "Phần mềm máy tính bỏ túi Calculator."
+        ],
+        "correct": [
+            "Bản đồ số trực tuyến (như Google Maps)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__b5__q8",
+        "explanation": "Các ứng dụng bản đồ số tích hợp AI phân tích dữ liệu giao thông qua Internet để gợi ý tuyến đường tối ưu."
+    },
+    {
+        "question": "Ngoài lợi ích to lớn, việc lạm dụng Internet quá mức có thể dẫn đến tác động tiêu cực nào?",
+        "type": "single",
+        "options": [
+            "Nghiện trò chơi trực tuyến, giảm sút sức khỏe và kết quả học tập.",
+            "Làm tăng trí nhớ và thị lực cho mắt.",
+            "Giúp giao tiếp trực tiếp với gia đình nhiều hơn.",
+            "Loại bỏ hoàn toàn nguy cơ nhiễm virus máy tính."
+        ],
+        "correct": [
+            "Nghiện trò chơi trực tuyến, giảm sút sức khỏe và kết quả học tập."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__b5__q9",
+        "explanation": "Sử dụng Internet thiếu kiểm soát gây hại cho sức khỏe thể chất, tinh thần và sao nhãng việc học."
+    },
+    {
+        "question": "Tính ẩn danh trên Internet có nghĩa là gì?",
+        "type": "single",
+        "options": [
+            "Người dùng có thể sử dụng bí danh thay cho tên thật khi tham gia một số dịch vụ mạng.",
+            "Không ai có thể nhìn thấy nội dung bài viết công khai.",
+            "Máy tính tự động tắt nguồn sau 5 phút.",
+            "Mọi giao dịch ngân hàng đều không cần xác thực."
+        ],
+        "correct": [
+            "Người dùng có thể sử dụng bí danh thay cho tên thật khi tham gia một số dịch vụ mạng."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__b5__q10",
+        "explanation": "Tính ẩn danh cho phép dùng nickname/bí danh, tuy nhiên cũng dễ bị kẻ xấu lợi dụng để lừa đảo."
+    }
+]

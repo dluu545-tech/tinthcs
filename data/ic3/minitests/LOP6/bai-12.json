@@ -1,0 +1,192 @@
+[
+    {
+        "question": "Trình bày thông tin ở dạng bảng mang lại ưu điểm gì?",
+        "type": "single",
+        "options": [
+            "Giúp thông tin được sắp xếp cô đọng, có cấu trúc rõ ràng, dễ so sánh và tìm kiếm.",
+            "Làm văn bản dài hơn và khó đọc hơn.",
+            "Chỉ dùng để vẽ tranh phong cảnh.",
+            "Không thể chứa các con số."
+        ],
+        "correct": [
+            "Giúp thông tin được sắp xếp cô đọng, có cấu trúc rõ ràng, dễ so sánh và tìm kiếm."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__b12__q1",
+        "explanation": "Bảng gồm các hàng và cột giúp tổ chức dữ liệu khoa học, dễ đối chiếu (như thời khóa biểu, bảng điểm)."
+    },
+    {
+        "question": "Trong phần mềm soạn thảo văn bản Word, để chèn một bảng vào văn bản, em chọn thẻ nào trên thanh công cụ?",
+        "type": "single",
+        "options": [
+            "Thẻ Insert → chọn lệnh Table.",
+            "Thẻ View → chọn lệnh Zoom.",
+            "Thẻ Mailings → chọn lệnh Envelopes.",
+            "Thẻ Review → chọn lệnh Spelling."
+        ],
+        "correct": [
+            "Thẻ Insert → chọn lệnh Table."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__b12__q2",
+        "explanation": "Lệnh Table nằm trong thẻ Insert (Chèn) cho phép chọn số cột và số hàng của bảng."
+    },
+    {
+        "question": "Giao của một hàng (Row) và một cột (Column) trong bảng được gọi là gì?",
+        "type": "single",
+        "options": [
+            "Ô (Cell).",
+            "Trang (Page).",
+            "Đoạn (Paragraph).",
+            "Đường viền (Border)."
+        ],
+        "correct": [
+            "Ô (Cell)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__b12__q3",
+        "explanation": "Mỗi ô là đơn vị cơ bản chứa dữ liệu tại vị trí giao nhau của hàng và cột."
+    },
+    {
+        "question": "Để gộp nhiều ô đang được chọn thành một ô duy nhất trong bảng, em sử dụng lệnh nào?",
+        "type": "single",
+        "options": [
+            "Merge Cells.",
+            "Split Cells.",
+            "Delete Table.",
+            "Insert Above."
+        ],
+        "correct": [
+            "Merge Cells."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__b12__q4",
+        "explanation": "Merge Cells dùng để gộp các ô liền kề thành một ô (ví dụ gộp hàng tiêu đề bảng)."
+    },
+    {
+        "question": "Lệnh Split Cells trong thao tác với bảng có chức năng gì?",
+        "type": "single",
+        "options": [
+            "Chia một ô thành nhiều ô nhỏ hơn.",
+            "Gộp tất cả các cột thành một cột.",
+            "Xóa toàn bộ nội dung trong bảng.",
+            "Tô màu nền cho trang giấy."
+        ],
+        "correct": [
+            "Chia một ô thành nhiều ô nhỏ hơn."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__b12__q5",
+        "explanation": "Split Cells tách ô hiện tại thành số hàng và số cột mới theo ý muốn."
+    },
+    {
+        "question": "Để chèn thêm một hàng mới nằm phía dưới hàng hiện tại trong bảng, em chọn lệnh nào?",
+        "type": "single",
+        "options": [
+            "Insert Below.",
+            "Insert Above.",
+            "Insert Left.",
+            "Insert Right."
+        ],
+        "correct": [
+            "Insert Below."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__b12__q6",
+        "explanation": "Insert Below chèn thêm hàng ở phía dưới; Insert Above chèn hàng ở phía trên."
+    },
+    {
+        "question": "Muốn thay đổi độ rộng của một cột trong bảng bằng thao tác chuột, em thực hiện như thế nào?",
+        "type": "single",
+        "options": [
+            "Đưa con trỏ chuột vào đường biên của cột cho đến khi xuất hiện mũi tên hai chiều rồi kéo thả.",
+            "Nháy đúp chuột vào giữa trang giấy.",
+            "Nhấn phím Esc trên bàn phím.",
+            "Chọn lệnh Close để đóng văn bản."
+        ],
+        "correct": [
+            "Đưa con trỏ chuột vào đường biên của cột cho đến khi xuất hiện mũi tên hai chiều rồi kéo thả."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__b12__q7",
+        "explanation": "Kéo thả đường biên cột hoặc hàng giúp điều chỉnh kích thước vừa vặn với nội dung."
+    },
+    {
+        "question": "Để xóa một hàng đang chọn trong bảng (không chỉ xóa chữ mà xóa cả ô của hàng đó), em chọn lệnh nào?",
+        "type": "single",
+        "options": [
+            "Delete Rows.",
+            "Nhấn phím Spacebar.",
+            "Merge Cells.",
+            "Copy."
+        ],
+        "correct": [
+            "Delete Rows."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__b12__q8",
+        "explanation": "Delete Rows xóa hẳn hàng được chọn khỏi cấu trúc bảng; phím Delete thông thường chỉ xóa nội dung chữ bên trong."
+    },
+    {
+        "question": "Trong các nội dung sau, nội dung nào phù hợp nhất để trình bày ở dạng bảng?",
+        "type": "single",
+        "options": [
+            "Thời khóa biểu các tiết học trong tuần của lớp 6A1.",
+            "Một bài thơ lục bát.",
+            "Một bức thư thăm hỏi ông bà.",
+            "Một câu chuyện cổ tích."
+        ],
+        "correct": [
+            "Thời khóa biểu các tiết học trong tuần của lớp 6A1."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__b12__q9",
+        "explanation": "Thời khóa biểu có cấu trúc theo Thứ (cột) và Tiết học (hàng) nên trình bày dạng bảng rất trực quan."
+    },
+    {
+        "question": "Khi sử dụng chức năng sắp xếp dữ liệu tự động trong bảng (Sort) đối với danh sách họ tên tiếng Việt, người dùng cần lưu ý điều gì?",
+        "type": "single",
+        "options": [
+            "Kiểm tra lại kết quả vì công cụ tự động có thể sắp xếp theo họ hoặc chưa chuẩn hoàn toàn thứ tự dấu tiếng Việt.",
+            "Không bao giờ cần kiểm tra lại.",
+            "Chức năng sắp xếp sẽ xóa hết tên học sinh.",
+            "Chỉ sắp xếp được các bảng có 1 hàng."
+        ],
+        "correct": [
+            "Kiểm tra lại kết quả vì công cụ tự động có thể sắp xếp theo họ hoặc chưa chuẩn hoàn toàn thứ tự dấu tiếng Việt."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__b12__q10",
+        "explanation": "Công cụ tự động hỗ trợ nhanh nhưng con người vẫn cần rà soát và điều chỉnh cho phù hợp quy tắc tiếng Việt."
+    }
+]

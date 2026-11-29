@@ -1,0 +1,192 @@
+[
+    {
+        "question": "Máy tìm kiếm (Search Engine) là gì?",
+        "type": "single",
+        "options": [
+            "Một website đặc biệt giúp người dùng tìm kiếm thông tin trên Internet thông qua các từ khóa.",
+            "Một thiết bị phần cứng gắn thêm vào màn hình.",
+            "Một loại ổ cứng di động dung lượng lớn.",
+            "Phần mềm dùng để vẽ sơ đồ tư duy."
+        ],
+        "correct": [
+            "Một website đặc biệt giúp người dùng tìm kiếm thông tin trên Internet thông qua các từ khóa."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__b7__q1",
+        "explanation": "Máy tìm kiếm (Google, Bing, Cốc Cốc, Yahoo...) lập chỉ mục các trang web và trả về kết quả khớp với từ khóa."
+    },
+    {
+        "question": "Địa chỉ website nào sau đây là máy tìm kiếm phổ biến?",
+        "type": "single",
+        "options": [
+            "www.google.com và www.bing.com",
+            "www.microsoft.com/word",
+            "www.paint.net",
+            "www.unikey.org"
+        ],
+        "correct": [
+            "www.google.com và www.bing.com"
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__b7__q2",
+        "explanation": "Google và Bing là hai máy tìm kiếm thông tin phổ biến toàn cầu."
+    },
+    {
+        "question": "Từ khóa (Keyword) trong tìm kiếm thông tin là gì?",
+        "type": "single",
+        "options": [
+            "Một từ hoặc cụm từ ngắn gọn thể hiện nội dung chính cần tìm kiếm.",
+            "Mật khẩu đăng nhập vào máy tính.",
+            "Tên của nhà cung cấp dịch vụ Internet.",
+            "Toàn bộ nội dung một cuốn sách dài."
+        ],
+        "correct": [
+            "Một từ hoặc cụm từ ngắn gọn thể hiện nội dung chính cần tìm kiếm."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__b7__q3",
+        "explanation": "Lựa chọn từ khóa ngắn gọn, chính xác giúp máy tìm kiếm trả về kết quả đúng trọng tâm."
+    },
+    {
+        "question": "Kết quả trả về của máy tìm kiếm thường có dạng gì?",
+        "type": "single",
+        "options": [
+            "Danh sách các liên kết dưới dạng văn bản, hình ảnh hoặc video.",
+            "Chỉ duy nhất một tệp âm thanh.",
+            "Một tệp bảng tính Excel tải sẵn về máy.",
+            "Chỉ hiển thị địa chỉ nhà riêng."
+        ],
+        "correct": [
+            "Danh sách các liên kết dưới dạng văn bản, hình ảnh hoặc video."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__b7__q4",
+        "explanation": "Máy tìm kiếm trả về danh sách liên kết dẫn tới các trang web chứa văn bản, hình ảnh, tin tức hoặc video liên quan."
+    },
+    {
+        "question": "Để thu hẹp phạm vi tìm kiếm, yêu cầu máy tìm kiếm trả về kết quả chứa chính xác cụm từ 'lớp vỏ Trái Đất', em nên nhập từ khóa như thế nào?",
+        "type": "single",
+        "options": [
+            "\"lớp vỏ Trái Đất\" (đặt cụm từ trong dấu ngoặc kép).",
+            "lớp + vỏ + Trái + Đất",
+            "LỚP VỎ TRÁI ĐẤT?",
+            "(lớp-vỏ-Trái-Đất)"
+        ],
+        "correct": [
+            "\"lớp vỏ Trái Đất\" (đặt cụm từ trong dấu ngoặc kép)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__b7__q5",
+        "explanation": "Đặt từ khóa trong dấu ngoặc kép \"...\" giúp tìm kiếm chính xác cụm từ theo đúng thứ tự các từ."
+    },
+    {
+        "question": "Để lưu một hình ảnh tìm thấy trên trang web về máy tính, em thực hiện thao tác nào?",
+        "type": "single",
+        "options": [
+            "Nháy nút phải chuột vào hình ảnh và chọn 'Lưu hình ảnh thành...' (Save image as...).",
+            "Nhấn phím Delete trên bàn phím.",
+            "Nháy đúp chuột vào thanh địa chỉ.",
+            "Chọn lệnh Shut down để tắt máy."
+        ],
+        "correct": [
+            "Nháy nút phải chuột vào hình ảnh và chọn 'Lưu hình ảnh thành...' (Save image as...)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__b7__q6",
+        "explanation": "Bảng chọn tắt chuột phải trên ảnh cung cấp lệnh Lưu hình ảnh thành... để tải ảnh về thư mục trên máy."
+    },
+    {
+        "question": "Sau khi bôi đen đoạn văn bản hay trên trang web, tổ hợp phím nào dùng để sao chép đoạn văn bản đó?",
+        "type": "single",
+        "options": [
+            "Ctrl + C",
+            "Ctrl + V",
+            "Ctrl + S",
+            "Ctrl + Z"
+        ],
+        "correct": [
+            "Ctrl + C"
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__b7__q7",
+        "explanation": "Ctrl + C là phím tắt sao chép (Copy), sau đó dùng Ctrl + V để dán (Paste) vào tệp soạn thảo."
+    },
+    {
+        "question": "Khi sử dụng máy tìm kiếm, các kết quả phù hợp nhất với từ khóa thường xuất hiện ở đâu?",
+        "type": "single",
+        "options": [
+            "Ở những vị trí đầu tiên của danh sách kết quả.",
+            "Ở trang kết quả cuối cùng.",
+            "Ẩn đi không hiển thị.",
+            "Trong thùng rác của máy tính."
+        ],
+        "correct": [
+            "Ở những vị trí đầu tiên của danh sách kết quả."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__b7__q8",
+        "explanation": "Thuật toán xếp hạng của máy tìm kiếm ưu tiên đưa các trang web liên quan nhất lên đầu danh sách."
+    },
+    {
+        "question": "Vì sao khi tìm được thông tin trên Internet, học sinh cần kiểm tra và chọn lọc thông tin trước khi sử dụng?",
+        "type": "single",
+        "options": [
+            "Vì trên Internet có nhiều nguồn tin chưa được kiểm duyệt, có thể sai lệch hoặc lỗi thời.",
+            "Vì máy tìm kiếm luôn chỉ đưa ra thông tin sai.",
+            "Vì mọi trang web đều cấm học sinh đọc thông tin.",
+            "Vì thông tin trên mạng không thể sao chép được."
+        ],
+        "correct": [
+            "Vì trên Internet có nhiều nguồn tin chưa được kiểm duyệt, có thể sai lệch hoặc lỗi thời."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__b7__q9",
+        "explanation": "Cần đối chiếu nguồn tin uy tín (như trang giáo dục, cơ quan chính thống) để đảm bảo độ chính xác."
+    },
+    {
+        "question": "Việc ứng dụng Trí tuệ nhân tạo (AI) vào máy tìm kiếm hiện đại mang lại lợi ích gì cho học sinh?",
+        "type": "single",
+        "options": [
+            "Hiểu được câu hỏi tự nhiên, tóm tắt thông tin nhanh và gợi ý từ khóa liên quan chính xác hơn.",
+            "Xóa sạch toàn bộ dữ liệu trên ổ cứng.",
+            "Không cần kết nối Internet vẫn tra cứu được tin tức mới nhất.",
+            "Tự động đi học thay cho học sinh."
+        ],
+        "correct": [
+            "Hiểu được câu hỏi tự nhiên, tóm tắt thông tin nhanh và gợi ý từ khóa liên quan chính xác hơn."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__b7__q10",
+        "explanation": "AI giúp máy tìm kiếm hiểu ngữ cảnh câu hỏi và tổng hợp câu trả lời súc tích phục vụ học tập."
+    }
+]

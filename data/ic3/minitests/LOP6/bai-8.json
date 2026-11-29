@@ -1,0 +1,192 @@
+[
+    {
+        "question": "Thư điện tử (Email) là gì?",
+        "type": "single",
+        "options": [
+            "Dịch vụ chuyển và nhận thư qua mạng máy tính bằng phương tiện điện tử.",
+            "Dịch vụ gửi bưu phẩm bằng xe tải qua đường bưu điện.",
+            "Một phần mềm dùng để chỉnh sửa ảnh.",
+            "Một loại thiết bị lưu trữ gắn ngoài."
+        ],
+        "correct": [
+            "Dịch vụ chuyển và nhận thư qua mạng máy tính bằng phương tiện điện tử."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__b8__q1",
+        "explanation": "Thư điện tử (Electronic Mail) cho phép soạn, gửi, nhận và lưu trữ thư nhanh chóng qua Internet."
+    },
+    {
+        "question": "Cấu trúc chuẩn của một địa chỉ thư điện tử là gì?",
+        "type": "single",
+        "options": [
+            "<Tên đăng nhập>@<Địa chỉ máy chủ thư điện tử>",
+            "<Địa chỉ máy chủ thư điện tử>@<Tên đăng nhập>",
+            "www.<Tên đăng nhập>.vn",
+            "https://<Tên đăng nhập>"
+        ],
+        "correct": [
+            "<Tên đăng nhập>@<Địa chỉ máy chủ thư điện tử>"
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__b8__q2",
+        "explanation": "Hai phần của địa chỉ email được ngăn cách bởi kí hiệu @ (ví dụ: annguyen6a1@gmail.com)."
+    },
+    {
+        "question": "Địa chỉ thư điện tử nào sau đây được viết đúng quy tắc?",
+        "type": "single",
+        "options": [
+            "minh_anh_6a@gmail.com",
+            "minh anh 6a@gmail.com",
+            "minh_anh_6a.gmail.com",
+            "@minh_anh_6a@gmail.com"
+        ],
+        "correct": [
+            "minh_anh_6a@gmail.com"
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__b8__q3",
+        "explanation": "Địa chỉ email không chứa dấu cách, không dấu tiếng Việt và có duy nhất một kí tự @."
+    },
+    {
+        "question": "Ưu điểm nổi bật của thư điện tử so với thư giấy truyền thống là gì?",
+        "type": "single",
+        "options": [
+            "Gửi nhận gần như tức thời, chi phí thấp, gửi đồng thời cho nhiều người và đính kèm được tệp dữ liệu.",
+            "Không cần sử dụng máy tính hay điện thoại.",
+            "Không cần kết nối mạng Internet.",
+            "Không bao giờ nhận được thư quảng cáo."
+        ],
+        "correct": [
+            "Gửi nhận gần như tức thời, chi phí thấp, gửi đồng thời cho nhiều người và đính kèm được tệp dữ liệu."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__b8__q4",
+        "explanation": "Email tiết kiệm thời gian, chi phí và hỗ trợ đính kèm tệp văn bản, hình ảnh, bài trình chiếu."
+    },
+    {
+        "question": "Nhược điểm hoặc nguy cơ có thể gặp phải khi sử dụng dịch vụ thư điện tử là gì?",
+        "type": "single",
+        "options": [
+            "Phải có thiết bị kết nối mạng; có thể nhận phải thư rác (spam) hoặc thư chứa mã độc lừa đảo.",
+            "Mất hàng tuần lễ thư mới tới tay người nhận.",
+            "Mỗi lần gửi thư phải dán tem giấy.",
+            "Chỉ gửi được tối đa 10 chữ cái."
+        ],
+        "correct": [
+            "Phải có thiết bị kết nối mạng; có thể nhận phải thư rác (spam) hoặc thư chứa mã độc lừa đảo."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__b8__q5",
+        "explanation": "Người dùng email cần cảnh giác với thư rác, thư giả mạo chứa liên kết độc hại."
+    },
+    {
+        "question": "Trong giao diện hộp thư điện tử, mục 'Hộp thư đến' (Inbox) dùng để làm gì?",
+        "type": "single",
+        "options": [
+            "Chứa các thư điện tử mà người khác gửi tới cho em.",
+            "Chứa các thư em đang viết dở chưa gửi.",
+            "Chứa các thư em đã xóa bỏ.",
+            "Chứa danh sách mật khẩu của bạn bè."
+        ],
+        "correct": [
+            "Chứa các thư điện tử mà người khác gửi tới cho em."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__b8__q6",
+        "explanation": "Inbox lưu trữ toàn bộ thư nhận được từ người gửi khác."
+    },
+    {
+        "question": "Biểu tượng chiếc kẹp giấy (Attach files) khi soạn thư điện tử có chức năng gì?",
+        "type": "single",
+        "options": [
+            "Đính kèm tệp tin (văn bản, hình ảnh, bài tập...) gửi kèm theo thư.",
+            "Xóa vĩnh viễn bức thư đang soạn.",
+            "Đổi mật khẩu tài khoản email.",
+            "Đăng xuất khỏi hộp thư."
+        ],
+        "correct": [
+            "Đính kèm tệp tin (văn bản, hình ảnh, bài tập...) gửi kèm theo thư."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__b8__q7",
+        "explanation": "Nút đính kèm (biểu tượng kẹp giấy) cho phép tải tệp từ máy tính lên để gửi cùng nội dung thư."
+    },
+    {
+        "question": "Sau khi sử dụng xong hộp thư điện tử trên máy tính dùng chung ở phòng thực hành, em cần làm gì để bảo vệ tài khoản?",
+        "type": "single",
+        "options": [
+            "Nháy nút Đăng xuất (Sign out) khỏi tài khoản thư điện tử.",
+            "Chỉ cần tắt màn hình mà không đăng xuất.",
+            "Ghi lại mật khẩu lên bàn phím.",
+            "Để nguyên hộp thư mở cho bạn sau dùng tiếp."
+        ],
+        "correct": [
+            "Nháy nút Đăng xuất (Sign out) khỏi tài khoản thư điện tử."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__b8__q8",
+        "explanation": "Đăng xuất giúp ngăn người sử dụng máy tính tiếp theo đọc trộm hoặc mạo danh gửi thư từ tài khoản của em."
+    },
+    {
+        "question": "Mục 'Tiêu đề thư' (Subject) khi soạn email nên được viết như thế nào?",
+        "type": "single",
+        "options": [
+            "Ngắn gọn, tóm tắt rõ nội dung chính của bức thư.",
+            "Bỏ trống hoàn toàn trong mọi trường hợp.",
+            "Chép toàn bộ nội dung bài văn dài vào ô tiêu đề.",
+            "Gõ các kí tự ngẫu nhiên vô nghĩa."
+        ],
+        "correct": [
+            "Ngắn gọn, tóm tắt rõ nội dung chính của bức thư."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__b8__q9",
+        "explanation": "Tiêu đề rõ ràng giúp người nhận dễ dàng biết mục đích bức thư và phân loại thư thuận tiện."
+    },
+    {
+        "question": "Tính năng tự động phân loại và chặn 'Thư rác' (Spam) trong các dịch vụ email hiện nay ứng dụng công nghệ gì?",
+        "type": "single",
+        "options": [
+            "Trí tuệ nhân tạo (AI) nhận diện mẫu thư quảng cáo, lừa đảo.",
+            "Phần mềm vẽ đồ họa 3D.",
+            "Thiết bị máy in laser.",
+            "Bộ định tuyến không dây."
+        ],
+        "correct": [
+            "Trí tuệ nhân tạo (AI) nhận diện mẫu thư quảng cáo, lừa đảo."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__b8__q10",
+        "explanation": "AI phân tích nội dung, người gửi và hành vi để tự động lọc thư rác, bảo vệ hộp thư người dùng."
+    }
+]

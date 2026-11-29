@@ -1,0 +1,287 @@
+[
+    {
+        "question": "Sơ đồ tư duy là gì?",
+        "type": "single",
+        "options": [
+            "Phương pháp trình bày thông tin một cách trực quan bằng cách sử dụng từ khóa, hình ảnh và các đường nhánh nối từ chủ đề trung tâm.",
+            "Một bảng tính chỉ gồm các con số thống kê.",
+            "Một đoạn văn bản dài viết liền mạch không xuống dòng.",
+            "Một tệp âm thanh ghi âm bài giảng."
+        ],
+        "correct": [
+            "Phương pháp trình bày thông tin một cách trực quan bằng cách sử dụng từ khóa, hình ảnh và các đường nhánh nối từ chủ đề trung tâm."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__ontap3__q1",
+        "explanation": "Sơ đồ tư duy hệ thống hóa ý tưởng xung quanh một chủ đề trung tâm thông qua các nhánh chính và nhánh phụ."
+    },
+    {
+        "question": "Thành phần nằm ở vị trí trung tâm của một sơ đồ tư duy là gì?",
+        "type": "single",
+        "options": [
+            "Tên chủ đề chính (ý tưởng trung tâm) của sơ đồ.",
+            "Tên tác giả phần mềm.",
+            "Danh sách tài liệu tham khảo.",
+            "Số trang của văn bản."
+        ],
+        "correct": [
+            "Tên chủ đề chính (ý tưởng trung tâm) của sơ đồ."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__ontap3__q2",
+        "explanation": "Chủ đề trung tâm đặt ở giữa trang, từ đó tỏa ra các nhánh ý chính."
+    },
+    {
+        "question": "Lợi ích nổi bật nhất của sơ đồ tư duy trong học tập là gì?",
+        "type": "single",
+        "options": [
+            "Giúp tóm tắt kiến thức trực quan, dễ nhìn thấy mối liên hệ giữa các ý và ghi nhớ lâu hơn.",
+            "Tự động giải các phương trình toán học phức tạp.",
+            "Thay thế hoàn toàn việc làm bài tập thực hành.",
+            "Giúp máy tính kết nối Wi-Fi nhanh hơn."
+        ],
+        "correct": [
+            "Giúp tóm tắt kiến thức trực quan, dễ nhìn thấy mối liên hệ giữa các ý và ghi nhớ lâu hơn."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__ontap3__q3",
+        "explanation": "Sơ đồ tư duy tận dụng màu sắc, hình ảnh và cấu trúc phân cấp giúp não bộ ghi nhớ hiệu quả."
+    },
+    {
+        "question": "Định dạng văn bản là gì?",
+        "type": "single",
+        "options": [
+            "Thay đổi kiểu dáng, bố cục của các thành phần trong văn bản để văn bản đẹp, rõ ràng và dễ đọc hơn.",
+            "Sửa lỗi chính tả và viết lại toàn bộ nội dung câu chuyện.",
+            "Xóa toàn bộ hình ảnh có trong tài liệu.",
+            "Đổi tên tệp tin trong thư mục."
+        ],
+        "correct": [
+            "Thay đổi kiểu dáng, bố cục của các thành phần trong văn bản để văn bản đẹp, rõ ràng và dễ đọc hơn."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__ontap3__q4",
+        "explanation": "Định dạng văn bản gồm định dạng kí tự, định dạng đoạn văn bản và định dạng trang."
+    },
+    {
+        "question": "Định dạng kí tự bao gồm các thuộc tính cơ bản nào?",
+        "type": "single",
+        "options": [
+            "Phông chữ, cỡ chữ, kiểu chữ (đậm, nghiêng, gạch chân) và màu chữ.",
+            "Căn lề đoạn văn và khoảng cách giữa các đoạn.",
+            "Hướng trang giấy và kích thước lề trang.",
+            "Đánh số trang ở chân trang."
+        ],
+        "correct": [
+            "Phông chữ, cỡ chữ, kiểu chữ (đậm, nghiêng, gạch chân) và màu chữ."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__ontap3__q5",
+        "explanation": "Các lệnh định dạng kí tự nằm trong nhóm lệnh Font trên thẻ Home của phần mềm soạn thảo."
+    },
+    {
+        "question": "Trong phần mềm soạn thảo văn bản Microsoft Word, tổ hợp phím nào dùng để định dạng chữ in đậm?",
+        "type": "single",
+        "options": [
+            "Ctrl + B",
+            "Ctrl + I",
+            "Ctrl + U",
+            "Ctrl + E"
+        ],
+        "correct": [
+            "Ctrl + B"
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__ontap3__q6",
+        "explanation": "Ctrl + B (Bold: in đậm), Ctrl + I (Italic: in nghiêng), Ctrl + U (Underline: gạch chân)."
+    },
+    {
+        "question": "Trình bày thông tin ở dạng bảng mang lại ưu điểm gì?",
+        "type": "single",
+        "options": [
+            "Giúp thông tin được sắp xếp cô đọng, có cấu trúc rõ ràng, dễ so sánh và tìm kiếm.",
+            "Làm văn bản dài hơn và khó đọc hơn.",
+            "Chỉ dùng để vẽ tranh phong cảnh.",
+            "Không thể chứa các con số."
+        ],
+        "correct": [
+            "Giúp thông tin được sắp xếp cô đọng, có cấu trúc rõ ràng, dễ so sánh và tìm kiếm."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__ontap3__q7",
+        "explanation": "Bảng gồm các hàng và cột giúp tổ chức dữ liệu khoa học, dễ đối chiếu (như thời khóa biểu, bảng điểm)."
+    },
+    {
+        "question": "Trong phần mềm soạn thảo văn bản Word, để chèn một bảng vào văn bản, em chọn thẻ nào trên thanh công cụ?",
+        "type": "single",
+        "options": [
+            "Thẻ Insert → chọn lệnh Table.",
+            "Thẻ View → chọn lệnh Zoom.",
+            "Thẻ Mailings → chọn lệnh Envelopes.",
+            "Thẻ Review → chọn lệnh Spelling."
+        ],
+        "correct": [
+            "Thẻ Insert → chọn lệnh Table."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__ontap3__q8",
+        "explanation": "Lệnh Table nằm trong thẻ Insert (Chèn) cho phép chọn số cột và số hàng của bảng."
+    },
+    {
+        "question": "Giao của một hàng (Row) và một cột (Column) trong bảng được gọi là gì?",
+        "type": "single",
+        "options": [
+            "Ô (Cell).",
+            "Trang (Page).",
+            "Đoạn (Paragraph).",
+            "Đường viền (Border)."
+        ],
+        "correct": [
+            "Ô (Cell)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__ontap3__q9",
+        "explanation": "Mỗi ô là đơn vị cơ bản chứa dữ liệu tại vị trí giao nhau của hàng và cột."
+    },
+    {
+        "question": "Công cụ 'Tìm kiếm và thay thế' (Find and Replace) trong phần mềm soạn thảo văn bản có tác dụng gì?",
+        "type": "single",
+        "options": [
+            "Tìm nhanh vị trí của một từ/cụm từ trong văn bản và tự động thay thế bằng từ/cụm từ khác.",
+            "Tìm kiếm hình ảnh trên mạng Internet.",
+            "Thay thế màn hình máy tính.",
+            "Dịch văn bản sang tiếng Pháp."
+        ],
+        "correct": [
+            "Tìm nhanh vị trí của một từ/cụm từ trong văn bản và tự động thay thế bằng từ/cụm từ khác."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__ontap3__q10",
+        "explanation": "Find and Replace giúp sửa lỗi lặp lại hoặc cập nhật từ ngữ trên văn bản dài cực kì nhanh chóng."
+    },
+    {
+        "question": "Trong Microsoft Word, tổ hợp phím tắt nào dùng để mở nhanh hộp thoại Tìm kiếm (Find)?",
+        "type": "single",
+        "options": [
+            "Ctrl + F",
+            "Ctrl + H",
+            "Ctrl + P",
+            "Ctrl + N"
+        ],
+        "correct": [
+            "Ctrl + F"
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 11,
+        "uid": "thcs__lop6__ontap3__q11",
+        "explanation": "Ctrl + F (Find) mở khung tìm kiếm; Ctrl + H mở hộp thoại Tìm kiếm và Thay thế (Find and Replace)."
+    },
+    {
+        "question": "Tổ hợp phím tắt nào mở nhanh hộp thoại Tìm kiếm và Thay thế (Find and Replace) trong Word?",
+        "type": "single",
+        "options": [
+            "Ctrl + H",
+            "Ctrl + F",
+            "Ctrl + A",
+            "Ctrl + X"
+        ],
+        "correct": [
+            "Ctrl + H"
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 12,
+        "uid": "thcs__lop6__ontap3__q12",
+        "explanation": "Ctrl + H mở trực tiếp thẻ Replace với hai ô Find what và Replace with."
+    },
+    {
+        "question": "Để sản phẩm 'Sổ lưu niệm' của lớp thêm sinh động và trực quan, em có thể kết hợp những dạng thông tin nào vào trang văn bản?",
+        "type": "single",
+        "options": [
+            "Văn bản định dạng đẹp, hình ảnh kỉ niệm và bảng biểu danh sách thành viên.",
+            "Chỉ có duy nhất một dòng chữ đen trên nền trắng.",
+            "Chỉ có các con số nhị phân 0 và 1.",
+            "Chỉ có các công thức toán học."
+        ],
+        "correct": [
+            "Văn bản định dạng đẹp, hình ảnh kỉ niệm và bảng biểu danh sách thành viên."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 13,
+        "uid": "thcs__lop6__ontap3__q13",
+        "explanation": "Sổ lưu niệm kết hợp hài hòa văn bản, hình ảnh minh họa và bảng thông tin tạo nên sản phẩm số hấp dẫn."
+    },
+    {
+        "question": "Trong phần mềm soạn thảo văn bản, lệnh nào dùng để chèn hình ảnh từ máy tính vào trang sổ lưu niệm?",
+        "type": "single",
+        "options": [
+            "Insert → Pictures.",
+            "Insert → Page Number.",
+            "Home → Font Color.",
+            "Layout → Margins."
+        ],
+        "correct": [
+            "Insert → Pictures."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 14,
+        "uid": "thcs__lop6__ontap3__q14",
+        "explanation": "Thẻ Insert → Pictures cho phép chọn tệp ảnh từ thiết bị để chèn vào vị trí con trỏ."
+    },
+    {
+        "question": "Khi chèn ảnh vào văn bản, muốn chữ bao quanh hình ảnh hoặc đưa ảnh làm nền dưới chữ, em sử dụng tùy chọn nào của ảnh?",
+        "type": "single",
+        "options": [
+            "Wrap Text (như Square, Tight, Behind Text...).",
+            "Crop (Cắt ảnh).",
+            "Find and Replace.",
+            "Sort (Sắp xếp)."
+        ],
+        "correct": [
+            "Wrap Text (như Square, Tight, Behind Text...)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 15,
+        "uid": "thcs__lop6__ontap3__q15",
+        "explanation": "Wrap Text quy định cách bố trí văn bản xung quanh đối tượng hình ảnh."
+    }
+]

@@ -1,0 +1,287 @@
+[
+    {
+        "question": "Phát biểu nào sau đây phân biệt đúng nhất giữa thông tin và dữ liệu?",
+        "type": "single",
+        "options": [
+            "Dữ liệu là các con số, chữ viết, hình ảnh, âm thanh được ghi trên vật mang tin; thông tin là sự hiểu biết rút ra từ dữ liệu đó.",
+            "Thông tin là các con số chưa qua xử lí; dữ liệu là kết quả sau khi bộ não hiểu được.",
+            "Thông tin và dữ liệu hoàn toàn giống nhau, chỉ khác cách gọi tên.",
+            "Dữ liệu chỉ tồn tại bên trong máy tính, còn thông tin chỉ tồn tại trên sách báo."
+        ],
+        "correct": [
+            "Dữ liệu là các con số, chữ viết, hình ảnh, âm thanh được ghi trên vật mang tin; thông tin là sự hiểu biết rút ra từ dữ liệu đó."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__ontap1__q1",
+        "explanation": "Dữ liệu là hình thức thể hiện (số, văn bản, hình ảnh, âm thanh) lưu trên vật mang tin; thông tin là ý nghĩa, sự hiểu biết mà con người thu nhận được."
+    },
+    {
+        "question": "Vật nào sau đây đóng vai trò là vật mang tin?",
+        "type": "single",
+        "options": [
+            "Tờ giấy ghi thời khóa biểu của lớp.",
+            "Sự hiểu biết của em về giờ vào học tiết 1.",
+            "Suy nghĩ của em khi chuẩn bị sách vở.",
+            "Quyết định đi học đúng giờ của học sinh."
+        ],
+        "correct": [
+            "Tờ giấy ghi thời khóa biểu của lớp."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__ontap1__q2",
+        "explanation": "Vật mang tin là phương tiện dùng để lưu trữ và truyền tải dữ liệu (như giấy viết, đĩa CD, thẻ nhớ, bảng hiệu...)."
+    },
+    {
+        "question": "Bạn An xem bản tin dự báo thời tiết trên ti vi thấy biểu tượng đám mây mưa và con số 24°C, từ đó An biết hôm nay trời mưa và mát nên mang theo áo mưa. Đâu là thông tin trong tình huống này?",
+        "type": "single",
+        "options": [
+            "Hôm nay trời mưa và mát.",
+            "Chiếc ti vi đang phát sóng.",
+            "Con số 24°C hiển thị trên màn hình.",
+            "Biểu tượng đám mây có hạt mưa."
+        ],
+        "correct": [
+            "Hôm nay trời mưa và mát."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__ontap1__q3",
+        "explanation": "Con số 24°C và hình đám mây là dữ liệu; ti vi là vật mang tin; điều An hiểu ra 'hôm nay trời mưa và mát' chính là thông tin."
+    },
+    {
+        "question": "Quá trình xử lí thông tin của con người và máy tính gồm bốn hoạt động cơ bản nào?",
+        "type": "single",
+        "options": [
+            "Thu nhận, lưu trữ, xử lí và truyền thông tin.",
+            "Nhập văn bản, vẽ hình, tính toán và in ấn.",
+            "Bật máy, gõ phím, lưu tệp và tắt máy.",
+            "Đọc sách, ghi vở, học thuộc và làm bài."
+        ],
+        "correct": [
+            "Thu nhận, lưu trữ, xử lí và truyền thông tin."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__ontap1__q4",
+        "explanation": "Bốn hoạt động cơ bản trong quá trình xử lí thông tin là: Thu nhận, Lưu trữ, Xử lí (biến đổi) và Truyền thông tin."
+    },
+    {
+        "question": "Hoạt động nào sau đây thuộc bước 'Thu nhận thông tin' của con người?",
+        "type": "single",
+        "options": [
+            "Mắt quan sát thấy xe cộ đang đi lại trên đường.",
+            "Ghi chép nội dung bài học vào vở.",
+            "Tính nhẩm kết quả phép cộng hai số.",
+            "Thuyết trình bài làm trước cả lớp."
+        ],
+        "correct": [
+            "Mắt quan sát thấy xe cộ đang đi lại trên đường."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__ontap1__q5",
+        "explanation": "Con người thu nhận thông tin từ thế giới bên ngoài thông qua các giác quan (thị giác, thính giác, xúc giác...)."
+    },
+    {
+        "question": "Việc em chép nội dung bài giảng trên bảng vào vở thuộc hoạt động nào trong quá trình xử lí thông tin?",
+        "type": "single",
+        "options": [
+            "Lưu trữ thông tin.",
+            "Thu nhận thông tin.",
+            "Xử lí thông tin.",
+            "Tiêu hủy thông tin."
+        ],
+        "correct": [
+            "Lưu trữ thông tin."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__ontap1__q6",
+        "explanation": "Ghi chép vào vở giúp lưu giữ thông tin ra vật mang tin bên ngoài để tránh bị quên."
+    },
+    {
+        "question": "Trong máy tính, mọi thông tin (số, văn bản, hình ảnh, âm thanh) đều được biểu diễn dưới dạng nào?",
+        "type": "single",
+        "options": [
+            "Dãy bit (chỉ gồm hai kí hiệu 0 và 1).",
+            "Các chữ số thập phân từ 0 đến 9.",
+            "Bảng chữ cái tiếng Việt.",
+            "Các kí hiệu hình học."
+        ],
+        "correct": [
+            "Dãy bit (chỉ gồm hai kí hiệu 0 và 1)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__ontap1__q7",
+        "explanation": "Máy tính sử dụng hệ nhị phân với hai kí hiệu 0 và 1 (dãy bit) để biểu diễn mọi loại thông tin."
+    },
+    {
+        "question": "Đơn vị nhỏ nhất dùng để đo dung lượng thông tin trong máy tính là gì?",
+        "type": "single",
+        "options": [
+            "Bit.",
+            "Byte.",
+            "Kilobyte (KB).",
+            "Megabyte (MB)."
+        ],
+        "correct": [
+            "Bit."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__ontap1__q8",
+        "explanation": "Bit (viết tắt của Binary digIT) là đơn vị nhỏ nhất trong lưu trữ thông tin, nhận giá trị 0 hoặc 1."
+    },
+    {
+        "question": "1 Byte bằng bao nhiêu bit?",
+        "type": "single",
+        "options": [
+            "8 bit.",
+            "2 bit.",
+            "10 bit.",
+            "1024 bit."
+        ],
+        "correct": [
+            "8 bit."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__ontap1__q9",
+        "explanation": "Một byte gồm 8 bit liên tiếp nhau (ví dụ: 01000001)."
+    },
+    {
+        "question": "Mạng máy tính là gì?",
+        "type": "single",
+        "options": [
+            "Hai hay nhiều máy tính và các thiết bị được kết nối để truyền thông tin cho nhau.",
+            "Nhiều máy tính đặt trong cùng một phòng nhưng không nối với nhau.",
+            "Chỉ là một chiếc máy tính kết nối với chiếc chuột không dây.",
+            "Hệ thống dây điện cung cấp nguồn cho phòng máy."
+        ],
+        "correct": [
+            "Hai hay nhiều máy tính và các thiết bị được kết nối để truyền thông tin cho nhau."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__ontap1__q10",
+        "explanation": "Chỉ cần từ hai máy tính trở lên kết nối truyền thông tin cho nhau là tạo thành mạng máy tính."
+    },
+    {
+        "question": "Lợi ích chính của mạng máy tính là gì?",
+        "type": "single",
+        "options": [
+            "Trao đổi thông tin, chia sẻ dữ liệu và dùng chung các thiết bị trên mạng.",
+            "Làm tăng kích thước màn hình máy tính.",
+            "Giúp máy tính hoạt động không cần cài hệ điều hành.",
+            "Tự động sửa chữa phần cứng bị hỏng."
+        ],
+        "correct": [
+            "Trao đổi thông tin, chia sẻ dữ liệu và dùng chung các thiết bị trên mạng."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 11,
+        "uid": "thcs__lop6__ontap1__q11",
+        "explanation": "Mạng máy tính giúp người dùng liên lạc, chia sẻ tệp tin và dùng chung thiết bị như máy in, máy quét."
+    },
+    {
+        "question": "Mạng máy tính gồm ba thành phần chủ yếu nào?",
+        "type": "single",
+        "options": [
+            "Các thiết bị đầu cuối, các thiết bị kết nối và phần mềm mạng.",
+            "Bàn phím, chuột và màn hình.",
+            "Đĩa cứng, thẻ nhớ và USB.",
+            "Word, Excel và PowerPoint."
+        ],
+        "correct": [
+            "Các thiết bị đầu cuối, các thiết bị kết nối và phần mềm mạng."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 12,
+        "uid": "thcs__lop6__ontap1__q12",
+        "explanation": "Ba thành phần của mạng máy tính: Thiết bị đầu cuối, Thiết bị kết nối (đường truyền, Switch, Router...) và Phần mềm mạng."
+    },
+    {
+        "question": "Internet là gì?",
+        "type": "single",
+        "options": [
+            "Mạng kết nối hàng triệu mạng máy tính trên phạm vi toàn cầu.",
+            "Mạng nội bộ chỉ kết nối các máy tính trong một phòng học.",
+            "Tên của một phần mềm soạn thảo văn bản.",
+            "Một thiết bị phần cứng gắn bên trong thùng máy."
+        ],
+        "correct": [
+            "Mạng kết nối hàng triệu mạng máy tính trên phạm vi toàn cầu."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 13,
+        "uid": "thcs__lop6__ontap1__q13",
+        "explanation": "Internet là mạng của các mạng máy tính liên kết với nhau trên toàn thế giới."
+    },
+    {
+        "question": "Bốn đặc điểm chính của Internet là gì?",
+        "type": "single",
+        "options": [
+            "Tính toàn cầu, tính tương tác, tính dễ tiếp cận và tính không chủ sở hữu.",
+            "Tính bí mật, tính một chiều, tính độc quyền và tính cục bộ.",
+            "Tính trả phí cao, tính cố định, tính hữu hạn và tính riêng tư tuyệt đối.",
+            "Tính không dây, tính tự động, tính miễn phí hoàn toàn và tính an toàn tuyệt đối."
+        ],
+        "correct": [
+            "Tính toàn cầu, tính tương tác, tính dễ tiếp cận và tính không chủ sở hữu."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 14,
+        "uid": "thcs__lop6__ontap1__q14",
+        "explanation": "Theo SGK Tin học 6, 4 đặc điểm chính của Internet là: Toàn cầu, Tương tác, Dễ tiếp cận, Không chủ sở hữu."
+    },
+    {
+        "question": "Đặc điểm 'Tính không chủ sở hữu' của Internet có nghĩa là gì?",
+        "type": "single",
+        "options": [
+            "Internet là mạng công cộng toàn cầu, không thuộc sở hữu hay do bất kì cá nhân, tổ chức nào độc quyền điều hành.",
+            "Không ai được phép đưa thông tin lên Internet.",
+            "Mọi dữ liệu trên Internet đều không có bản quyền.",
+            "Chỉ một công ti duy nhất quản lí toàn bộ Internet."
+        ],
+        "correct": [
+            "Internet là mạng công cộng toàn cầu, không thuộc sở hữu hay do bất kì cá nhân, tổ chức nào độc quyền điều hành."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 15,
+        "uid": "thcs__lop6__ontap1__q15",
+        "explanation": "Internet hoạt động theo các giao thức chuẩn chung trên toàn cầu mà không thuộc quyền sở hữu riêng của tổ chức nào."
+    }
+]

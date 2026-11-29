@@ -1,0 +1,192 @@
+[
+    {
+        "question": "Thuật toán là gì?",
+        "type": "single",
+        "options": [
+            "Một dãy các chỉ dẫn rõ ràng, có trình tự sao cho khi thực hiện theo đúng chỉ dẫn đó thì từ đầu vào ta thu được đầu ra mong muốn.",
+            "Một thiết bị phần cứng gắn bên trong máy tính.",
+            "Tên của một loại ngôn ngữ lập trình.",
+            "Một tệp hình ảnh lưu trên thẻ nhớ."
+        ],
+        "correct": [
+            "Một dãy các chỉ dẫn rõ ràng, có trình tự sao cho khi thực hiện theo đúng chỉ dẫn đó thì từ đầu vào ta thu được đầu ra mong muốn."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__b15__q1",
+        "explanation": "Thuật toán mô tả các bước hữu hạn, rõ ràng để giải quyết một bài toán từ dữ liệu đầu vào (Input) tới kết quả đầu ra (Output)."
+    },
+    {
+        "question": "Trong mô tả thuật toán, hai yếu tố xác định bài toán gồm:",
+        "type": "single",
+        "options": [
+            "Đầu vào (Input) và Đầu ra (Output).",
+            "Bàn phím và Màn hình.",
+            "Tên tệp và Thư mục.",
+            "Phông chữ và Cỡ chữ."
+        ],
+        "correct": [
+            "Đầu vào (Input) và Đầu ra (Output)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__b15__q2",
+        "explanation": "Mọi bài toán tin học đều xác định rõ thông tin đã cho (Đầu vào) và kết quả cần tìm (Đầu ra)."
+    },
+    {
+        "question": "Cho bài toán: 'Tính diện tích hình chữ nhật có chiều dài a và chiều rộng b'. Đầu vào (Input) và Đầu ra (Output) của bài toán này là gì?",
+        "type": "single",
+        "options": [
+            "Đầu vào: chiều dài a, chiều rộng b; Đầu ra: diện tích hình chữ nhật.",
+            "Đầu vào: diện tích hình chữ nhật; Đầu ra: chiều dài a.",
+            "Đầu vào: chu vi hình tròn; Đầu ra: chiều rộng b.",
+            "Không có đầu vào, chỉ có đầu ra."
+        ],
+        "correct": [
+            "Đầu vào: chiều dài a, chiều rộng b; Đầu ra: diện tích hình chữ nhật."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__b15__q3",
+        "explanation": "Biết trước hai cạnh a, b (đầu vào) để tính ra diện tích S = a × b (đầu ra)."
+    },
+    {
+        "question": "Hai cách phổ biến để mô tả thuật toán là gì?",
+        "type": "single",
+        "options": [
+            "Liệt kê các bước bằng ngôn ngữ tự nhiên và dùng sơ đồ khối.",
+            "Chỉ dùng âm thanh và video.",
+            "Chỉ dùng bảng tính Excel.",
+            "Vẽ tranh phong cảnh và làm thơ."
+        ],
+        "correct": [
+            "Liệt kê các bước bằng ngôn ngữ tự nhiên và dùng sơ đồ khối."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__b15__q4",
+        "explanation": "Thuật toán thường được biểu diễn bằng cách liệt kê từng bước hoặc vẽ sơ đồ khối trực quan."
+    },
+    {
+        "question": "Trong sơ đồ khối mô tả thuật toán, hình thoi được dùng để thể hiện thao tác gì?",
+        "type": "single",
+        "options": [
+            "Kiểm tra điều kiện (rẽ nhánh).",
+            "Bắt đầu hoặc kết thúc thuật toán.",
+            "Thực hiện phép tính hoặc gán giá trị.",
+            "Nhập dữ liệu đầu vào."
+        ],
+        "correct": [
+            "Kiểm tra điều kiện (rẽ nhánh)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__b15__q5",
+        "explanation": "Quy ước sơ đồ khối: Hình oval (Bắt đầu/Kết thúc), Hình bình hành (Nhập/Xuất), Hình chữ nhật (Xử lí/Tính toán), Hình thoi (Kiểm tra điều kiện)."
+    },
+    {
+        "question": "Trong sơ đồ khối mô tả thuật toán, hình chữ nhật dùng để thể hiện bước nào?",
+        "type": "single",
+        "options": [
+            "Thực hiện các phép tính toán, xử lí dữ liệu.",
+            "Bắt đầu thuật toán.",
+            "Kiểm tra điều kiện đúng/sai.",
+            "Kết thúc thuật toán."
+        ],
+        "correct": [
+            "Thực hiện các phép tính toán, xử lí dữ liệu."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__b15__q6",
+        "explanation": "Hình chữ nhật biểu diễn các thao tác xử lí, tính toán."
+    },
+    {
+        "question": "Trong sơ đồ khối, hình bình hành thường dùng để biểu diễn thao tác nào?",
+        "type": "single",
+        "options": [
+            "Nhập đầu vào hoặc xuất đầu ra.",
+            "Kiểm tra điều kiện rẽ nhánh.",
+            "Kết thúc chương trình.",
+            "Lặp lại vô hạn."
+        ],
+        "correct": [
+            "Nhập đầu vào hoặc xuất đầu ra."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__b15__q7",
+        "explanation": "Hình bình hành dùng cho các bước nhập dữ liệu đầu vào và thông báo kết quả đầu ra."
+    },
+    {
+        "question": "Mũi tên nối giữa các hình trong sơ đồ khối có ý nghĩa gì?",
+        "type": "single",
+        "options": [
+            "Chỉ trình tự (hướng) thực hiện các bước tiếp theo của thuật toán.",
+            "Trang trí cho sơ đồ thêm đẹp.",
+            "Báo lỗi thuật toán.",
+            "Xóa bỏ bước trước đó."
+        ],
+        "correct": [
+            "Chỉ trình tự (hướng) thực hiện các bước tiếp theo của thuật toán."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__b15__q8",
+        "explanation": "Mũi tên xác định luồng điều khiển từ bước này sang bước kế tiếp."
+    },
+    {
+        "question": "Tính chất 'dừng' (hữu hạn) của thuật toán có nghĩa là gì?",
+        "type": "single",
+        "options": [
+            "Thuật toán phải kết thúc sau một số hữu hạn bước thực hiện và đưa ra được kết quả.",
+            "Thuật toán chạy mãi mãi không bao giờ dừng lại.",
+            "Thuật toán dừng ngay khi chưa nhập đầu vào.",
+            "Thuật toán không cần cho ra kết quả."
+        ],
+        "correct": [
+            "Thuật toán phải kết thúc sau một số hữu hạn bước thực hiện và đưa ra được kết quả."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__b15__q9",
+        "explanation": "Một thuật toán đúng đắn phải hoàn thành công việc sau một số bước xác định."
+    },
+    {
+        "question": "Mối quan hệ giữa thuật toán và các công cụ Trí tuệ nhân tạo (AI) là gì?",
+        "type": "single",
+        "options": [
+            "Các công cụ AI hoạt động dựa trên các thuật toán do con người thiết kế để học từ dữ liệu và xử lí bài toán.",
+            "AI tự sinh ra mà không cần bất kì thuật toán nào.",
+            "Thuật toán chỉ dùng cho môn Toán, không liên quan đến AI.",
+            "AI là một loại dây cáp nối mạng."
+        ],
+        "correct": [
+            "Các công cụ AI hoạt động dựa trên các thuật toán do con người thiết kế để học từ dữ liệu và xử lí bài toán."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__b15__q10",
+        "explanation": "Thuật toán cùng với dữ liệu là nền tảng cốt lõi để huấn luyện và vận hành mọi hệ thống AI."
+    }
+]

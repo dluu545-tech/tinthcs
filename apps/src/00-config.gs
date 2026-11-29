@@ -22,8 +22,8 @@
 
 // ====== CẤU HÌNH - THAY BẰNG ID THẬT CỦA BẠN ======
 const BACKEND_VERSION = '2026-11-22a';
-const SPREADSHEET_ID_DATA = '16ty8LB6pnk5Xai1VauUAKfMbIaT88ewfNUAhWM0z5ck';      // Sheet chứa HocSinh + KetQua
-const SPREADSHEET_ID_REPORT = '16ty8LB6pnk5Xai1VauUAKfMbIaT88ewfNUAhWM0z5ck';    // Sheet chứa báo cáo tổng hợp (có thể trùng với ID trên nếu để chung 1 file, khác tab)
+const SPREADSHEET_ID_DATA = '18vNRyLdUpVe_izxvZLr8E4CylpIY3L2zLxP8dC97tCA';      // Sheet chứa HocSinh + KetQua
+const SPREADSHEET_ID_REPORT = '18vNRyLdUpVe_izxvZLr8E4CylpIY3L2zLxP8dC97tCA';    // Sheet chứa báo cáo tổng hợp (có thể trùng với ID trên nếu để chung 1 file, khác tab)
 
 const SHEET_ROSTER = 'HocSinh';   // cột: MSHS | HoTen | Lop | Truong | Email
 const SHEET_SCORES = 'KetQua';    // cột: Timestamp | MSHS | HoTen | Lop | BaiThi | DiemSo | ThoiGianLamPhut | TrangThai | ChiTietLoaiCauHoi(JSON)
@@ -50,7 +50,7 @@ const WRONG_MAX_UIDS = 30;     // tối đa số câu sai lưu mỗi bài (khớ
 const WRONG_STATS_TOP = 60;    // số câu hay sai nhất trả về cho dashboard
 
 // Xác thực người gọi bằng Firebase ID token (xem 20-auth.gs).
-const FIREBASE_PROJECT_ID = 'data-ic3';
+const FIREBASE_PROJECT_ID = 'tinthcs';
 
 // Đọc kết quả cho dashboard (40-results.gs).
 const READ_CHUNK_ROWS = 5000;      // đọc Sheet theo khối từ cuối lên
@@ -62,8 +62,8 @@ const READ_MAX_ROWS = 10000;       // trần số bài trả về mỗi lượt
 const MAPS_MAX_PER_USER_PER_DAY = 150;
 
 // Đẩy dữ liệu tĩnh lên GitHub (70-github.gs).
-const GITHUB_OWNER = 'HCM-PROJECT-IC3';
-const GITHUB_REPO = 'IC3_Professional';
+const GITHUB_OWNER = 'dluu545-tech';
+const GITHUB_REPO = 'tinthcs';
 const GITHUB_BRANCH = 'main';
 const GITHUB_ALLOWED_PREFIXES = ['data/', 'img/']; // chỉ cho ghi dữ liệu tĩnh, không ghi code
 const ROSTER_STATIC_PATH = 'data/roster/students-active.json'; // danh sách học sinh ở trang làm bài

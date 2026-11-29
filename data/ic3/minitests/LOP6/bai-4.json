@@ -1,0 +1,192 @@
+[
+    {
+        "question": "Mạng máy tính là gì?",
+        "type": "single",
+        "options": [
+            "Hai hay nhiều máy tính và các thiết bị được kết nối để truyền thông tin cho nhau.",
+            "Nhiều máy tính đặt trong cùng một phòng nhưng không nối với nhau.",
+            "Chỉ là một chiếc máy tính kết nối với chiếc chuột không dây.",
+            "Hệ thống dây điện cung cấp nguồn cho phòng máy."
+        ],
+        "correct": [
+            "Hai hay nhiều máy tính và các thiết bị được kết nối để truyền thông tin cho nhau."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__b4__q1",
+        "explanation": "Chỉ cần từ hai máy tính trở lên kết nối truyền thông tin cho nhau là tạo thành mạng máy tính."
+    },
+    {
+        "question": "Lợi ích chính của mạng máy tính là gì?",
+        "type": "single",
+        "options": [
+            "Trao đổi thông tin, chia sẻ dữ liệu và dùng chung các thiết bị trên mạng.",
+            "Làm tăng kích thước màn hình máy tính.",
+            "Giúp máy tính hoạt động không cần cài hệ điều hành.",
+            "Tự động sửa chữa phần cứng bị hỏng."
+        ],
+        "correct": [
+            "Trao đổi thông tin, chia sẻ dữ liệu và dùng chung các thiết bị trên mạng."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__b4__q2",
+        "explanation": "Mạng máy tính giúp người dùng liên lạc, chia sẻ tệp tin và dùng chung thiết bị như máy in, máy quét."
+    },
+    {
+        "question": "Mạng máy tính gồm ba thành phần chủ yếu nào?",
+        "type": "single",
+        "options": [
+            "Các thiết bị đầu cuối, các thiết bị kết nối và phần mềm mạng.",
+            "Bàn phím, chuột và màn hình.",
+            "Đĩa cứng, thẻ nhớ và USB.",
+            "Word, Excel và PowerPoint."
+        ],
+        "correct": [
+            "Các thiết bị đầu cuối, các thiết bị kết nối và phần mềm mạng."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__b4__q3",
+        "explanation": "Ba thành phần của mạng máy tính: Thiết bị đầu cuối, Thiết bị kết nối (đường truyền, Switch, Router...) và Phần mềm mạng."
+    },
+    {
+        "question": "Thiết bị nào sau đây là thiết bị đầu cuối trong mạng máy tính?",
+        "type": "single",
+        "options": [
+            "Máy tính để bàn, máy tính xách tay, điện thoại thông minh, máy in.",
+            "Bộ chuyển mạch (Switch).",
+            "Bộ định tuyến (Router).",
+            "Dây cáp mạng."
+        ],
+        "correct": [
+            "Máy tính để bàn, máy tính xách tay, điện thoại thông minh, máy in."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__b4__q4",
+        "explanation": "Thiết bị đầu cuối là điểm xuất phát hoặc đích đến của thông tin trong mạng."
+    },
+    {
+        "question": "Thiết bị nào sau đây là thiết bị kết nối mạng?",
+        "type": "single",
+        "options": [
+            "Bộ chuyển mạch (Switch), bộ định tuyến (Router), điểm truy cập không dây (Access Point).",
+            "Máy quét ảnh.",
+            "Loa vi tính.",
+            "Bàn phím cơ."
+        ],
+        "correct": [
+            "Bộ chuyển mạch (Switch), bộ định tuyến (Router), điểm truy cập không dây (Access Point)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__b4__q5",
+        "explanation": "Các thiết bị kết nối làm nhiệm vụ trung gian nối các thiết bị đầu cuối lại với nhau."
+    },
+    {
+        "question": "Ưu điểm nổi bật của mạng không dây (Wi-Fi) so với mạng có dây là gì?",
+        "type": "single",
+        "options": [
+            "Thuận lợi cho việc di chuyển, lắp đặt, mở rộng mà không cần đi dây phức tạp.",
+            "Không bao giờ bị nhiễu sóng bởi tường chắn.",
+            "Không cần sử dụng bất kì thiết bị phát sóng nào.",
+            "Chỉ kết nối được tối đa 1 thiết bị duy nhất."
+        ],
+        "correct": [
+            "Thuận lợi cho việc di chuyển, lắp đặt, mở rộng mà không cần đi dây phức tạp."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__b4__q6",
+        "explanation": "Mạng không dây sử dụng sóng vô tuyến giúp các thiết bị di động kết nối dễ dàng mọi lúc mọi nơi trong vùng phủ sóng."
+    },
+    {
+        "question": "Trong phòng thực hành Tin học có 30 máy tính nhưng chỉ có 1 máy in. Làm thế nào để cả 30 máy đều in được trên chiếc máy in đó?",
+        "type": "single",
+        "options": [
+            "Kết nối các máy tính và máy in vào cùng một mạng máy tính và chia sẻ quyền dùng chung máy in.",
+            "Rút dây máy in cắm lần lượt từng máy mỗi khi cần in.",
+            "Chụp ảnh màn hình rồi gửi qua đường bưu điện.",
+            "Không thể dùng chung máy in cho nhiều máy tính."
+        ],
+        "correct": [
+            "Kết nối các máy tính và máy in vào cùng một mạng máy tính và chia sẻ quyền dùng chung máy in."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__b4__q7",
+        "explanation": "Chia sẻ tài nguyên phần cứng (máy in, máy quét) là lợi ích thiết thực của mạng máy tính."
+    },
+    {
+        "question": "Vai trò của phần mềm mạng trong mạng máy tính là gì?",
+        "type": "single",
+        "options": [
+            "Duy trì quy tắc truyền thông và điều khiển quá trình truyền dữ liệu giữa các thiết bị.",
+            "Cung cấp nguồn điện ổn định cho Router.",
+            "Làm mát cho CPU khi chạy nhiều ứng dụng.",
+            "Tăng dung lượng lưu trữ vật lí của thẻ nhớ."
+        ],
+        "correct": [
+            "Duy trì quy tắc truyền thông và điều khiển quá trình truyền dữ liệu giữa các thiết bị."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__b4__q8",
+        "explanation": "Phần mềm mạng gồm ứng dụng truyền thông trên thiết bị đầu cuối và phần mềm điều khiển trên thiết bị kết nối."
+    },
+    {
+        "question": "Nhà bạn An có điện thoại của bố, điện thoại của mẹ và máy tính xách tay cùng kết nối vào bộ định tuyến không dây (Wi-Fi). Hệ thống này có phải là một mạng máy tính không?",
+        "type": "single",
+        "options": [
+            "Có, vì các thiết bị đầu cuối đã được kết nối thông qua thiết bị kết nối để truyền thông tin.",
+            "Không, vì không có dây cáp nối giữa hai điện thoại.",
+            "Không, vì điện thoại di động không thể tham gia mạng máy tính.",
+            "Chỉ là mạng máy tính khi có thêm máy in."
+        ],
+        "correct": [
+            "Có, vì các thiết bị đầu cuối đã được kết nối thông qua thiết bị kết nối để truyền thông tin."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__b4__q9",
+        "explanation": "Điện thoại thông minh và laptop là các thiết bị đầu cuối, kết nối qua Wireless Router tạo thành mạng không dây gia đình."
+    },
+    {
+        "question": "Biện pháp cơ bản nào giúp bảo vệ thiết bị khi kết nối mạng máy tính?",
+        "type": "single",
+        "options": [
+            "Đặt mật khẩu bảo vệ cho mạng Wi-Fi và thiết bị, cài đặt phần mềm diệt virus.",
+            "Tắt hết tường lửa và chia sẻ mật khẩu công khai cho người lạ.",
+            "Truy cập mọi đường liên kết lạ nhận được trên mạng.",
+            "Không bao giờ cập nhật phần mềm hệ thống."
+        ],
+        "correct": [
+            "Đặt mật khẩu bảo vệ cho mạng Wi-Fi và thiết bị, cài đặt phần mềm diệt virus."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__b4__q10",
+        "explanation": "Đặt mật khẩu mạnh và dùng phần mềm bảo mật giúp ngăn chặn truy cập trái phép và mã độc qua mạng."
+    }
+]

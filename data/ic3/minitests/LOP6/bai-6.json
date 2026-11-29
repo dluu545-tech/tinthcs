@@ -1,0 +1,192 @@
+[
+    {
+        "question": "World Wide Web (WWW) là gì?",
+        "type": "single",
+        "options": [
+            "Mạng thông tin toàn cầu liên kết các website trên Internet.",
+            "Tên của một loại dây cáp mạng tốc độ cao.",
+            "Một phần mềm diệt virus miễn phí.",
+            "Tên một hệ điều hành dành cho điện thoại."
+        ],
+        "correct": [
+            "Mạng thông tin toàn cầu liên kết các website trên Internet."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 1,
+        "uid": "thcs__lop6__b6__q1",
+        "explanation": "World Wide Web (WWW) là hệ thống các trang thông tin siêu văn bản liên kết với nhau trên Internet."
+    },
+    {
+        "question": "Trang siêu văn bản (Hypertext) là gì?",
+        "type": "single",
+        "options": [
+            "Trang văn bản đặc biệt tích hợp nhiều dạng dữ liệu (văn bản, hình ảnh, âm thanh, video) và chứa các siêu liên kết.",
+            "Trang văn bản chỉ chứa chữ cái đen trắng và không có hình ảnh.",
+            "Một tệp âm thanh chỉ nghe được trên đài phát thanh.",
+            "Trang giấy in sách giáo khoa."
+        ],
+        "correct": [
+            "Trang văn bản đặc biệt tích hợp nhiều dạng dữ liệu (văn bản, hình ảnh, âm thanh, video) và chứa các siêu liên kết."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 2,
+        "uid": "thcs__lop6__b6__q2",
+        "explanation": "Siêu văn bản kết hợp đa phương tiện và các liên kết (hyperlink) dẫn tới vị trí hoặc trang web khác."
+    },
+    {
+        "question": "Website là gì?",
+        "type": "single",
+        "options": [
+            "Tập hợp các trang web liên quan được tổ chức dưới một địa chỉ truy cập chung.",
+            "Chỉ là một hình ảnh duy nhất trên màn hình.",
+            "Phần mềm dùng để gõ văn bản tiếng Việt.",
+            "Thiết bị phát sóng Wi-Fi tại nhà."
+        ],
+        "correct": [
+            "Tập hợp các trang web liên quan được tổ chức dưới một địa chỉ truy cập chung."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 3,
+        "uid": "thcs__lop6__b6__q3",
+        "explanation": "Một website gồm nhiều trang web con liên kết với nhau và có một trang chủ đại diện."
+    },
+    {
+        "question": "Trang chủ (Homepage) của một website là gì?",
+        "type": "single",
+        "options": [
+            "Trang web được mở ra đầu tiên khi truy cập vào địa chỉ của website đó.",
+            "Trang web cuối cùng chứa thông tin liên hệ.",
+            "Trang báo lỗi không tìm thấy dữ liệu.",
+            "Trang cài đặt mật khẩu cho máy tính."
+        ],
+        "correct": [
+            "Trang web được mở ra đầu tiên khi truy cập vào địa chỉ của website đó."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 4,
+        "uid": "thcs__lop6__b6__q4",
+        "explanation": "Địa chỉ của trang chủ chính là địa chỉ truy cập của cả website."
+    },
+    {
+        "question": "Phần mềm ứng dụng dùng để truy cập và xem các trang web trên Internet được gọi là gì?",
+        "type": "single",
+        "options": [
+            "Trình duyệt web (Web Browser).",
+            "Phần mềm bảng tính.",
+            "Phần mềm nén tệp.",
+            "Trình điều khiển máy in."
+        ],
+        "correct": [
+            "Trình duyệt web (Web Browser)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 5,
+        "uid": "thcs__lop6__b6__q5",
+        "explanation": "Trình duyệt web (Google Chrome, Microsoft Edge, Mozilla Firefox, Safari...) giúp hiển thị nội dung các trang web."
+    },
+    {
+        "question": "Nhóm phần mềm nào sau đây đều là trình duyệt web?",
+        "type": "single",
+        "options": [
+            "Google Chrome, Microsoft Edge, Mozilla Firefox, Cốc Cốc.",
+            "Microsoft Word, Excel, PowerPoint.",
+            "Scratch, Python, Pascal.",
+            "Unikey, WinRAR, Bkav."
+        ],
+        "correct": [
+            "Google Chrome, Microsoft Edge, Mozilla Firefox, Cốc Cốc."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 6,
+        "uid": "thcs__lop6__b6__q6",
+        "explanation": "Đây là các trình duyệt web phổ biến hiện nay trên máy tính và điện thoại."
+    },
+    {
+        "question": "Khi đang xem một trang web, muốn chuyển nhanh đến một trang web khác thông qua siêu liên kết, em thực hiện thao tác nào?",
+        "type": "single",
+        "options": [
+            "Nháy chuột vào siêu liên kết (thường con trỏ chuột biến thành hình bàn tay).",
+            "Tắt trình duyệt rồi khởi động lại máy tính.",
+            "Nhấn phím Caps Lock trên bàn phím.",
+            "Rút dây mạng ra rồi cắm lại."
+        ],
+        "correct": [
+            "Nháy chuột vào siêu liên kết (thường con trỏ chuột biến thành hình bàn tay)."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 7,
+        "uid": "thcs__lop6__b6__q7",
+        "explanation": "Khi di chuột qua liên kết, con trỏ chuyển thành biểu tượng bàn tay; nháy chuột sẽ mở trang đích."
+    },
+    {
+        "question": "Nút lệnh mũi tên quay lại (Back) trên thanh công cụ của trình duyệt web có tác dụng gì?",
+        "type": "single",
+        "options": [
+            "Quay trở lại trang web vừa xem trước đó.",
+            "Đóng toàn bộ cửa sổ trình duyệt.",
+            "Xóa lịch sử duyệt web.",
+            "In trang web hiện tại ra máy in."
+        ],
+        "correct": [
+            "Quay trở lại trang web vừa xem trước đó."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 8,
+        "uid": "thcs__lop6__b6__q8",
+        "explanation": "Nút Back giúp lùi lại trang web trước đó trong phiên duyệt web hiện tại."
+    },
+    {
+        "question": "Nút lệnh 'Thanh đánh dấu' (Bookmark / Dấu sao) trên trình duyệt web giúp ích gì cho học sinh?",
+        "type": "single",
+        "options": [
+            "Lưu lại địa chỉ các trang web học tập yêu thích để mở lại nhanh chóng ở những lần sau.",
+            "Tự động dịch toàn bộ trang web sang tiếng Anh.",
+            "Tăng tốc độ đường truyền Internet lên gấp đôi.",
+            "Chặn tất cả các trang web tin tức."
+        ],
+        "correct": [
+            "Lưu lại địa chỉ các trang web học tập yêu thích để mở lại nhanh chóng ở những lần sau."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 9,
+        "uid": "thcs__lop6__b6__q9",
+        "explanation": "Bookmark lưu đường dẫn trang web lên thanh đánh dấu để truy cập nhanh mà không cần gõ lại địa chỉ."
+    },
+    {
+        "question": "Khi truy cập các trang web giải trí hoặc mua sắm có tích hợp AI, tính năng gợi ý đề xuất nội dung tự động hoạt động như thế nào?",
+        "type": "single",
+        "options": [
+            "Phân tích lịch sử xem và sở thích của người dùng để đề xuất các video, bài viết tương tự.",
+            "Xóa toàn bộ tài khoản của người dùng.",
+            "Bắt buộc người dùng phải tắt máy tính.",
+            "Chỉ hiển thị các trang web lỗi."
+        ],
+        "correct": [
+            "Phân tích lịch sử xem và sở thích của người dùng để đề xuất các video, bài viết tương tự."
+        ],
+        "image": false,
+        "image_file": null,
+        "image_id": null,
+        "id": 10,
+        "uid": "thcs__lop6__b6__q10",
+        "explanation": "AI cá nhân hóa nội dung dựa trên hành vi tương tác của người dùng trên trang web."
+    }
+]
