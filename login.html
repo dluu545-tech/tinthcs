@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<script src="js/page-transition-guard.js"></script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2f40b2">
+<title>Đăng nhập — EduQuiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="lib/fonts/fonts.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/admin-common.css">
+<link rel="stylesheet" href="css/login.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="css/accessibility.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="lib/fontawesome/css/fa.min.css">
+</head>
+<body>
+
+<button type="button" class="theme-toggle" id="themeToggle" title="Chuyển đổi sáng/tối"></button>
+
+<div class="card">
+  <a class="logo" href="portfolio.html" title="Xem trang giới thiệu EduQuiz IC3"><img src="img/iig-logo.webp" alt="IIG" class="logo-img"> EduQuiz IC3</a>
+  <div class="sub">Đăng nhập để tiếp tục</div>
+
+  <div class="tabs">
+    <div class="tab-indicator" id="tabIndicator"></div>
+    <div class="tab active" data-tab="login">Đăng nhập</div>
+    <div class="tab" data-tab="register">Đăng ký</div>
+  </div>
+
+  <form id="loginForm" novalidate>
+    <label for="loginEmail">Email</label>
+    <input type="email" id="loginEmail" required autocomplete="username">
+    <span class="field-err" id="err-loginEmail"></span>
+    <label for="loginPass">Mật khẩu</label>
+    <input type="password" id="loginPass" required autocomplete="current-password">
+    <span class="field-err" id="err-loginPass"></span>
+    <label class="remember-row" for="rememberMe">
+      <input type="checkbox" id="rememberMe" checked>
+      <span>Ghi nhớ đăng nhập trên thiết bị này</span>
+    </label>
+    <button type="submit" class="btn-submit" id="loginBtn">Đăng nhập</button>
+    <span class="forgot" id="forgotLink">Quên mật khẩu?</span>
+  </form>
+
+  <form id="registerForm" class="hidden" novalidate>
+    <label for="regName">Họ và tên</label>
+    <input type="text" id="regName" required autocomplete="name">
+    <span class="field-err" id="err-regName"></span>
+    <label for="regEmail">Email</label>
+    <input type="email" id="regEmail" required autocomplete="username">
+    <span class="field-err" id="err-regEmail"></span>
+    <label for="regPass">Mật khẩu (tối thiểu 6 ký tự, có cả chữ và số)</label>
+    <input type="password" id="regPass" required minlength="6" autocomplete="new-password">
+    <span class="field-err" id="err-regPass"></span>
+    <label for="regPass2">Xác nhận mật khẩu</label>
+    <input type="password" id="regPass2" required minlength="6" autocomplete="new-password">
+    <span class="field-err" id="err-regPass2"></span>
+    <label>Bạn là?</label>
+    <div class="role-choice">
+      <div class="role-opt active" data-role="student"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i> Học sinh</div>
+      <div class="role-opt" data-role="teacher"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Giáo viên</div>
+      <div class="role-opt" data-role="coordinator"><i class="fa-solid fa-compass" aria-hidden="true"></i> Điều phối đào tạo</div>
+      <div class="role-opt" data-role="teaching_coordinator"><i class="fa-solid fa-car" aria-hidden="true"></i> Điều phối giáo viên</div>
+    </div>
+    <div class="hint" id="roleHint">Tài khoản học sinh dùng được ngay sau khi đăng ký.</div>
+    <button type="submit" class="btn-submit" id="registerBtn">Tạo tài khoản</button>
+  </form>
+
+  <div class="msg" id="msg"></div>
+  <div class="fail-art" id="failArt"><img data-src="img/anim/404.webp" alt=""></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/login.js"></script>
+<script src="js/sw-register.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

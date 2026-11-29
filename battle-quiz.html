@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<script src="js/page-transition-guard.js"></script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Battle Quiz — Mini Game</title>
+<link rel="stylesheet" href="lib/fonts/fonts.css">
+<link rel="stylesheet" href="css/theme.css">
+<script src="js/theme-inherit.js"></script>
+<link rel="stylesheet" href="css/battle-quiz.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="lib/fontawesome/css/fa.min.css">
+</head>
+<body class="bq-body" data-backdrop="castle">
+<link rel="stylesheet" href="css/theme-toggle-quick.css">
+<link rel="stylesheet" href="css/game-backdrop.css">
+<button type="button" class="theme-toggle-quick" id="themeToggleQuick" title="Chuyển đổi sáng/tối"></button>
+<script src="js/theme-toggle-quick.js"></script>
+
+  <!-- Battle Quiz: trả lời đúng thì tấn công, sai/hết giờ thì bị phản công; combo 3/5/10 tăng sát thương. Câu hỏi từ data/ic3/minitests theo chủ đề. Nhúng qua js/game-modal.js. -->
+
+  <div class="bq-wrap">
+
+    <!-- ============ TOPBAR: tiêu đề + HUD ============ -->
+    <div class="bq-topbar">
+      <div class="bq-header">
+        <div class="bq-title"><i class="fa-solid fa-khanda" aria-hidden="true"></i> Battle Quiz</div>
+        <div class="bq-subtitle">Trả lời đúng để tấn công — trả lời sai hoặc hết giờ, đối thủ sẽ phản công!</div>
+      </div>
+      <div class="bq-hud">
+        <div class="bq-hud-chip" title="Điểm số"><i class="fa-solid fa-trophy" aria-hidden="true"></i> <span id="bqScore">0</span></div>
+        <div class="bq-hud-chip" title="Combo hiện tại"><i class="fa-solid fa-fire" aria-hidden="true"></i> Combo <span id="bqCombo">0</span></div>
+        <div class="bq-hud-chip" title="XP đã tích luỹ ván này"><i class="fa-solid fa-star" aria-hidden="true"></i> <span id="bqXp">0</span> XP</div>
+        <button type="button" class="bq-restart-btn" id="bqLeaderboardBtn" title="Xem kỷ lục của bạn"><i class="fa-solid fa-medal" aria-hidden="true"></i> Kỷ lục</button>
+        <button type="button" class="bq-restart-btn" id="bqRestartBtn" title="Chơi lại từ đầu"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Chơi lại</button>
+      </div>
+    </div>
+
+    <!-- ============ ARENA: 2 thanh HP + avatar ============ -->
+    <div class="bq-arena">
+      <div class="bq-fighter bq-fighter-player">
+        <div class="bq-fighter-avatar"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></div>
+        <div class="bq-fighter-info">
+          <div class="bq-fighter-name">Bạn</div>
+          <div class="bq-hpbar"><div class="bq-hpbar-fill" id="bqPlayerHpFill"></div></div>
+          <div class="bq-hp-text"><span id="bqPlayerHpText">100</span>/100</div>
+        </div>
+      </div>
+      <div class="bq-vs">VS</div>
+      <div class="bq-fighter bq-fighter-enemy">
+        <div class="bq-fighter-info bq-fighter-info-right">
+          <div class="bq-fighter-name" id="bqEnemyName">AI Thử Thách</div>
+          <div class="bq-hpbar"><div class="bq-hpbar-fill bq-hpbar-fill-enemy" id="bqEnemyHpFill"></div></div>
+          <div class="bq-hp-text"><span id="bqEnemyHpText">100</span>/<span id="bqEnemyHpMax">100</span></div>
+        </div>
+        <div class="bq-fighter-avatar"><img src="img/malware/botnet.svg" alt="AI Thử Thách" class="bq-enemy-img" id="bqEnemyImg"></div>
+      </div>
+      <div class="bq-floater-layer" id="bqFloaterLayer"></div>
+    </div>
+
+    <!-- ============ CÂU HỎI ============ -->
+    <div class="bq-question-panel">
+      <div class="bq-timerbar"><div class="bq-timerbar-fill" id="bqTimerFill"></div></div>
+      <div class="bq-question-text" id="bqQuestionText">Đang tải câu hỏi…</div>
+      <div class="bq-options" id="bqOptions"></div>
+    </div>
+
+    <!-- ============ MÀN CHỌN CHỦ ĐỀ (trước khi bắt đầu) ============ -->
+    <div class="bq-overlay" id="bqTopicOverlay">
+      <div class="bq-overlay-card">
+        <div class="bq-overlay-icon"><i class="fa-solid fa-khanda" aria-hidden="true"></i></div>
+        <div class="bq-overlay-title">Chọn chủ đề để đấu</div>
+        <div class="bq-overlay-desc">Chọn 1 chủ đề IC3 để tập trung ôn luyện, hoặc chơi tổng hợp ngẫu nhiên.</div>
+        <div class="bq-enemy-preview" id="bqEnemyPreview"><!-- điền động bằng JS: đối thủ tiếp theo trong dãy đấu --></div>
+        <div class="bq-topic-grid" id="bqTopicGrid"><!-- điền động bằng JS --></div>
+      </div>
+    </div>
+
+    <!-- ============ MÀN KẾT QUẢ ============ -->
+    <div class="bq-overlay" id="bqResultOverlay" hidden>
+      <div class="bq-overlay-card">
+        <div class="bq-overlay-icon" id="bqResultIcon"><i class="fa-solid fa-trophy" aria-hidden="true"></i></div>
+        <div class="bq-overlay-title" id="bqResultTitle">Chiến Thắng!</div>
+        <div class="bq-overlay-desc" id="bqResultStats"></div>
+        <div class="bq-overlay-actions">
+          <button type="button" class="bq-btn bq-btn-primary" id="bqPlayAgainBtn"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Chơi lại</button>
+          <button type="button" class="bq-btn" id="bqViewLeaderboardBtn"><i class="fa-solid fa-medal" aria-hidden="true"></i> Kỷ lục của bạn</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ BẢNG XẾP HẠNG ============ -->
+    <div class="bq-overlay" id="bqLeaderboardOverlay" hidden>
+      <div class="bq-overlay-card">
+        <div class="bq-overlay-icon"><i class="fa-solid fa-medal" aria-hidden="true"></i></div>
+        <div class="bq-overlay-title">Kỷ lục của bạn (trên máy này)</div>
+        <div class="bq-overlay-desc">10 ván điểm cao nhất bạn từng chơi trên máy này — chơi tiếp để phá kỷ lục của chính mình!</div>
+        <div class="bq-leaderboard-list" id="bqLeaderboardList"><!-- điền động bằng JS --></div>
+        <div class="bq-overlay-actions">
+          <button type="button" class="bq-btn bq-btn-primary" id="bqCloseLeaderboardBtn">Đóng</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- XP / nhiệm vụ ngày / huy hiệu tính hoàn toàn trên máy (js/gamification.js) —
+       game KHÔNG nạp Firebase: không tốn lượt đọc/ghi, trang nhẹ hơn. -->
+  <script src="js/gamification.js"></script>
+  <script src="js/game-engine/question-topic-map.js"></script>
+  <script src="js/game-sfx.js"></script>
+  <script src="js/game-fx.js"></script>
+
+  <script src="js/minigame-arena-bridge.js"></script>
+  <script src="js/battle-quiz.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/name-picker/np-art.js"></script>
+<script src="js/game-backdrop.js"></script>
+</body>
+</html>

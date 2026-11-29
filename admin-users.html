@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<script src="js/page-transition-guard.js"></script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2f40b2">
+<title>Quản lý tài khoản — EduQuiz</title>
+<link rel="stylesheet" href="lib/fonts/fonts.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/admin-common.css">
+<link rel="stylesheet" href="css/admin-users.css">
+<link rel="stylesheet" href="css/ui-select.css">
+<link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+<link rel="stylesheet" href="lib/fontawesome/css/fa.min.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a href="ic3-dashboard.html" class="btn btn-ghost">← Trang quản lý</a>
+  <h1><i class="fa-solid fa-crown" aria-hidden="true"></i> Quản lý tài khoản</h1>
+  <div class="spacer"></div>
+  <a class="btn btn-ghost" href="portfolio.html" target="_blank" rel="noopener" title="Trang Social Media nội bộ — đăng bài/thích/bình luận"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Trang Social Media</a>
+  <span class="whoami" id="whoami"></span>
+  <button type="button" class="theme-toggle" id="themeToggle" title="Chuyển đổi sáng/tối"></button>
+  <button type="button" class="btn btn-ghost" id="logoutBtn">Đăng xuất</button>
+</div>
+
+<div class="wrap">
+  <div class="import-toolbar">
+    <button type="button" class="btn btn-primary" id="importTeachersBtn"><i class="fa-solid fa-file-import" aria-hidden="true"></i> Nhập giáo viên từ Excel</button>
+    <span class="import-toolbar-hint">File .xlsx có cột "Mã GV" + "Họ Tên" + "Số CCCD" (đúng mẫu Thong_Tin_GV.xlsx) — tự tạo tài khoản đăng nhập, không cần gõ tay từng người.</span>
+    <input type="file" id="importTeachersInput" accept=".xlsx,.xls" hidden>
+  </div>
+
+  <div class="au-bar">
+    <label class="au-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" id="auSearch" placeholder="Tìm tên, email, trường, lớp, Mã NV…" aria-label="Tìm tài khoản" autocomplete="off"><kbd>/</kbd></label>
+    <span class="au-status" id="auStatus"></span>
+    <button type="button" class="au-refresh" id="auRefresh" title="Chỉ hỏi tài khoản mới tạo hoặc vừa sửa ở máy khác (2 lượt đọc)"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Cập nhật</button>
+  </div>
+  <div class="au-tabs" id="auTabs" role="tablist" aria-label="Lọc tài khoản"></div>
+
+  <div class="table-scroll">
+    <table class="au-table">
+      <thead><tr><th>Tài khoản</th><th>Vai trò</th><th>Trường được xem</th><th>Lớp đang dạy</th><th>Mã NV</th><th><span class="sr-only">Thao tác</span></th></tr></thead>
+      <tbody id="userRows"><tr><td colspan="6" class="au-empty">Đang tải…</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Bảng sửa 1 tài khoản (js/admin-users.js openEditor): dựng khi mở, gom mọi thay đổi vào 1 lần Lưu -->
+<div class="au-scrim" id="auScrim" hidden></div>
+<aside class="au-drawer" id="auDrawer" role="dialog" aria-modal="true" aria-labelledby="auDrawerTitle" hidden></aside>
+
+<!-- ============ MODAL: NHẬP GIÁO VIÊN TỪ EXCEL → TẠO TÀI KHOẢN HÀNG LOẠT
+     ============ -->
+<div class="modal-overlay" id="importModalOverlay">
+  <div class="modal-box modal-wide">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-file-import" aria-hidden="true"></i> Nhập giáo viên từ Excel</h3>
+      <button type="button" class="modal-close" id="importModalCloseBtn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="import-hint" id="importRulesHint">
+        <b>Quy tắc tạo tài khoản</b> (không đổi được sau khi tạo — kiểm tra kỹ trước khi bấm "Tạo tài khoản"):<br>
+        Email đăng nhập = <code>&lt;Số CCCD&gt;@iigteacher.local</code> · Mật khẩu = <code>&lt;Số CCCD&gt;@IIG</code><br>
+        Dòng thiếu Mã GV hoặc Số CCCD, hoặc CCCD trùng nhau trong file sẽ tự BỎ QUA (đánh dấu bên dưới).
+      </div>
+      <div class="import-summary" id="importSummary"></div>
+      <div class="table-scroll">
+        <table id="importPreviewTable">
+          <thead><tr><th>Mã GV</th><th>Họ Tên</th><th>Số CCCD</th><th>Email sẽ tạo</th><th>Trạng thái</th></tr></thead>
+          <tbody><tr><td colspan="5" class="empty-cell">Chọn file Excel để xem trước danh sách...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-ghost" id="importModalCancelBtn">Huỷ</button>
+      <button type="button" class="btn btn-primary" id="importConfirmBtn" disabled><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Tạo tài khoản</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<!-- Chỉ Admin. Khai báo trước auth-guard.js (mặc định của nó cho cả teacher/student). -->
+<script>window.EDU_ALLOWED_ROLES = ['admin'];</script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/auth-guard.js"></script>
+<script src="js/idle-logout.js"></script>
+<script src="js/services/data-cache-service.js"></script>
+<script src="js/backend-config.js"></script>
+<script src="js/services/apps-script-client.js"></script>
+<script src="js/services/roster-cache-service.js"></script>
+<script src="js/repositories/base-repository.js"></script>
+<script src="js/models/school.model.js"></script>
+<script src="js/repositories/user-repository.js"></script>
+<script src="js/repositories/school-repository.js"></script>
+<!-- Nhật ký thao tác tài khoản → Apps Script tab NhatKyHoatDong -->
+<script src="js/models/activity-log.model.js"></script>
+<script src="js/repositories/activity-log-repository.js"></script>
+<script src="js/services/activity-log-service.js"></script>
+<script src="js/ui-select.js"></script>
+<script src="js/admin-users.js"></script>
+<!-- "Nhập giáo viên từ Excel" — đọc file bằng SheetJS, cùng CDN/phiên
+     bản đã dùng ở teaching-schedule.html cho đồng bộ toàn hệ thống. -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="js/admin-users-import.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

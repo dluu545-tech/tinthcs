@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<script src="js/page-transition-guard.js"></script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2f40b2">
+<title>IC3 Quiz Dashboard</title>
+<link rel="stylesheet" href="lib/fonts/fonts.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/exam-builder.css">
+<link rel="stylesheet" href="css/wrong-questions.css">
+<link rel="stylesheet" href="css/teacher-overview.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="css/accessibility.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="lib/fontawesome/css/fa.min.css">
+<link rel="stylesheet" href="css/ai-assist.css">
+</head>
+<body>
+
+<!-- ========================================
+     SIDEBAR
+     ======================================== -->
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><img src="img/iig-logo.webp" alt="IIG" class="logo-icon-img"></div>
+    <div class="logo-text">IC3 Quiz
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <!-- 3 nhóm theo việc. Nhãn nhóm tự ẩn khi vai trò không thấy mục nào trong nhóm (js/dashboard-page.js). -->
+    <div class="nav-item" data-section="overview" id="navOverview" style="display:none;" title="Việc trong tuần: lịch dạy, chuyên cần, tiến độ lớp">
+      <span class="nav-icon"><i class="fa-solid fa-chart-line"></i></span>
+      <span>Tổng quan</span>
+    </div>
+    <div class="nav-section-label">Đề &amp; kết quả</div>
+    <div class="nav-item active" data-section="my-sets" id="navMySets" title="Bộ đề của tôi">
+      <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
+      <span>Bộ đề của tôi</span>
+    </div>
+    <div class="nav-item" data-section="builder" id="navBuilder" title="Soạn đề">
+      <span class="nav-icon"><i class="fa-solid fa-file-pen"></i></span>
+      <span>Soạn đề</span>
+    </div>
+    <div class="nav-item" data-section="reports" id="navReports" title="Báo cáo kết quả">
+      <span class="nav-icon"><i class="fa-solid fa-chart-column"></i></span>
+      <span>Báo cáo kết quả</span>
+    </div>
+    <a class="nav-item link-plain" href="teacher-dashboard.html" id="teacherDashboardLink" style="display:none;" title="Kết quả bài làm các lớp của tôi: điểm, câu hay sai, so sánh đợt kiểm tra">
+      <span class="nav-icon"><i class="fa-solid fa-school"></i></span>
+      <span>Kết quả lớp của tôi</span>
+    </a>
+    <a class="nav-item link-plain" href="coordinator-dashboard.html" id="coordinatorDashboardLink" style="display:none;" title="Tổng quan điều phối">
+      <span class="nav-icon"><i class="fa-solid fa-compass"></i></span>
+      <span>Tổng quan điều phối</span>
+    </a>
+
+    <!-- Công cụ lớp học. Gọi tên + Gom kết quả: 0 Firebase; Điểm danh, Sổ đầu bài dùng hồ sơ đã lưu đệm. -->
+    <div class="nav-section-label">Lớp học</div>
+    <a class="nav-item link-plain" href="teaching-schedule.html" id="teachingScheduleLink" style="display:none;" title="Lịch giảng dạy">
+      <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
+      <span>Lịch giảng dạy</span>
+    </a>
+    <a class="nav-item link-plain" href="diem-danh.html" target="_blank" rel="noopener" id="attendanceLink" style="display:none;" title="Điểm danh &amp; tiến độ lớp từ sổ quản lý lớp của Điều phối">
+      <span class="nav-icon"><i class="fa-solid fa-clipboard-user"></i></span>
+      <span>Điểm danh &amp; tiến độ</span>
+    </a>
+    <a class="nav-item link-plain" href="so-dau-bai.html" target="_blank" rel="noopener" id="lessonBookLink" style="display:none;" title="Sổ đầu bài: ghi tiết dạy, vắng, nhận xét — lớp và học sinh lấy từ dữ liệu có sẵn">
+      <span class="nav-icon"><i class="fa-solid fa-book-bookmark"></i></span>
+      <span>Sổ đầu bài</span>
+    </a>
+    <a class="nav-item link-plain" href="gom-ket-qua.html" target="_blank" rel="noopener" id="gatherResultsNavLink" style="display:none;" title="Gom kết quả học sinh gửi bằng mã/file">
+      <span class="nav-icon"><i class="fa-solid fa-inbox"></i></span>
+      <span>Gom kết quả</span>
+    </a>
+    <a class="nav-item link-plain" href="roster-manager.html" id="rosterManagerLink" style="display:none;" title="Danh sách học sinh">
+      <span class="nav-icon"><i class="fa-solid fa-clipboard-list"></i></span>
+      <span>Danh sách học sinh</span>
+    </a>
+
+    <div class="nav-section-label">Khác</div>
+    <a class="nav-item link-plain" href="tai-lieu-nam-hoc.html" id="docsSchoolYearLink" style="display:none;" title="Tài liệu năm học 2026-2027">
+      <span class="nav-icon"><i class="fa-solid fa-folder-open"></i></span>
+      <span>Tài liệu năm học</span>
+    </a>
+    <!-- portfolio.html: kênh chung cho cả đội, mọi vai trò đều thấy; mở tab mới. -->
+    <a class="nav-item link-plain" href="portfolio.html" target="_blank" rel="noopener" id="gvLabLink" style="display:none;" title="Trang Social Media">
+      <span class="nav-icon"><i class="fa-solid fa-share-nodes"></i></span>
+      <span>Trang Social Media</span>
+    </a>
+    <a class="nav-item link-plain" href="image-manager.html" id="imageManagerLink" style="display:none;" title="Quản lý câu hỏi">
+      <span class="nav-icon"><i class="fa-solid fa-image"></i></span>
+      <span>Quản lý câu hỏi</span>
+    </a>
+    <a class="nav-item link-plain" href="admin-schools.html" id="schoolsLink" style="display:none;" title="Danh mục trường">
+      <span class="nav-icon"><i class="fa-solid fa-school"></i></span>
+      <span>Danh mục trường</span>
+    </a>
+    <a class="nav-item link-plain" href="admin-users.html" id="adminUsersLink" style="display:none;" title="Tài khoản">
+      <span class="nav-icon"><i class="fa-solid fa-crown"></i></span>
+      <span>Tài khoản</span>
+    </a>
+    <div class="nav-item" data-section="settings" id="navSettings" title="Cài đặt hệ thống">
+      <span class="nav-icon"><i class="fa-solid fa-gear"></i></span>
+      <span>Cài đặt hệ thống</span>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-chip" id="userChip" title="Bấm để đăng xuất">
+      <div class="user-avatar"><i class="fa-solid fa-circle-user"></i></div>
+      <div class="user-info">
+        <strong id="userChipName">Đang tải...</strong>
+        <span id="userChipRole"></span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Sidebar overlay for mobile -->
+<div id="sidebar-overlay"></div>
+
+<!-- ========================================
+     MAIN WRAPPER
+     ======================================== -->
+<div id="main-wrapper">
+
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <div class="topbar-actions-left">
+      <button type="button" id="hamburger" onclick="toggleSidebar()" aria-label="Mở/đóng menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      <div class="topbar-title" id="topbar-title"><i class="fa-solid fa-book-open"></i> Bộ đề của tôi</div>
+    </div>
+    <div class="topbar-right">
+      <a href="index.html" target="_blank" rel="noopener" class="pill-link">
+        <i class="fa-solid fa-graduation-cap"></i><span class="pill-text"> Xem trang học sinh</span>
+      </a>
+      <div class="theme-toggle" id="themeToggle" title="Chuyển đổi sáng/tối"></div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main id="content">
+
+    <!-- Tổng quan của giáo viên (js/teacher/overview.js): chỉ đọc dữ liệu trên máy, 0 Firebase -->
+    <section class="section" id="section-overview"><div id="overviewRoot"></div></section>
+
+    <!-- ========================================
+         MY SETS SECTION
+         ======================================== -->
+    <section class="section active" id="section-my-sets">
+      <!-- Toolbar: hàng 1 = hành động chính (tạo mới + tìm kiếm),
+           hàng 2 = bộ lọc (không còn chen chúc trên 1 dòng như trước) -->
+      <div class="toolbar">
+        <div class="toolbar-row toolbar-row-primary">
+          <!-- fa-beat chỉ chạy khi rê chuột (.btn-create i.fa-beat trong css/dashboard.css). -->
+          <button type="button" class="btn-create" onclick="openExamBuilder({ fresh: true })"><i class="fa-solid fa-plus fa-beat"></i> Soạn đề mới</button>
+          <button type="button" class="btn-create btn-create-ghost" onclick="EduExamBuilder.quickCreate()" title="Lưu 1 bộ Ôn tập / Kiểm tra theo tiết (câu All Key) thành bộ đề có link gửi học sinh"><i class="fa-solid fa-layer-group"></i> Đề có sẵn</button>
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="text" id="searchInput" placeholder="Tìm kiếm bộ đề..." oninput="filterCards()" aria-label="Tìm kiếm bộ đề">
+          </div>
+        </div>
+        <div class="toolbar-row toolbar-row-filters">
+          <div class="filter-group">
+            <button type="button" class="filter-btn active" data-filter="all" onclick="setFilter(this, 'all')">Tất cả</button>
+            <button type="button" class="filter-btn" data-filter="elementary" onclick="setFilter(this, 'elementary')"><i class="fa-solid fa-seedling"></i> Tiểu học</button>
+            <button type="button" class="filter-btn" data-filter="middle" onclick="setFilter(this, 'middle')"><i class="fa-solid fa-graduation-cap"></i> THCS</button>
+          </div>
+          <span class="toolbar-count" id="cardsCount"></span>
+        </div>
+      </div>
+
+      <!-- Bộ đề dạng dải trượt (scroll-snap) hoặc kệ sách 3D; toggleShelfView() trong js/dashboard.js ẩn/hiện #cardsGrid. -->
+      <div class="cards-viewport" id="cardsViewport">
+        <div class="carousel-wrap" id="cardsGrid">
+          <div class="carousel-track" id="carouselTrack" tabindex="0"></div>
+        </div>
+        <div class="carousel-dots" id="carouselDots"></div>
+
+        <!-- Lối vào Kệ sách 3D, đặt dưới dải bộ đề. -->
+        <button type="button" class="shelf-promo-card" id="shelfPromoCard" onclick="toggleShelfView()">
+          <span class="shelf-promo-icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>
+          <span class="shelf-promo-text">
+            <span class="shelf-promo-title">Kệ sách 3D tương tác</span>
+            <span class="shelf-promo-desc">7 cuốn theo 7 phần thi IC3 GS6. Mở từng cuốn để xem nội dung, cuốn Word/Excel/PowerPoint có nút vào Ôn luyện MOS.</span>
+          </span>
+          <span class="shelf-promo-cta">Mở kệ sách <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </button>
+
+        <div class="shelf-embed" id="shelfEmbed" hidden>
+          <div class="shelf-embed-bar">
+            <span class="shelf-embed-title"><i class="fa-solid fa-cube"></i> Chế độ kệ sách 3D</span>
+            <button type="button" class="shelf-embed-close" id="closeShelfViewBtn" onclick="toggleShelfView()"><i class="fa-solid fa-xmark"></i> Quay lại lưới</button>
+          </div>
+          <div class="shelf-embed-frame">
+            <iframe
+              id="shelfFrame"
+              class="shelf-embed-iframe"
+              title="Kệ sách 3D tương tác"
+              src="about:blank"
+              data-src="quiz-shelf.html"
+              loading="lazy"
+              allow="fullscreen"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soạn đề từ data/ic3 (js/exam-builder.js): Nguồn → Ngân hàng câu → Đề đang soạn. -->
+    <section class="section" id="section-builder">
+      <div class="eb-root" id="ebRoot">
+        <!-- Thanh trên: nhận diện đề (bấm để mở Cài đặt) + hành động -->
+        <header class="eb-top">
+          <button type="button" class="eb-btn eb-btn-ghost eb-icon-btn" id="ebBackBtn" title="Về Bộ đề của tôi" aria-label="Về Bộ đề của tôi"><i class="fa-solid fa-arrow-left"></i></button>
+          <button type="button" class="eb-identity" id="ebIdentity" title="Cài đặt đề: tên, mô tả, ảnh bìa, thời gian">
+            <span class="eb-cover" id="ebCover"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></span>
+            <span class="eb-identity-text">
+              <b id="ebTitleText">Đề chưa đặt tên</b>
+              <small id="ebSubText">0 câu</small>
+            </span>
+            <i class="fa-solid fa-pen eb-identity-pen"></i>
+          </button>
+          <span class="eb-status" id="ebStatus">Đề mới</span>
+          <div class="eb-top-actions">
+            <div class="eb-hist" role="group" aria-label="Hoàn tác">
+              <button type="button" class="eb-btn eb-btn-ghost eb-icon-btn" id="ebUndoBtn" title="Hoàn tác (Ctrl+Z)" aria-label="Hoàn tác" disabled><i class="fa-solid fa-rotate-left"></i></button>
+              <button type="button" class="eb-btn eb-btn-ghost eb-icon-btn" id="ebRedoBtn" title="Làm lại (Ctrl+Y)" aria-label="Làm lại" disabled><i class="fa-solid fa-rotate-right"></i></button>
+            </div>
+            <button type="button" class="eb-btn eb-btn-ghost" id="ebPreviewBtn" title="Xem thử như học sinh"><i class="fa-solid fa-eye"></i><span> Xem trước</span></button>
+            <button type="button" class="eb-btn eb-btn-ghost" id="ebPresentBtn" title="Chiếu lên màn hình lớn, đếm giờ, chấm điểm theo nhóm — không tốn lượt Firebase"><i class="fa-solid fa-chalkboard-user"></i><span> Trình chiếu</span></button>
+            <button type="button" class="eb-btn eb-btn-ghost" id="ebLiveBtn" title="Mở phòng thi đấu trực tiếp kiểu Kahoot"><i class="fa-solid fa-tower-broadcast"></i><span> Chơi trực tiếp</span></button>
+            <button type="button" class="eb-btn eb-btn-ghost" id="ebArenaBtn" title="Chép link Đấu trường: học sinh tự chơi đề này kiểu Kahoot/Blooket trên máy mình (bài tập về nhà) — 0 lượt Firebase"><i class="fa-solid fa-gamepad"></i><span> Đấu trường</span></button>
+            <button type="button" class="eb-btn eb-btn-ghost" id="ebCopyLinkBtn" title="Sao chép link làm bài cho học sinh"><i class="fa-solid fa-link"></i><span> Link làm bài</span></button>
+            <div class="eb-menu-wrap">
+              <button type="button" class="eb-btn eb-btn-ghost eb-icon-btn" id="ebMoreBtn" title="Thêm" aria-label="Thêm" aria-haspopup="true"><i class="fa-solid fa-ellipsis"></i></button>
+              <div class="eb-menu" id="ebMoreMenu" hidden>
+                <button type="button" data-more="new"><i class="fa-solid fa-file-circle-plus"></i> Đề mới</button>
+                <button type="button" data-more="open-link"><i class="fa-solid fa-link"></i> Mở đề từ link (sửa trên máy khác)</button>
+                <button type="button" data-more="print"><i class="fa-solid fa-print"></i> In đề · trộn mã đề · tải Word</button>
+                <button type="button" data-more="link-set"><i class="fa-solid fa-arrow-up-right-from-square"></i> Thêm bộ đề bằng link ngoài</button>
+                <button type="button" data-more="keys"><i class="fa-regular fa-keyboard"></i> Phím tắt</button>
+              </div>
+            </div>
+            <button type="button" class="eb-btn eb-btn-primary" id="ebSaveBtn"><i class="fa-solid fa-floppy-disk"></i> Lưu</button>
+          </div>
+        </header>
+
+        <div class="eb-studio">
+          <!-- Trái: danh sách câu (kéo thả để sắp xếp) -->
+          <aside class="eb-rail" aria-label="Danh sách câu hỏi">
+            <ol class="eb-rail-list" id="ebRailList"></ol>
+            <div class="eb-rail-foot">
+              <div class="eb-menu-wrap">
+                <button type="button" class="eb-btn eb-btn-primary eb-block" id="ebAddBtn" aria-haspopup="true"><i class="fa-solid fa-plus"></i> Thêm câu hỏi</button>
+                <div class="eb-menu eb-menu-up eb-type-menu" id="ebAddMenu" hidden></div>
+              </div>
+              <div class="eb-rail-foot-row">
+                <button type="button" class="eb-btn eb-btn-soft" id="ebBankOpenBtn" title="Lấy câu từ ngân hàng câu hỏi IC3/Spark/MOS"><i class="fa-solid fa-database"></i> Ngân hàng</button>
+                <button type="button" class="eb-btn eb-btn-soft" id="ebImportBtn" title="Dán nhiều câu hỏi từ Word, Excel hoặc chọn file .xlsx/.csv"><i class="fa-solid fa-paste"></i> Nhập nhanh</button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Giữa: khung soạn câu đang chọn -->
+          <main class="eb-stage" id="ebStage"></main>
+
+          <!-- Phải: loại câu + tình trạng đề -->
+          <aside class="eb-inspector" id="ebInspector"></aside>
+        </div>
+
+        <!-- Ngăn kéo "Ngân hàng câu hỏi" (data/ic3 — file tĩnh, 0 lượt Firestore) -->
+        <div class="eb-drawer" id="ebDrawer" hidden>
+          <div class="eb-drawer-panel" role="dialog" aria-modal="true" aria-label="Ngân hàng câu hỏi">
+            <div class="eb-drawer-head">
+              <b><i class="fa-solid fa-database"></i> Ngân hàng câu hỏi</b>
+              <span class="eb-drawer-note" id="ebDrawerNote"></span>
+              <button type="button" class="eb-btn eb-btn-primary" id="ebDrawerDone"><i class="fa-solid fa-check"></i> Xong</button>
+            </div>
+            <div class="eb-drawer-body">
+              <aside class="eb-col eb-source">
+                <div class="eb-field-row">
+                  <label class="eb-field"><span>Chương trình</span><select id="ebCat"></select></label>
+                  <label class="eb-field"><span>Cấp độ</span><select id="ebLevel"></select></label>
+                </div>
+                <div class="eb-chips" id="ebGroups"></div>
+                <input type="search" id="ebMtSearch" class="eb-input" placeholder="Lọc tên bài / chủ đề...">
+                <div class="eb-mt-list" id="ebMtList"></div>
+                <button type="button" class="eb-btn eb-btn-soft eb-block" id="ebMatrixBtn"><i class="fa-solid fa-table-cells"></i> Ma trận đề (bốc ngẫu nhiên)</button>
+              </aside>
+              <section class="eb-col eb-bank" id="ebBank">
+                <div class="eb-bank-head" id="ebBankHead" hidden>
+                  <div class="eb-bank-title"><b id="ebBankTitle"></b><span id="ebBankMeta"></span></div>
+                  <div class="eb-bank-tools">
+                    <input type="search" id="ebBankSearch" class="eb-input" placeholder="Tìm trong câu hỏi...">
+                    <select id="ebBankType" class="eb-input"></select>
+                    <select id="ebBankSrc" class="eb-input" aria-label="Lọc theo nguồn dữ liệu" hidden></select>
+                  </div>
+                  <div class="eb-bank-tools">
+                    <span class="eb-random">Thêm ngẫu nhiên <input type="number" id="ebRandomN" class="eb-input" min="1" value="5"> câu
+                      <button type="button" class="eb-btn eb-btn-soft" id="ebRandomBtn"><i class="fa-solid fa-shuffle"></i> Thêm</button></span>
+                    <button type="button" class="eb-btn eb-btn-ghost" id="ebAddAllBtn"><i class="fa-solid fa-plus"></i> Thêm tất cả</button>
+                  </div>
+                </div>
+                <div class="eb-bank-list" id="ebBankList"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- Xem trước kiểu Kahoot (chạy trên máy, không ghi kết quả) -->
+        <div class="eb-preview" id="ebPreview" hidden role="dialog" aria-modal="true" aria-label="Xem trước đề"></div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         REPORTS SECTION
+         ======================================== -->
+    <section class="section" id="section-reports">
+      <div class="reports-header">
+        <h2><i class="fa-solid fa-chart-column"></i> Báo cáo kết quả</h2>
+        <button type="button" class="btn-create" onclick="exportReport()"><i class="fa-solid fa-download"></i> Xuất báo cáo (CSV)</button>
+      </div>
+
+      <!-- Filters -->
+      <div class="report-filters">
+        <div class="report-filter-item">
+          <label for="filterClass">Lớp</label>
+          <select id="filterClass"><option value="">Tất cả</option></select>
+        </div>
+        <div class="report-filter-item">
+          <label for="filterTest">Bộ đề / Bài thi</label>
+          <select id="filterTest"><option value="">Tất cả</option></select>
+        </div>
+        <div class="report-filter-item">
+          <label for="filterRange">Khoảng thời gian</label>
+          <select id="filterRange">
+            <option value="7">7 ngày qua</option>
+            <option value="30" selected>30 ngày qua</option>
+            <option value="90">90 ngày qua</option>
+            <option value="all">Toàn bộ</option>
+          </select>
+        </div>
+        <button type="button" class="btn-refresh" onclick="updateReportTab(true)" title="Tải lại dữ liệu"><i class="fa-solid fa-arrow-rotate-right"></i> Làm mới</button>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="stat-label">Tổng lượt làm</div>
+          <div class="stat-value" id="totalSessions">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="stat-label">Tỉ lệ đạt (≥70%)</div>
+          <div class="stat-value" id="totalDone">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-star"></i></div>
+          <div class="stat-label">Điểm TB</div>
+          <div class="stat-value" id="avgScore">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
+          <div class="stat-label">Điểm cao nhất</div>
+          <div class="stat-value" id="topScore">—</div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="report-charts-grid">
+        <div class="chart-card">
+          <div class="chart-card-title"><i class="fa-solid fa-chart-pie"></i> Tỉ lệ Đạt / Chưa đạt</div>
+          <div class="chart-card-body"><canvas id="chartPassFail"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-title"><i class="fa-solid fa-chart-column"></i> Điểm trung bình theo lớp</div>
+          <div class="chart-card-body"><canvas id="chartByClass"></canvas></div>
+        </div>
+        <div class="chart-card chart-card-wide">
+          <div class="chart-card-title"><i class="fa-solid fa-chart-line"></i> Xu hướng điểm trung bình theo ngày</div>
+          <div class="chart-card-body"><canvas id="chartTrend"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Câu học sinh hay sai (Google Sheet cột CauSai — js/teacher/wrong-questions.js, dùng chung với 2 dashboard) -->
+      <div class="chart-card wq-card" id="wrongQCard" hidden>
+        <div class="chart-card-title wq-head"><span><i class="fa-solid fa-circle-xmark"></i> Câu học sinh hay sai</span>
+          <span class="wq-actions">
+            <button type="button" class="btn-refresh" id="wqAnalyze" title="Tổng hợp câu sai từ Google Sheet theo bộ lọc đang chọn (không tốn lượt Firebase)"><i class="fa-solid fa-magnifying-glass"></i> Phân tích</button>
+            <button type="button" class="btn-refresh" id="wqMakeExam" title="Tạo link đề ôn từ các câu sai nhiều nhất (cùng cấp độ), chép sẵn để gửi học sinh" hidden><i class="fa-solid fa-pen-to-square"></i> Tạo đề ôn</button>
+          </span>
+        </div>
+        <div class="wq-status" id="wqStatus"></div>
+        <ol class="wq-list" id="wqList"></ol>
+      </div>
+
+      <!-- Table -->
+      <div class="report-table-wrap">
+        <div class="report-table-header">
+          <span><i class="fa-solid fa-table-list"></i> Chi tiết lượt làm bài (<span id="reportTableCount">0</span> lượt)</span>
+          <button type="button" class="btn-danger-text" id="deleteSelectedRowsBtn" hidden><i class="fa-solid fa-trash"></i> Xoá mục đã chọn (<span id="selectedRowsCount">0</span>)</button>
+        </div>
+        <div class="table-scroll-x">
+          <table id="reportTable">
+            <thead>
+              <tr>
+                <th scope="col"><input type="checkbox" id="reportSelectAll" title="Chọn tất cả"></th>
+                <th scope="col">Học sinh</th>
+                <th scope="col">Lớp</th>
+                <th scope="col">Bộ đề</th>
+                <th scope="col">Thời gian</th>
+                <th scope="col">Điểm số</th>
+                <th scope="col">Trạng thái</th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody id="reportBody">
+              <tr><td colspan="8" class="table-empty-cell">Đang tải dữ liệu...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         SETTINGS SECTION
+         ======================================== -->
+    <section class="section" id="section-settings">
+      <h2 class="section-title-lg"><i class="fa-solid fa-gear"></i> Cài đặt hệ thống</h2>
+      <div class="settings-grid">
+        <div class="settings-card">
+          <h3><i class="fa-solid fa-shield-halved"></i> Chống gian lận khi làm bài</h3>
+          <p class="settings-note">Luôn bật ở trang học sinh, không cần cấu hình. Bài vi phạm được gắn cờ <b>Nghi vấn</b> trong Báo cáo kết quả.</p>
+          <div class="settings-row">
+            <label>Đếm rời tab, đo tốc độ trả lời</label>
+            <span class="settings-chip">Mọi bài</span>
+          </div>
+          <div class="settings-row">
+            <label>Toàn màn hình, khoá khi thoát</label>
+            <span class="settings-chip">Kiểm tra</span>
+          </div>
+          <div class="settings-row">
+            <label>Phát hiện mở nhiều tab, DevTools</label>
+            <span class="settings-chip">Kiểm tra</span>
+          </div>
+          <div class="settings-row">
+            <label>Chặn phím tắt sao chép, in</label>
+            <span class="settings-chip">Kiểm tra</span>
+          </div>
+          <div class="settings-row">
+            <label>Chống nộp trùng, tự gửi lại khi mất mạng</label>
+            <span class="settings-chip">Mọi bài</span>
+          </div>
+        </div>
+        <div class="settings-card" id="lbCard">
+          <h3><i class="fa-solid fa-floppy-disk"></i> Sao lưu tất cả dữ liệu trên máy</h3>
+          <p class="settings-note">Sổ đầu bài, Đơn nghỉ phép, Điểm danh, Gọi tên, Thi đua, Bộ đề tự soạn… chỉ lưu trên máy này. Tải 1 file để mang sang máy khác hoặc phòng khi máy bị xoá dữ liệu.</p>
+          <div id="lbSummary"></div>
+          <div class="settings-row" style="gap:8px;flex-wrap:wrap;justify-content:flex-start">
+            <button type="button" class="btn-primary" id="lbExport"><i class="fa-solid fa-download"></i> Tải file sao lưu</button>
+            <button type="button" class="btn-secondary" id="lbImportBtn"><i class="fa-solid fa-upload"></i> Khôi phục từ file</button>
+            <input type="file" id="lbImport" accept=".json,application/json" hidden>
+          </div>
+          <p class="settings-note" id="lbStatus" aria-live="polite"></p>
+        </div>
+        <div class="settings-card">
+          <h3><i class="fa-solid fa-palette"></i> Giao diện trên máy này</h3>
+          <div class="settings-row">
+            <label for="settingsDark">Chế độ tối (Dark Mode)</label>
+            <button type="button" aria-label="Chế độ tối (Dark Mode)" class="toggle-switch" id="settingsDark" onclick="toggleThemeFromSettings(this)"></button>
+          </div>
+          <div class="settings-row">
+            <label for="settingsMotion">Hiệu ứng chuyển động</label>
+            <button type="button" aria-label="Hiệu ứng chuyển động" class="toggle-switch on" id="settingsMotion" onclick="toggleDashPref(this, 'motion')"></button>
+          </div>
+          <div class="settings-row">
+            <label for="settingsQCount">Hiện số câu hỏi trên thẻ bộ đề</label>
+            <button type="button" aria-label="Hiện số câu hỏi trên thẻ bộ đề" class="toggle-switch on" id="settingsQCount" onclick="toggleDashPref(this, 'qcount')"></button>
+          </div>
+        </div>
+        <div class="settings-card">
+          <h3><i class="fa-solid fa-database"></i> Dữ liệu trên máy này</h3>
+          <p class="settings-note">Bộ đề tự soạn chỉ nằm trong trình duyệt này. Sao lưu ra file trước khi đổi máy hoặc xoá dữ liệu duyệt web.</p>
+          <div class="settings-row"><label>Bộ đề tự soạn</label><span class="settings-val" id="setInfoSets">–</span></div>
+          <div class="settings-row"><label>Lượt làm bài ghi trên máy</label><span class="settings-val" id="setInfoSessions">–</span></div>
+          <div class="settings-row"><label>Dung lượng đang dùng</label><span class="settings-val" id="setInfoStorage">–</span></div>
+          <div class="settings-row settings-actions">
+            <button type="button" class="btn-settings" onclick="exportCustomSets()"><i class="fa-solid fa-download"></i> Sao lưu bộ đề</button>
+            <button type="button" class="btn-settings" onclick="document.getElementById('importSetsFile').click()"><i class="fa-solid fa-upload"></i> Khôi phục</button>
+            <input type="file" id="importSetsFile" accept=".json,application/json" hidden onchange="importCustomSets(this)">
+            <button type="button" onclick="clearAllData()" class="btn-danger-outline"><i class="fa-solid fa-trash"></i> Xóa tất cả</button>
+          </div>
+        </div>
+        <div class="settings-card">
+          <h3><i class="fa-solid fa-circle-info"></i> Thông tin hệ thống</h3>
+          <div class="settings-row"><label>Tài khoản</label><span class="settings-val" id="sysInfoAccount">–</span></div>
+          <div class="settings-row"><label>Phiên bản web</label><span class="settings-val" id="sysInfoVersion">–</span></div>
+          <div class="settings-row"><label>Bài nộp lưu ở</label><span class="settings-val" id="sysInfoResults">–</span></div>
+          <div class="settings-row"><label>Báo cáo đọc từ</label><span class="settings-val" id="sysInfoReports">–</span></div>
+          <div class="settings-row"><label>Nhật ký hoạt động</label><span class="settings-val" id="sysInfoLog">–</span></div>
+          <div class="settings-row"><label>Apps Script</label><span class="settings-val" id="sysInfoScript">–</span></div>
+          <div class="settings-row settings-actions" id="sysInfoScriptRow" hidden>
+            <button type="button" class="btn-settings" id="sysInfoScriptBtn" onclick="recheckAppsScript(this)"><i class="fa-solid fa-rotate"></i> Kiểm tra Apps Script ngay</button>
+          </div>
+          <p class="settings-note">Cấu hình lưu bài nằm ở <code>js/backend-config.js</code>, áp dụng cho mọi máy sau khi đẩy lên GitHub.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ========================================
+     CREATE MODAL
+     ======================================== -->
+<div id="modal-overlay" onclick="closeModalOnOverlay(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-header">
+      <h3 id="modal-title"><i class="fa-solid fa-plus"></i> Tạo bộ đề mới</h3>
+      <button type="button" class="modal-close" onclick="closeModal()" aria-label="Đóng"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="modal-body" id="modal-body">
+      <!-- dynamically filled -->
+    </div>
+    <div class="modal-footer" id="modal-footer">
+      <button type="button" class="btn-cancel" onclick="closeModal()">Huỷ bỏ</button>
+      <button type="button" class="btn-save" onclick="saveNewSet()"><i class="fa-solid fa-floppy-disk"></i> Lưu bộ đề</button>
+    </div>
+  </div>
+</div>
+
+<!-- SESSION TOAST -->
+<div id="session-toast">
+  <span class="toast-icon"><i class="fa-solid fa-circle-info"></i></span>
+  <span id="toast-text">Đang ghi nhận phiên làm bài...</span>
+</div>
+
+<!-- ========================================
+     JAVASCRIPT
+     ======================================== -->
+<!-- Chart.js: ưu tiên bản trong js/vendor (Edge/Brave hay chặn CDN), không có thì thử cdnjs → jsDelivr → unpkg. -->
+<script src="js/vendor/chart.umd.min.js"></script>
+<script>
+  if (typeof Chart === 'undefined') {
+    document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"><\/script>');
+  }
+</script>
+<script>
+  if (typeof Chart === 'undefined') {
+    document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"><\/script>');
+  }
+</script>
+<script>
+  if (typeof Chart === 'undefined') {
+    document.write('<script src="https://unpkg.com/chart.js@4.4.4/dist/chart.umd.min.js"><\/script>');
+  }
+</script>
+<!-- Hiệu ứng khối cho biểu đồ (js/charts-3d.js). Nạp sau Chart.js, trước dashboard.js. -->
+<script src="js/charts-3d.js"></script>
+<script src="js/dashboard-page.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<!-- Nguồn kết quả bài nộp: Firestore hoặc Google Sheet (Apps Script) — js/backend-config.js → dashboard.readFrom -->
+<script src="js/backend-config.js"></script>
+<script src="js/services/backend-version-check.js"></script>
+<script src="js/services/apps-script-client.js"></script>
+<script src="js/services/sheet-results-api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/auth-guard.js"></script>
+<script src="js/idle-logout.js"></script>
+<!-- Hàm thống kê dùng chung với dashboard điều phối/giáo viên (renderReportStats/renderReportCharts). -->
+<script src="js/services/analytics-service.js"></script>
+<!-- Bản đệm cho tab Báo cáo kết quả (js/dashboard.js updateReportTab). Nạp trước dashboard.js. -->
+<script src="js/services/data-cache-service.js"></script>
+<script src="js/services/profile-cache-service.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/dashboard-settings.js"></script>
+<script src="js/services/lazy-script-loader.js"></script>
+<script src="js/services/question-bank-lookup.js"></script>
+<script src="js/services/ai-core.js"></script>
+<script src="js/services/ai-assistant.js"></script>
+<script src="js/services/ai-service.js"></script>
+<script src="js/teacher/wrong-questions.js"></script>
+<script src="js/so-lop/so-lop-core.js"></script>
+<script src="js/so-dau-bai/sdb-sources.js"></script>
+<script src="js/local-backup.js"></script>
+<script src="js/teacher/overview-core.js"></script>
+<script src="js/teacher/overview.js"></script>
+<script src="js/custom-exam-codec.js"></script>
+<script src="js/services/question-similarity.js"></script>
+<script src="js/exam-builder.js"></script>
+<script src="js/sw-register.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

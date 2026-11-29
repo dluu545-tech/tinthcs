@@ -1,0 +1,641 @@
+/* ============================================================
+   COORDINATOR DASHBOARD — trang Dashboard riêng cho Điều phối đào tạo
+   (chỉ admin & coordinator). Dùng chung css/theme.css cho biến màu,
+   tái sử dụng pattern topbar/toast từ roster-manager.css & admin-users.css
+   để đồng nhất giao diện trong hệ thống.
+   ============================================================ */
+
+
+body {
+  font-family: 'Baloo 2', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 3rem;
+}
+
+/* ---- Topbar ---- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.6rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.topbar::before {
+  content: '';
+  position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: var(--purple); /* 11/2026: 1 màu, không chạy */
+}
+@keyframes gradientShift { 0%,100% { background-position: 0% 50% } 50% { background-position: 100% 50% } }
+.topbar h1 {
+  font-size: 1.05rem; font-weight: 800; color: var(--text); /* 11/2026: bỏ chữ gradient chạy animation */
+}
+.whoami { font-size: .8rem; color: var(--muted); font-weight: 700 }
+.whoami-chip { display: flex; align-items: center; gap: .5rem }
+.whoami-avatar {
+  width: 30px; height: 30px; border-radius: 50%; flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--purple); color: #fff; font-weight: 800; font-size: .75rem;
+  overflow: hidden;
+}
+.whoami-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50% }
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: .55rem 1.1rem;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: .82rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+/* Neumorphism — nổi khối mềm thay vì nền phẳng + viền cứng. */
+.btn-ghost {
+  background: var(--neu-surface);
+  color: var(--text);
+  border: none;
+  box-shadow: var(--shadow-neu-flat);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+.btn-ghost:hover { box-shadow: var(--shadow-neu-raised) }
+.btn-ghost:active { box-shadow: var(--shadow-neu-pressed) }
+
+/* Nút chuyển sáng/tối + reset chung: css/admin-common.css */
+
+.wrap { max-width: 1520px; margin: 0 auto; padding: 1.6rem }
+
+.loading-note {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: .88rem;
+  padding: 2.5rem 0;
+}
+
+/* ---- Bộ lọc ---- */
+.filters-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: .9rem;
+  margin-bottom: 1.4rem;
+}
+.filter-item { display: flex; flex-direction: column; gap: .3rem; min-width: 150px; flex: 1 }
+.filter-item label { font-size: .7rem; font-weight: 800; text-transform: uppercase; color: var(--muted) }
+.filter-item select {
+  font-family: inherit;
+  font-size: .82rem;
+  padding: .55rem .7rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--card2);
+  color: var(--text);
+}
+
+/* ---- KPI (7 thẻ) ---- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: .9rem;
+  margin-bottom: 1.6rem;
+}
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1rem;
+  box-shadow: var(--shadow-card);
+  transition: transform .22s cubic-bezier(.16,1,.3,1), box-shadow .22s ease, border-color .22s ease;
+  animation: statCardRise .4s cubic-bezier(.16,1,.3,1) both;
+  /* Item Grid mặc định min-width:auto (co theo min-content nội dung bên
+     trong) — ép về 0 để card luôn co vừa đúng cột được cấp, không đẩy cả
+     lưới rộng hơn khung nhìn trên điện thoại (cùng lỗi/cách sửa như
+     .quiz-card trong css/dashboard.css). */
+  min-width: 0;
+}
+@keyframes statCardRise { from { opacity:0; transform: translateY(10px) } to { opacity:1; transform: translateY(0) } }
+.kpi-grid .kpi-card:nth-child(1) { animation-delay: .03s }
+.kpi-grid .kpi-card:nth-child(2) { animation-delay: .07s }
+.kpi-grid .kpi-card:nth-child(3) { animation-delay: .11s }
+.kpi-grid .kpi-card:nth-child(4) { animation-delay: .15s }
+.kpi-grid .kpi-card:nth-child(5) { animation-delay: .19s }
+.kpi-grid .kpi-card:nth-child(6) { animation-delay: .23s }
+.kpi-grid .kpi-card:nth-child(7) { animation-delay: .27s }
+.kpi-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); border-color: color-mix(in srgb, var(--purple) 40%, var(--border)) }
+.kpi-card.kpi-warn { border-color: rgba(240,72,62,.3) }
+.kpi-icon { font-size: 1.3rem; margin-bottom: .4rem; display: inline-block; animation: iconBob 3s ease-in-out infinite }
+@keyframes iconBob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-3px) } }
+.kpi-label { font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .02em }
+.kpi-value { font-size: 1.6rem; font-weight: 800; margin-top: .25rem }
+.kpi-warn .kpi-value { color: var(--red) }
+
+/* ---- Charts (6 loại) ---- */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 1.6rem;
+}
+.chart-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem 1.2rem;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+.chart-card-wide { grid-column: span 2 }
+@media (max-width: 900px) { .chart-card-wide { grid-column: span 1 } }
+.chart-card-title { font-size: .85rem; font-weight: 800; margin-bottom: .8rem }
+.chart-card-body { position: relative; height: 240px }
+.chart-empty { color: var(--muted); font-size: .82rem; text-align: center; padding: 2rem 0 }
+.chart-lib-error {
+  position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+  padding: 1rem; line-height: 1.5;
+}
+
+/* ---- Heatmap (tự vẽ bằng DOM, không cần plugin Chart.js) ---- */
+#chartHeatmap { height: auto; overflow-x: auto }
+.heatmap-table { border-collapse: collapse; width: 100%; font-size: .72rem }
+.heatmap-table th, .heatmap-table td { padding: .45rem .55rem; text-align: center; border: 1px solid var(--border); white-space: nowrap }
+.heatmap-table th { background: var(--card2); font-weight: 800; color: var(--muted) }
+.heatmap-table th:first-child, .heatmap-table td:first-child { text-align: left; font-weight: 700; position: sticky; left: 0; background: var(--card) }
+.heatmap-cell { font-weight: 800; color: #fff; border-radius: 4px }
+/* 11/2026: cả ô tô nền nhạt + chữ đậm cùng sắc — đủ tương phản (≥ 4,5:1) ở cả sáng lẫn tối */
+.heatmap-table td.hm { font-weight: 800; font-variant-numeric: tabular-nums; }
+.hm-1 { background: #fde2e0; color: #9b1c13; }
+.hm-2 { background: #fdf0d2; color: #7a4a00; }
+.hm-3 { background: #e3e8fb; color: #23308f; }
+.hm-4 { background: #dcf1e3; color: #145a32; }
+[data-theme="dark"] .hm-1 { background: #47201d; color: #ffb3ab; }
+[data-theme="dark"] .hm-2 { background: #3d3115; color: #ffd27a; }
+[data-theme="dark"] .hm-3 { background: #252f5c; color: #c4ceff; }
+[data-theme="dark"] .hm-4 { background: #173a28; color: #9be3b4; }
+.heatmap-cell.empty { color: var(--muted); background: var(--card2); font-weight: 400 }
+
+/* ---- Progress rings (tự vẽ bằng conic-gradient, không cần plugin) ---- */
+#chartProgress { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: center; gap: 1rem; height: auto; padding-top: .5rem }
+.progress-ring-wrap { display: flex; flex-direction: column; align-items: center; gap: .5rem }
+.progress-ring {
+  width: 92px; height: 92px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.progress-ring::before {
+  content: '';
+  position: absolute; inset: 8px;
+  border-radius: 50%;
+  background: var(--card);
+}
+.progress-ring-value { position: relative; font-weight: 800; font-size: 1rem }
+.progress-ring-label { font-size: .72rem; font-weight: 700; color: var(--muted); text-align: center }
+
+/* ---- Watchlists ---- */
+.watchlists-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.1rem;
+}
+.watchlist-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+.watchlist-title { font-size: .85rem; font-weight: 800; margin-bottom: .7rem; display: flex; align-items: center; gap: .4rem }
+.watchlist-count { font-size: .7rem; font-weight: 800; color: var(--muted) }
+.watchlist-list { list-style: none; display: flex; flex-direction: column; gap: .5rem; max-height: 260px; overflow-y: auto }
+.watchlist-item {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  font-size: .8rem; padding: .5rem .6rem; border-radius: 8px; background: var(--card2);
+}
+.watchlist-item .name { font-weight: 700 }
+.watchlist-item .meta { font-size: .72rem; color: var(--muted) }
+.watchlist-item .score-chip {
+  font-weight: 800; font-size: .72rem; padding: .15rem .55rem; border-radius: 999px;
+}
+.watchlist-empty { color: var(--muted); font-size: .8rem; padding: .6rem 0 }
+.watchlist-more { font-size: .72rem; color: var(--muted); margin-top: .5rem; text-align: center }
+
+.toast {
+  position: fixed;
+  bottom: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: var(--bg);
+  padding: .75rem 1.3rem;
+  border-radius: 999px;
+  font-size: .82rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+  z-index: 1200;
+}
+
+/* ============================================================
+   BẢNG QUẢN LÝ HỌC SINH (đầy đủ)
+   Tái sử dụng pattern .table-scroll / table / .badge / .avatar-cell
+   đã có sẵn trong css/roster-manager.css để đồng nhất giao diện.
+   ============================================================ */
+.student-table-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.2rem;
+  margin-top: 1.4rem;
+}
+.student-table-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .8rem; margin-bottom: 1rem;
+}
+.student-table-header h2 { font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: .4rem }
+.student-table-toolbar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center }
+.student-table-toolbar input,
+.student-table-toolbar select {
+  font-family: inherit;
+  font-size: .82rem;
+  padding: .55rem .8rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--card2);
+  color: var(--text);
+}
+#studentSearchInput { min-width: 220px }
+
+.table-scroll { overflow-x: auto; border-radius: var(--radius-sm) }
+#studentTable {
+  width: 100%;
+  /* Nâng từ 760px — bảng có tới 9 cột dữ liệu + 1 cột nút "Xem chi tiết",
+     760px quá chật khiến trình duyệt bóp các cột lại, đẩy chữ trong
+     badge/nút xuống 2 dòng dù đã set white-space: nowrap (nowrap chỉ
+     ngăn XUỐNG DÒNG, cột vẫn có thể bị bóp nhỏ hơn nội dung nếu bảng
+     tổng thể quá hẹp) — 1040px đủ chỗ cho cả 10 cột ở 1 dòng, hẹp hơn thì
+     cuộn ngang (.table-scroll đã có overflow-x: auto). */
+  min-width: 1040px;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+#studentTable th, #studentTable td {
+  padding: .7rem .8rem; text-align: left; font-size: .84rem;
+  border-bottom: 1px solid var(--border); vertical-align: middle;
+}
+/* MSSV/Họ tên/Trường/Giáo viên — min-width ở trên (qua min-width chung
+   của bảng) không CHẶN được xuống dòng nếu mã HS/tên/trường/GV dài hơn dự
+   tính (vd mã có dấu cách như "IC3 - 44" tự ngắt dòng ở đó) — nowrap để
+   cột luôn tự nới đúng bằng bề rộng chữ, hẹp hơn thì cuộn ngang thay vì
+   rớt dòng. */
+#studentTable td:nth-child(2),
+#studentTable td:nth-child(3),
+#studentTable td:nth-child(4),
+#studentTable td:nth-child(6) { white-space: nowrap }
+#studentTable th { background: var(--card2); font-weight: 800; font-size: .7rem; text-transform: uppercase; color: var(--muted) }
+#studentTable tr:last-child td { border-bottom: none }
+#studentTable tbody tr:hover { background: var(--card2) }
+.student-empty-cell { text-align: center; color: var(--muted); padding: 1.8rem !important }
+
+.avatar-cell {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--purple-lt); color: var(--purple-ink);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: .76rem; overflow: hidden; flex-shrink: 0;
+}
+.avatar-cell img { width: 100%; height: 100%; object-fit: cover }
+
+/* white-space: nowrap — cột "Trạng thái" hẹp lại (nhường chỗ cho các cột
+   khác) đã từng bóp chữ "Đang học"/"Ngừng học" xuống 2 dòng bên trong viên
+   thuốc tròn, nhìn xấu và khó đọc — để text co giãn theo bề rộng cột thay
+   vì luôn giữ 1 dòng, tràn ra thì bảng tự cuộn ngang (.table-scroll đã có
+   overflow-x: auto) thay vì rớt dòng trong badge. */
+.badge { display: inline-flex; padding: .25rem .65rem; border-radius: 999px; font-size: .68rem; font-weight: 800; white-space: nowrap }
+.badge.active   { background: var(--green-lt); color: var(--green) }
+.badge.inactive { background: var(--red-lt);   color: var(--red) }
+
+.score-cell { font-weight: 800 }
+.score-cell.none { color: var(--muted); font-weight: 600 }
+.score-cell.pass { color: var(--green) }
+.score-cell.fail { color: var(--red) }
+
+.progress-mini-track {
+  width: 90px; height: 8px; border-radius: 999px; background: var(--card2);
+  overflow: hidden; display: inline-block; vertical-align: middle; margin-right: .4rem;
+}
+.progress-mini-fill { height: 100%; background: var(--purple); border-radius: 999px }
+.progress-mini-label { font-size: .72rem; color: var(--muted); font-weight: 700 }
+
+.row-view-btn {
+  border: none; background: var(--purple-lt); color: var(--purple-ink);
+  font-weight: 800; font-size: .75rem; padding: .4rem .8rem;
+  border-radius: 999px; cursor: pointer; transition: var(--transition);
+  white-space: nowrap; /* "Xem chi tiết" từng bị rớt dòng thành "Xem chi"/"tiết" khi cột hẹp */
+}
+.row-view-btn:hover { background: var(--purple); color: #fff }
+
+.student-table-pagination {
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+  margin-top: 1rem; font-size: .8rem; font-weight: 700; color: var(--muted);
+}
+
+/* ============================================================
+   DRAWER CHI TIẾT HỌC SINH
+   ============================================================ */
+.detail-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 999;
+  background: var(--modal-overlay);
+}
+.detail-overlay.show { display: block }
+.detail-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: 100%; max-width: 100%;
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform .28s cubic-bezier(.4,0,.2,1), max-width .22s ease;
+}
+.detail-overlay.show .detail-drawer { transform: translateX(0) }
+
+/* Chế độ thu gọn (góc phải, như bản gốc) — bật bằng nút toggle trên header */
+.detail-drawer.is-sidebar { max-width: 460px }
+
+.detail-drawer-header {
+  display: flex; align-items: center; gap: .8rem;
+  padding: 1.2rem 1.4rem; border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.detail-drawer-toggle-btn {
+  flex-shrink: 0; display: flex; align-items: center; gap: .35rem;
+  background: var(--card2); border: 1px solid var(--border); color: var(--text);
+  font-weight: 700; font-size: .74rem; padding: .45rem .8rem;
+  border-radius: 999px; cursor: pointer; transition: var(--transition);
+  white-space: nowrap;
+}
+.detail-drawer-toggle-btn:hover { background: var(--purple); color: #fff; border-color: var(--purple) }
+.detail-drawer-toggle-btn .icon { font-size: .9rem; line-height: 1 }
+.detail-drawer-avatar {
+  width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+  background: var(--purple-lt); color: var(--purple-ink);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 1rem; overflow: hidden;
+}
+.detail-drawer-avatar img { width: 100%; height: 100%; object-fit: cover }
+.detail-drawer-title { flex: 1; min-width: 0 }
+.detail-drawer-title h3 { font-size: 1rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.detail-drawer-meta { font-size: .78rem; color: var(--muted); font-weight: 700 }
+
+.detail-drawer-body {
+  flex: 1; overflow-y: auto; padding: 1.2rem 1.4rem; display: flex; flex-direction: column; gap: 1.2rem;
+}
+/* Ở chế độ toàn màn hình, giới hạn bề rộng nội dung để dễ đọc thay vì kéo giãn hết cỡ */
+.detail-drawer:not(.is-sidebar) .detail-drawer-body { max-width: 1040px; width: 100%; margin: 0 auto }
+
+.detail-kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem }
+.detail-drawer:not(.is-sidebar) .detail-kpi-row { gap: 1rem }
+.detail-drawer:not(.is-sidebar) .detail-kpi { padding: 1rem .8rem }
+.detail-drawer:not(.is-sidebar) .detail-kpi-value { font-size: 1.4rem }
+.detail-kpi { background: var(--card2); border-radius: var(--radius-sm); padding: .7rem .5rem; text-align: center }
+.detail-kpi-value { font-size: 1.05rem; font-weight: 800; color: var(--purple-ink) }
+.detail-kpi-label { font-size: .66rem; color: var(--muted); font-weight: 700; text-transform: uppercase; margin-top: .2rem }
+
+.detail-section-title { font-size: .82rem; font-weight: 800; margin-bottom: .6rem; display: flex; align-items: center; gap: .4rem }
+
+.detail-history-table { width: 100%; border-collapse: collapse; font-size: .78rem }
+.detail-history-table th, .detail-history-table td {
+  padding: .5rem .5rem; text-align: left; border-bottom: 1px solid var(--border);
+}
+.detail-history-table th { color: var(--muted); font-weight: 800; font-size: .66rem; text-transform: uppercase }
+.detail-history-table tr:last-child td { border-bottom: none }
+
+.detail-empty-note {
+  font-size: .78rem; color: var(--muted); background: var(--card2);
+  border-radius: var(--radius-sm); padding: .8rem .9rem; line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .student-table-toolbar { width: 100%; flex-direction: column; align-items: stretch }
+  .detail-kpi-row { grid-template-columns: repeat(2, 1fr) }
+  /* Màn hình nhỏ: luôn toàn màn hình, ẩn nút chuyển chế độ vì thu gọn không còn ý nghĩa */
+  .detail-drawer.is-sidebar { max-width: 100% }
+  .detail-drawer-toggle-btn { display: none }
+}
+
+/* ========================================
+   3D SHELF MODAL (Kệ sách 3D) — dùng chung cho Dashboard Giáo viên
+   (teacher-dashboard.html) & Dashboard Điều phối đào tạo
+   (coordinator-dashboard.html). Cùng file iframe (quiz-shelf.html) và
+   cùng "look" tối màu như bản embed gốc ở trang "Bộ đề của tôi"
+   (css/dashboard.css .shelf-embed), nhưng hiển thị dạng modal overlay
+   vì 2 trang này không có "cards-grid" để hoán đổi tại chỗ.
+   Mở/đóng bởi js/shelf-modal.js — id: #openShelfBtn (nút mở, đặt trong
+   topbar), #shelfModalOverlay/#shelfModalFrame (markup, đặt cạnh
+   #studentDetailOverlay ở cuối <body>).
+   ======================================== */
+.shelf-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 12, 20, 0.72);
+}
+.shelf-modal-overlay.show { display: flex }
+
+.shelf-modal {
+  width: min(1100px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #171a24;
+  box-shadow: var(--shadow-card-hover);
+  animation: shelfModalIn 260ms ease;
+}
+@keyframes shelfModalIn {
+  from { opacity: 0; transform: translateY(12px) scale(.98) }
+  to   { opacity: 1; transform: none }
+}
+
+.shelf-modal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #10131b;
+  color: #f4eee6;
+  flex-shrink: 0;
+}
+.shelf-modal-title {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: .92rem;
+  letter-spacing: .02em;
+}
+.shelf-modal-close {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 230, .35);
+  background: transparent;
+  color: #f4eee6;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  font-size: .78rem;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.shelf-modal-close:hover { background: rgba(244, 238, 230, .14) }
+
+.shelf-modal-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 78vh;
+}
+.shelf-modal-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #171a24;
+}
+
+@media (max-width: 900px) {
+  .shelf-modal-frame { aspect-ratio: 4 / 5; max-height: 74vh }
+}
+@media (max-width: 480px) {
+  .shelf-modal-overlay { padding: 12px }
+  .shelf-modal-bar { padding: 10px 14px }
+  .shelf-modal-frame { aspect-ratio: 3 / 4; max-height: 70vh }
+}
+
+/* ĐIỆN THOẠI THẬT — .charts-grid dùng sàn 320px cho từng cột (minmax),
+   đây là RÀNG BUỘC CỦA CHÍNH GRID TRACK (không phải nội dung bên trong)
+   nên min-width:0 trên .chart-card KHÔNG đủ để sửa — vẫn tràn ngang trên
+   điện thoại (~360-412px). Đổi hẳn về 1fr dưới 700px (dưới sàn 320px×2 +
+   gap, tức lúc grid tự nhiên cũng chỉ còn vừa 1 cột) để khớp đúng lúc
+   grid chuyển sang 1 cột, tránh khoảng "lỡ cỡ" giữa 2 hành vi. */
+@media (max-width: 700px) {
+  .charts-grid { grid-template-columns: 1fr }
+}
+@media (max-width: 480px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr) }
+}
+
+/* ── Thi đua lớp theo tuần (teacher-dashboard) ── */
+.race-present-btn {
+  margin-left: auto; padding: .2rem .6rem; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--card2); color: var(--text); font: inherit; font-size: .72rem; font-weight: 800; cursor: pointer;
+}
+.race-present-btn:hover { border-color: var(--purple); color: var(--purple-ink); }
+.race-overlay {
+  position: fixed; inset: 0; z-index: 9999; overflow-y: auto; padding: clamp(1rem, 4vw, 3rem);
+  background: var(--bg); color: var(--text);
+}
+.race-overlay h2 { font-size: clamp(1.8rem, 4.5vw, 3.4rem); font-weight: 900; text-align: center; margin: 0; }
+.race-sub { text-align: center; color: var(--muted); font-weight: 700; margin: .4rem 0 1.6rem; font-size: clamp(.85rem, 1.6vw, 1.1rem); }
+.race-close {
+  position: absolute; top: 1rem; right: 1rem; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 1.2rem; cursor: pointer;
+}
+.race-list { list-style: none; margin: 0 auto; padding: 0; max-width: 1100px; display: flex; flex-direction: column; gap: .7rem; }
+.race-list li {
+  display: grid; grid-template-columns: 3.2rem minmax(5rem, 9rem) 1fr 4.5rem; grid-template-areas: "rank name bar pts" ". meta meta meta";
+  align-items: center; gap: .2rem 1rem; padding: .8rem 1.1rem; border-radius: 16px; background: var(--card); border: 1px solid var(--border);
+  font-size: clamp(1rem, 2.4vw, 1.6rem);
+}
+.race-rank { grid-area: rank; font-size: 1.4em; font-weight: 900; text-align: center; }
+.race-name { grid-area: name; font-weight: 900; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.race-bar { grid-area: bar; height: .9em; border-radius: 999px; background: var(--card2); overflow: hidden; }
+.race-bar i { display: block; height: 100%; width: var(--w); border-radius: inherit; background: var(--purple); animation: race-grow .9s ease-out; }
+.race-pts { grid-area: pts; text-align: right; font-weight: 900; color: var(--purple-ink); }
+.race-meta { grid-area: meta; font-size: .6em; font-weight: 700; color: var(--muted); }
+@keyframes race-grow { from { width: 0; } }
+@media (prefers-reduced-motion: reduce) { .race-bar i { animation: none; } }
+@media (max-width: 560px) {
+  .race-list li { grid-template-columns: 2.4rem 1fr 3.2rem; grid-template-areas: "rank name pts" "rank bar bar" ". meta meta"; }
+}
+.watchlist-title:has(.race-present-btn) { flex-wrap: wrap; }
+.race-item { display: grid; grid-template-columns: 1fr auto; gap: .1rem .6rem; }
+.race-item .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.race-item .meta { grid-column: 1; grid-row: 2; }
+.race-item .score-chip { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.race-overlay h2 { padding: 0 3.2rem; }
+
+/* Hạng 1–3 ở "Đua top lớp" (teacher-dashboard) — ô số tô màu, thay huy chương emoji */
+.td-rank { display: inline-grid; place-items: center; width: 1.4em; height: 1.4em; border-radius: 50%; font-size: .8em; color: #fff; margin-right: .2em; }
+.td-rank.r1 { background: #b8860b; }
+.td-rank.r2 { background: #7d8790; }
+.td-rank.r3 { background: #a0522d; }
+
+/* So sánh giữa các trường (renderSchoolComparison trong js/coordinator/dashboard.js) */
+.school-compare-card { margin-bottom: 1.4rem }
+.school-compare-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: .84rem }
+.school-compare-table th, .school-compare-table td { padding: .6rem .7rem; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap }
+.school-compare-table th { background: var(--card2); font-size: .72rem; font-weight: 800; text-transform: uppercase; color: var(--muted) }
+.school-compare-table td.num, .school-compare-table th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums }
+.school-compare-table tr:last-child td { border-bottom: none }
+.school-compare-note { font-size: .74rem; color: var(--muted); margin-top: .6rem }
+
+/* Dashboard giáo viên: chú thích dưới lưới "Tiến bộ / Sa sút / Bài nộp cần xem lại" */
+.watchlist-note { margin: .6rem 0 1.4rem; font-size: .74rem; color: var(--muted); line-height: 1.5; }
+.watchlist-note[hidden] { display: none; }
+/* Tên ở trên, mô tả dài ở dưới, chip điểm bên phải (thẻ Tiến bộ / Sa sút / Bài nộp cần xem lại) */
+.wl-stack .watchlist-item { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name chip" "meta chip"; gap: .1rem .6rem; }
+.wl-stack .watchlist-item .name { grid-area: name; }
+.wl-stack .watchlist-item .meta { grid-area: meta; line-height: 1.45; }
+.wl-stack .watchlist-item .score-chip { grid-area: chip; align-self: center; }
+/* Dòng bấm được → mở chi tiết học sinh (js/teacher/dashboard.js openStudentFromList) */
+.watchlist-item.is-clickable { cursor: pointer; transition: box-shadow .15s ease; }
+.watchlist-item.is-clickable:hover { box-shadow: 0 0 0 1px var(--purple); }
+.watchlist-item.is-clickable:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+
+/* ── 11/2026: bớt hiệu ứng "giao diện mẫu" — ô KPI không bấm được nên không nhấc lên khi rê chuột, không hiện so le,
+   icon không nhấp nhô liên tục ── */
+.kpi-card, .kpi-grid .kpi-card { animation: none; transition: none; }
+.kpi-card:hover { transform: none; box-shadow: var(--shadow-card); border-color: var(--border); }
+.kpi-card.kpi-warn:hover { border-color: rgba(240,72,62,.3); }
+.kpi-icon { animation: none; color: var(--muted); font-size: 1.1rem; }
+.kpi-warn .kpi-icon { color: var(--red); }
+.kpi-sub { font-size: .74rem; color: var(--muted); margin-top: .15rem; }
+.chart-card-title small { font-weight: 500; color: var(--muted); margin-left: .35rem; font-size: .74rem; }
+/* 1 nguồn dữ liệu lỗi: báo riêng + nút thử lại đúng nguồn đó (js/coordinator/dashboard.js retryPart) */
+.partial-note { margin: 0 0 1rem; display: grid; gap: .5rem; }
+.partial-note[hidden] { display: none; }
+.partial-row, .loading-note .partial-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .65rem .9rem; border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--red) 35%, var(--border)); background: color-mix(in srgb, var(--red) 6%, var(--card)); font-size: .85rem; text-align: left; }
+.partial-row > span { flex: 1 1 320px; }
+.partial-retry { white-space: nowrap; }
+
+/* ---- Bớt ô trống (11/2026): thẻ rộng (Heatmap) không để lại lỗ — thẻ sau tự lấp chỗ trống;
+   thẻ cùng hàng cao bằng nhau. Dùng chung trang Tổng quan của tôi + Tổng quan điều phối. ---- */
+.charts-grid, .watchlists-grid { grid-auto-flow: row dense; align-items: stretch; }
+.chart-card, .watchlist-card { display: flex; flex-direction: column; }
+.chart-card-body { flex: 1 1 auto; }

@@ -1,0 +1,404 @@
+/* ============================================================
+   LOGIN / REGISTER — trang đăng nhập EduQuiz
+   Dùng chung css/theme.css cho biến màu; file này chỉ chứa
+   layout & component riêng của trang login.
+
+   THIẾT KẾ LẠI: nền động (blob trôi nổi pastel,
+   TÁI SỬ DỤNG đúng --lobby-bg/--lobby-blob1/2 đã dùng cho index.html để
+   đồng bộ thương hiệu, xem css/theme.css) thay cho nền phẳng 1 màu trước
+   đây — vừa lấp khoảng trống thị giác quanh thẻ đăng nhập (trước đây nền
+   trơn trông "trống" trên màn hình cao), vừa thêm hiệu ứng chuyển động
+   sống động. Thẻ + từng ô nhập/nút có animation xuất hiện lần lượt
+   (staggered) + hiệu ứng hover/focus rõ ràng hơn thay vì tĩnh hoàn toàn.
+   ============================================================ */
+
+
+/* Blob nền (body::before, inset:-10% + trôi/phóng) lố ra ngoài khung → trên
+   điện thoại trang bị kéo ngang ~40px. clip không tạo vùng cuộn mới. */
+html { overflow-x: clip; }
+body {
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  background: var(--lobby-bg);
+}
+/* Blob pastel trôi nổi phía sau thẻ — ĐÚNG kỹ thuật/animation index.html
+   đang dùng (xem #lobby::after trong style.css), lặp lại ở đây để 2 trang
+   cùng 1 "cảm giác thương hiệu" ngay từ màn hình đầu tiên người dùng thấy. */
+body::before {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 42% at 12% 18%, color-mix(in srgb, var(--purple) 22%, transparent) 0%, transparent 70%),
+    radial-gradient(34% 38% at 88% 12%, color-mix(in srgb, var(--teal) 22%, transparent) 0%, transparent 70%),
+    radial-gradient(40% 44% at 85% 90%, color-mix(in srgb, var(--pink) 18%, transparent) 0%, transparent 70%),
+    radial-gradient(36% 40% at 8% 88%, color-mix(in srgb, var(--yellow) 22%, transparent) 0%, transparent 70%);
+  filter: blur(2px);
+  animation: loginBlobDrift 18s ease-in-out infinite alternate;
+}
+@keyframes loginBlobDrift {
+  from { transform: translate(0,0) scale(1) }
+  to   { transform: translate(-1.5%, 1.5%) scale(1.04) }
+}
+
+/* Neumorphism — thẻ nổi khối mềm cùng màu nền thay vì viền cứng + đổ bóng
+   tối đơn hướng. Thêm animation "trồi lên" khi trang vừa tải + glow tím
+   nhẹ khi có ô đang focus bên trong, để thẻ có phản hồi rõ ràng hơn thay
+   vì đứng yên hoàn toàn. */
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--neu-surface);
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-neu-raised);
+  padding: 1.9rem 1.9rem;
+  position: relative;
+  z-index: 1;
+  animation: cardRiseIn .5s .05s cubic-bezier(.16,1,.3,1) both;
+  transition: box-shadow .25s ease;
+}
+.card:focus-within { box-shadow: var(--shadow-neu-raised), 0 0 0 3px rgba(47,64,178,.18) }
+@keyframes cardRiseIn {
+  from { opacity: 0; transform: translateY(22px) scale(.97) }
+  to   { opacity: 1; transform: translateY(0) scale(1) }
+}
+
+/* Nút chuyển sáng/tối + reset chung: css/admin-common.css */
+.theme-toggle {
+  position: fixed; top: 14px; right: 16px; z-index: 500;
+  width: 56px; height: 30px; border-radius: 999px; border: none;
+  background: var(--neu-surface); cursor: pointer; box-shadow: var(--shadow-neu-raised);
+  transition: box-shadow .3s ease;
+}
+
+.logo {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  text-align: center;
+  margin-bottom: .3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Giờ là <a href="portfolio.html"> (trước là <div> tĩnh) — giữ nguyên
+     hình thức cũ, chỉ thêm affordance link. */
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  gap: .55rem;
+}
+/* Logo IIG THẬT (img/iig-logo.webp — trước đây chỉ có emoji không liên
+   quan gì tới thương hiệu thật) "bồng bềnh" nhẹ, cùng kiểu chuyển động với
+   icon ở .lobby-card-title trong style.css (đồng bộ ngôn ngữ animation
+   toàn app). Nền trắng nhỏ + bo góc vì file gốc là ảnh nền trắng, đặt trực
+   tiếp lên nền xám neumorphism sẽ thấy viền vuông trắng lộ liễu. */
+.logo-img {
+  height: 30px; width: auto;
+  background: #fff; border-radius: 6px; padding: 3px 5px;
+  box-shadow: var(--shadow-neu-flat);
+  animation: logoFloat 2.6s ease-in-out infinite;
+}
+@keyframes logoFloat {
+  0%,100% { transform: translateY(0) rotate(0deg) }
+  50%     { transform: translateY(-3px) rotate(-2deg) }
+}
+.sub {
+  text-align: center;
+  color: var(--muted);
+  font-size: .88rem;
+  margin-bottom: 1.2rem;
+  font-weight: 600;
+}
+
+/* Tabs — CHỈ THỊ TRƯỢT (.tab-indicator) thay vì đổi màu nền tức thời:
+   1 khối tím trượt mượt sang trái/phải theo tab đang chọn, TÁCH RIÊNG
+   khỏi 2 nút .tab (nằm dưới, z-index thấp hơn) — .tab chỉ còn lo phần
+   chữ, không tự tô nền nữa (tránh 2 lớp nền đè lên nhau). */
+.tabs {
+  display: flex;
+  position: relative;
+  background: var(--card2);
+  border-radius: 999px;
+  padding: .3rem;
+  margin-bottom: 1.2rem;
+  box-shadow: var(--shadow-neu-pressed);
+}
+/* Cùng dải 3 màu IIG với nút submit (xem .btn-submit bên dưới), ĐÚNG thứ
+   tự người dùng chỉnh lại: xanh lá → cam → xanh dương (không phải cam →
+   xanh lá → xanh dương như lần trước) — để chỉ thị tab đang chọn cũng
+   mang bộ nhận diện thương hiệu IIG thay vì chỉ dùng gradient tím/teal
+   chung chung của toàn app. */
+.tab-indicator {
+  position: absolute;
+  top: .3rem; left: .3rem;
+  width: calc(50% - .3rem); height: calc(100% - .6rem);
+  background: linear-gradient(100deg,
+    var(--iig-green) 0%, var(--orange) 50%, var(--purple) 100%);
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(47,64,178,.35);
+  transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+  z-index: 0;
+}
+.tab-indicator.pos-register { transform: translateX(100%) }
+.tab {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: .55rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: .85rem;
+  cursor: pointer;
+  color: var(--muted);
+  transition: color .2s ease;
+}
+.tab.active { color: #fff }
+
+label {
+  display: block;
+  font-size: .78rem;
+  font-weight: 800;
+  color: var(--muted);
+  margin: .65rem 0 .3rem;
+}
+label:first-of-type { margin-top: 0 }
+/* Ô nhập kiểu neumorphism LÕM XUỐNG (pressed) — đồng bộ với mọi trang
+   khác trong app (xem js/teaching-schedule.js, style.css...), trước đây
+   trang login còn dùng kiểu viền cứng cũ, lệch tông với phần còn lại.
+   Mỗi field xuất hiện LẦN LƯỢT (staggered fieldRise) khi đổi tab/tải
+   trang thay vì cả khối hiện cùng lúc, đỡ cảm giác tĩnh/liền khối. */
+input[type=text], input[type=email], input[type=password] {
+  width: 100%;
+  padding: .68rem .9rem;
+  border-radius: 10px;
+  border: none;
+  background: var(--neu-surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: .92rem;
+  box-shadow: var(--shadow-neu-pressed);
+  transition: box-shadow .18s ease, transform .12s ease;
+  animation: fieldRiseIn .4s cubic-bezier(.16,1,.3,1) both;
+}
+input:focus {
+  outline: none;
+  box-shadow: var(--shadow-neu-pressed), 0 0 0 3px rgba(47,64,178,.18);
+  transform: translateY(-1px);
+}
+@keyframes fieldRiseIn {
+  from { opacity: 0; transform: translateY(6px) }
+  to   { opacity: 1; transform: translateY(0) }
+}
+label:nth-of-type(1), input:nth-of-type(1) { animation-delay: .06s }
+label:nth-of-type(2), input:nth-of-type(2) { animation-delay: .11s }
+label:nth-of-type(3), input:nth-of-type(3) { animation-delay: .16s }
+label:nth-of-type(4), input:nth-of-type(4) { animation-delay: .21s }
+label:nth-of-type(5), input:nth-of-type(5) { animation-delay: .26s }
+
+/* ── Ràng buộc/validate — ô lỗi rung nhẹ + lõm đỏ, thông báo nhỏ ngay dưới
+   ô thay vì chỉ báo lỗi chung ở cuối form (.msg) như trước — người dùng
+   biết NGAY ô nào sai mà không phải đọc hết thông báo tổng. ── */
+input.invalid {
+  box-shadow: var(--shadow-neu-pressed), 0 0 0 3px rgba(230,70,70,.28);
+  animation: fieldRiseIn .4s cubic-bezier(.16,1,.3,1) both, fieldShake .35s ease;
+}
+@keyframes fieldShake {
+  0%, 100% { transform: translateX(0) }
+  25% { transform: translateX(-4px) }
+  75% { transform: translateX(4px) }
+}
+input.valid {
+  box-shadow: var(--shadow-neu-pressed), 0 0 0 3px rgba(84,180,120,.22);
+}
+.field-err {
+  display: block;
+  min-height: 0;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--red);
+  margin-top: .3rem;
+  line-height: 1.3;
+}
+.field-err:empty { margin-top: 0 }
+
+/* Ghi nhớ đăng nhập — checkbox thường nhưng bọc trong hàng bấm được toàn
+   bộ (label bao ngoài input), lấp thêm 1 dòng nội dung hữu ích vào form
+   đăng nhập (trước đây chỉ có 2 ô nên form ngắn hơn hẳn form đăng ký,
+   đổi tab bị "giật" kích thước rõ). */
+.remember-row {
+  display: flex !important;
+  align-items: center;
+  gap: .55rem;
+  margin: .9rem 0 0 !important;
+  font-size: .8rem !important;
+  font-weight: 700 !important;
+  color: var(--muted) !important;
+  cursor: pointer;
+  text-transform: none;
+}
+.remember-row input[type=checkbox] {
+  width: 17px; height: 17px; flex: none;
+  accent-color: var(--purple);
+  cursor: pointer;
+  animation: none;
+  box-shadow: none;
+}
+
+/* Cả FORM cũng trượt+mờ dần vào mỗi lần chuyển tab (không chỉ riêng từng
+   input) — display:none→hiện lại TỰ ĐỘNG replay animation CSS (hành vi
+   chuẩn của trình duyệt), nên không cần thêm JS, chỉ cần khai báo ở đây. */
+form:not(.hidden) { animation: formSlideIn .4s cubic-bezier(.16,1,.3,1) both }
+@keyframes formSlideIn {
+  from { opacity: 0; transform: translateY(10px) }
+  to   { opacity: 1; transform: translateY(0) }
+}
+
+/* "Bạn là?" — 4 lựa chọn (Học sinh/Giáo viên/Điều phối đào tạo/Điều phối
+   giáo viên) nên chuyển lưới 2×2 thay vì 1 hàng
+   ngang (4 ô 1 hàng sẽ quá chật, chữ dài như "Điều phối đào tạo" bị vỡ
+   dòng xấu). Kiểu neumorphism: nổi khi chưa chọn, lõm khi active — đồng
+   bộ ẩn dụ "bấm nút vật lý" với .mt-mode-btn (style.css)/.btn-ghost. */
+.role-choice { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .5rem }
+.role-opt {
+  border: none;
+  border-radius: 10px;
+  padding: .65rem .5rem;
+  text-align: center;
+  cursor: pointer;
+  font-size: .76rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--neu-surface);
+  box-shadow: var(--shadow-neu-flat);
+  transition: var(--transition);
+}
+.role-opt:hover { box-shadow: var(--shadow-neu-raised) }
+.role-opt.active { box-shadow: var(--shadow-neu-pressed); color: var(--purple-ink) }
+
+/* Nút submit — ĐỔI sang dải màu 3 tông của chính logo IIG thật (cam →
+   xanh lá → xanh dương navy, xem 3 sọc chéo trong img/iig-logo.webp) thay
+   vì gradient tím/teal chung của toàn app (--gradient-cta), để 2 nút
+   "Đăng nhập"/"Tạo tài khoản" — hành động quan trọng nhất trên trang —
+   gắn rõ thương hiệu IIG ngay từ cái nhìn đầu tiên. background-size lớn
+   hơn 100% để có chỗ "trượt" khi hover (xem background-position bên
+   dưới), không chỉ đứng yên 1 dải tĩnh. */
+.btn-submit {
+  margin-top: 1.2rem;
+  width: 100%;
+  padding: .85rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(100deg,
+    var(--iig-green) 0%, var(--orange) 50%, var(--purple) 100%);
+  background-size: 100% 100%;
+  color: #fff;
+  font-weight: 800;
+  font-size: .95rem;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(47,64,178,.35), 0 2px 10px rgba(93,147,61,.18);
+  transition: transform .15s ease, box-shadow .15s ease, background-position .5s ease;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-submit::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--shine);
+  background-size: 200% 100%;
+  background-position: 150% 0;
+  transition: background-position .7s ease;
+  pointer-events: none;
+}
+.btn-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(47,64,178,.45), 0 4px 14px rgba(255,143,31,.25);
+}
+.btn-submit:hover:not(:disabled)::before { background-position: -50% 0 }
+.btn-submit:active:not(:disabled) { transform: translateY(0) }
+.btn-submit:disabled { opacity: .5; cursor: not-allowed }
+
+.msg { margin-top: .8rem; font-size: .84rem; font-weight: 700; text-align: center; min-height: 1.1em }
+.msg.err { color: var(--red) }
+.msg.ok  { color: var(--green) }
+
+/* Minh họa nhỏ khi đăng nhập/đăng ký THẤT BẠI — lấp khoảng trống dưới
+   .msg (trước đây chỉ có 1 dòng chữ đỏ, phần thẻ còn lại trống trải) +
+   tạo cảm giác chuyển mượt mà bằng transition max-height/opacity thay vì
+   hiện/ẩn đột ngột (display:none). Ảnh caveman-404.gif do người dùng
+   cung cấp — đúng nhân vật trong ảnh tham khảo Dribbble ban đầu. */
+.fail-art {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  margin-top: 0;
+  transition: max-height .45s cubic-bezier(.16,1,.3,1), opacity .35s ease, margin-top .45s ease;
+}
+.fail-art.show {
+  max-height: 260px;
+  opacity: 1;
+  margin-top: .9rem;
+}
+.fail-art img {
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--shadow-neu-flat);
+}
+
+.forgot {
+  display: block;
+  text-align: center;
+  margin-top: .8rem;
+  font-size: .8rem;
+  color: var(--purple-ink);
+  font-weight: 700;
+  cursor: pointer;
+  transition: color .15s ease;
+}
+.forgot:hover { color: var(--teal) }
+.hint { font-size: .74rem; color: var(--muted); margin-top: .4rem; line-height: 1.5 }
+form.hidden { display: none }
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .card { padding: 1.8rem 1.4rem; border-radius: var(--radius-sm) }
+  .logo { font-size: 1.3rem }
+  .role-choice { grid-template-columns: 1fr }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, .card, input, .logo-icon, form, .tab-indicator { animation: none !important; transition: none !important }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   GIAO DIỆN PHẲNG (10/2026) — bỏ nền loang trôi, nút gradient phát sáng,
+   logo nhún. Giữ bộ 3 màu IIG (xanh lá · cam · navy) nhưng là 3 sọc màu
+   đặc trên đầu thẻ, giống 3 sọc chéo của logo thật, thay vì dải chuyển màu
+   trên nút. Ghi đè các quy tắc cùng tên phía trên.
+   ══════════════════════════════════════════════════════════════ */
+body::before { display: none; }
+.card { position: relative; overflow: hidden; }
+.card::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  background: linear-gradient(90deg, var(--iig-green) 0 33.33%, var(--orange) 33.33% 66.66%, var(--purple) 66.66% 100%);
+}
+.logo-img { animation: none; }
+.tab-indicator { background: var(--purple); box-shadow: none; transition: transform .2s ease; }
+.btn-submit { background: var(--purple); box-shadow: none; border-radius: 10px; }
+.btn-submit::before { display: none; }
+.btn-submit:hover:not(:disabled) { background: #26359a; transform: none; box-shadow: none; }

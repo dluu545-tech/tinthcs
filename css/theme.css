@@ -1,0 +1,318 @@
+/* ════════════════════════════════════════════════════════════
+   EduQuiz — SHARED DESIGN TOKENS
+   Dùng chung cho index.html, ic3-dashboard.html, image-manager.html,
+   login.html, admin-users.html
+
+   ★ ĐÂY LÀ NƠI DUY NHẤT nên sửa khi đổi màu thương hiệu / bo góc /
+   đổ bóng cho toàn bộ nền tảng. Đừng khai báo lại --purple, --bg...
+   trong <style> riêng của từng trang nữa — chỉ viết CSS riêng cho
+   từng trang (layout, component) và luôn dùng var(--...) từ đây.
+
+   Cách thêm vào 1 trang mới:
+     <link rel="stylesheet" href="css/theme.css">
+   (đặt TRƯỚC style.css hoặc CSS riêng của trang, để trang có
+   thể ghi đè nếu thật sự cần)
+
+   ── BẢNG MÀU (2026 refresh) ──
+   Primary:  Indigo-blue #4F6BFF  — thương hiệu, nút chính, focus
+   Accent 1: Cyan-teal   #17B3A3 — điểm nhấn phụ, trạng thái "true"
+   Accent 2: Amber       #F6A723 — cảnh báo nhẹ, trạng thái phụ
+   Accent 3: Orange      #FF8A3D — điểm nhấn phụ 2, trạng thái "false"
+   Semantic success/danger (--green/--red) CHỈ dùng để chấm điểm
+   cuối bài (đúng/sai đã biết kết quả) — KHÔNG dùng để tô màu lúc
+   học sinh đang chọn đáp án, để tránh gây hiểu lầm đúng/sai trước
+   khi nộp bài.
+   ════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Backgrounds */
+  --bg:        #f3f5fc;
+  --surface:   #ffffff;
+  --card:      #ffffff;
+  --card2:     #f6f8fe;
+  --border:    #e1e6f4;
+
+  /* Text */
+  --text:      #1b2036;
+  --muted:     #667085;
+
+  /* Brand palette — LẤY ĐÚNG từ logo IIG thật (img/iig-logo.webp): chữ "G"
+     xanh navy đậm, 2 vạch "II" xanh lá + cam. Đo màu bằng cách lấy mẫu
+     pixel lõi (không tính viền khử răng cưa) trực tiếp từ file logo:
+     navy rgb(47,64,178), lá rgb(93,147,61), cam rgb(255,143,0) — trước
+     đây --purple là indigo-tím #4f6bff không liên quan gì tới bộ nhận
+     diện IIG thật, giờ đổi thành đúng navy này làm màu chủ đạo. --orange
+     đã vốn rất gần màu cam logo nên chỉ tinh chỉnh nhẹ. */
+  --purple:    #2f40b2;   /* primary brand / interactive accent — navy IIG */
+  --purple-lt: #eef0f9;
+  --purple-ink: var(--purple); /* màu CHỮ nhấn (link, tab đang chọn, nút viền) — tối thì sáng lên cho đủ tương phản */
+  --teal:      #17b3a3;   /* secondary accent — "true" state, highlights */
+  --teal-lt:   #e3faf6;
+  --red:       #f0483e;   /* semantic danger — grading / errors ONLY */
+  --red-lt:    #fde8e7;
+  --yellow:    #f6a723;   /* tertiary accent — warnings, notices */
+  --yellow-lt: #fff6e3;
+  --green:     #21b36b;   /* semantic success — grading ONLY */
+  --green-lt:  #e4faee;
+  --orange:    #ff8f1f;   /* secondary accent 2 — cam logo IIG */
+  --orange-lt: #ffefe2;
+  --blue:      #2e8cf0;   /* secondary accent 3 */
+  --blue-lt:   #e7f2fe;
+  --pink:      #dd4fa6;
+  --iig-green: #5d933d;   /* xanh lá logo IIG — dùng khi cần điểm nhấn sát brand thật (vd form-input:hover/focus) */
+
+  /* Aliases */
+  --accent1: var(--purple);
+  --accent2: var(--teal);
+  --accent3: var(--red);
+  --accent4: var(--yellow);
+  --accent5: var(--green);
+
+  --color-text-primary:   #1b2036;
+  --color-text-secondary: #667085;
+
+  /* Layout */
+  --radius:    18px;
+  --radius-sm: 12px;
+  --gap-sm: .6rem;
+  --gap-md: 1.2rem;
+  --gap-lg: 2rem;
+  --shadow:    0 4px 20px rgba(47,64,178,.10);
+  --shadow-lg: 0 10px 40px rgba(47,64,178,.16);
+
+  /* 10/2026: bỏ nền loang pastel + chữ gradient + bóng phát sáng.
+     Giữ tên biến để các trang cũ không vỡ, chỉ đổi giá trị về phẳng, 1 màu. */
+  --lobby-bg: var(--bg);
+  --lobby-blob1: rgba(47,64,178,.16);
+  --lobby-blob2: rgba(23,179,163,.16);
+
+  /* ── Vibrant motion tokens (2026 "cháy" refresh) ──
+     Dùng cho hero, mockup card, chip, glow-hover... trên mọi trang.
+     Điểm giữa gradient đổi từ tím sáng (#8b5cf6/#7c6bff, hợp với indigo
+     cũ) sang xanh dương-chàm đậm hơn (#4a4fd6/#4438c7) — bắc cầu màu hợp
+     lý hơn từ navy IIG (--purple) sang teal, không bị lệch tím lạc tông
+     với bộ nhận diện mới. */
+  --gradient-hero: linear-gradient(var(--purple), var(--purple));
+  --gradient-cta:  linear-gradient(var(--purple), var(--purple));
+  --glow-purple: 0 1px 2px rgba(16,24,40,.08);
+  --glow-teal:   0 1px 2px rgba(16,24,40,.08);
+  --glow-orange: 0 1px 2px rgba(16,24,40,.08);
+  --shine: none;
+
+  /* ── Alias cho tên biến cũ của ic3-dashboard.html ──
+     Giữ lại để không phải sửa từng chỗ dùng trong file đó.
+     Trang mới nên dùng thẳng bộ biến chuẩn phía trên. */
+  --bg-main:        var(--bg);
+  --bg-sidebar:     var(--surface);
+  --bg-card:        var(--card);
+  --bg-topbar:      var(--surface);
+  --text-primary:   var(--text);
+  --text-secondary: var(--muted);
+  --text-muted:     #6b7280; /* 11/2026: #9ca3af trên nền trắng chỉ 2,5:1 */
+  --border-color:   var(--border);
+  --accent-purple:       var(--purple);
+  --accent-purple-light: var(--purple-lt);
+  --sidebar-active-bg:   var(--purple-lt);
+  --input-bg:            var(--card2);
+  --modal-overlay:       rgba(17, 24, 39, 0.6);
+  --shadow-card:       0 0 0 1px var(--border), 0 1px 2px rgba(16,24,40,.05);
+  --shadow-card-hover: 0 0 0 1px #c5cce3, 0 4px 12px rgba(16,24,40,.08);
+  --shadow-btn:        0 3px 0 rgba(0,0,0,0.25);
+  --tag-elementary-bg:   #d1fae5;
+  --tag-elementary-text: #065f46;
+  --tag-middle-bg:       #dbeafe;
+  --tag-middle-text:     #1e40af;
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Neumorphism (soft-UI) — dùng chung cho mọi trang khi cần "dashboard
+     nổi khối mềm": nền và bề mặt component CÙNG 1 MÀU XÁM (--neu-surface),
+     độ nổi/lõm chỉ đến từ 2 lớp box-shadow đối xứng (sáng ở góc trên-trái,
+     tối ở góc dưới-phải) — không viền cứng, không nền tương phản như card
+     kiểu cũ. --shadow-neu-raised = bề mặt lồi lên (thẻ/nút ở trạng thái
+     nghỉ); --shadow-neu-pressed = bề mặt lõm xuống (ô nhập liệu, nút đang
+     nhấn/đang chọn); --shadow-neu-flat = phẳng nhẹ (hover trung gian). */
+  /* 10/2026: neumorphism (bóng đôi sáng/tối, không viền) → bề mặt phẳng có viền mảnh như phần mềm
+     thi thật: dễ thấy ranh giới ô bấm hơn, nhất là trên máy chiếu và màn hình phòng máy độ tương phản thấp.
+     Tên biến giữ nguyên (8 file CSS đang dùng). */
+  --neu-surface:    #ffffff;
+  --shadow-neu-raised:  0 0 0 1px var(--border), 0 1px 2px rgba(16,24,40,.05);
+  --shadow-neu-pressed: inset 0 0 0 1px #cfd5e6, inset 0 1px 2px rgba(16,24,40,.05);
+  --shadow-neu-flat:    0 0 0 1px var(--border);
+}
+
+/* ── Dark Mode ── */
+[data-theme="dark"] {
+  --bg:        #0d0f1a;
+  --surface:   #161929;
+  --card:      #1e2236;
+  --card2:     #252840;
+  --border:    #2e3358;
+  --text:      #e8eaf6;
+  --muted:     #8892c8;
+  --purple-lt: rgba(47,64,178,.22);
+  --purple-ink: #9fadff;   /* chữ #2f40b2 trên nền tối chỉ ~2:1 (đo 11/2026) → ≥ 6:1 */
+  --teal-lt:   rgba(23,179,163,.15);
+  --red-lt:    rgba(240,72,62,.15);
+  --yellow-lt: rgba(246,167,35,.12);
+  --green-lt:  rgba(33,179,107,.12);
+  --orange-lt: rgba(255,138,61,.15);
+  --blue-lt:   rgba(46,140,240,.15);
+  --shadow:    0 4px 24px rgba(0,0,0,.4);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,.5);
+  --lobby-bg:  var(--bg);
+  --lobby-blob1: rgba(58,78,210,.28);
+  --lobby-blob2: rgba(23,179,163,.2);
+  --glow-purple: none;
+  --glow-teal:   none;
+  --glow-orange: none;
+  --shine: none;
+  --color-text-primary:   #e8eaf6;
+  --color-text-secondary: #8892c8;
+
+  --bg-main: var(--bg);
+  --bg-sidebar: var(--surface);
+  --bg-card: var(--card);
+  --bg-topbar: var(--surface);
+  --text-primary: var(--text);
+  --text-secondary: var(--muted);
+  --text-muted: #6b7280;
+  --border-color: var(--border);
+  --sidebar-active-bg: rgba(47,64,178,.22);
+  --input-bg: var(--card2);
+  --modal-overlay: rgba(0,0,0,.7);
+
+  --neu-surface: var(--card);
+  --shadow-card-hover: 0 0 0 1px #4a5190, 0 4px 12px rgba(0,0,0,.3);
+  --shadow-neu-raised:  0 0 0 1px var(--border);
+  --shadow-neu-pressed: inset 0 0 0 1px #3a4068;
+  --shadow-neu-flat:    0 0 0 1px var(--border);
+}
+
+/* ════════════════════════════════════════════════════════════
+   SHARED MOTION UTILITIES — dùng chung mọi trang
+   Chip/badge "eyebrow", nút CTA có ánh sáng lướt, hover-lift cho
+   card, reduced-motion fallback. Lấy cảm hứng bố cục tuhoc.cc:
+   badge tròn góc, headline gradient, card nổi có glow theo màu.
+   ════════════════════════════════════════════════════════════ */
+.eyebrow-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .38rem .85rem;
+  border-radius: 999px;
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .2px;
+  color: var(--purple-ink);
+  background: color-mix(in srgb, var(--purple) 12%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--purple) 30%, transparent);
+}
+.eyebrow-chip .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 0 rgba(23,179,163,.6);
+  animation: none;
+}
+@keyframes dotPing {
+  0%   { box-shadow: 0 0 0 0 rgba(23,179,163,.55) }
+  70%  { box-shadow: 0 0 0 6px rgba(23,179,163,0) }
+  100% { box-shadow: 0 0 0 0 rgba(23,179,163,0) }
+}
+@keyframes chipPulse {
+  0%,100% { transform: translateY(0) }
+  50%     { transform: translateY(-2px) }
+}
+
+.glow-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.glow-cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--shine);
+  background-size: 200% 100%;
+  background-position: 150% 0;
+  transition: background-position .7s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.glow-cta:hover::before { background-position: -50% 0 }
+
+.hover-lift {
+  transition: transform .28s cubic-bezier(.16,1,.3,1), box-shadow .28s ease, border-color .28s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-5px);
+}
+
+@keyframes floatY {
+  0%,100% { transform: translateY(0) }
+  50%     { transform: translateY(-10px) }
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg) }
+  to   { transform: rotate(360deg) }
+}
+@keyframes ringDash {
+  from { stroke-dashoffset: var(--ring-from, 283) }
+  to   { stroke-dashoffset: var(--ring-to, 0) }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   CHUYỂN TRANG (Cross-Document View Transitions) — lấy cảm hứng từ bộ
+   sưu tập tympanus.net/Development/PageTransitions/ người dùng gửi tham
+   khảo. File này (theme.css) được nạp ở CẢ 24 trang nên khai báo 1 lần
+   ở đây là áp dụng toàn site ngay, không cần sửa từng trang.
+
+   Đây là API TRÌNH DUYỆT (không cần JS): khai báo "@view-transition"
+   bật animation mượt khi chuyển từ trang .html này sang trang .html
+   khác CÙNG GỐC (same-origin) — Chrome/Edge mới hỗ trợ thật, các trình
+   duyệt khác (Firefox/Safari hiện tại) tự bỏ qua và chuyển trang bình
+   thường y hệt trước đây (an toàn tuyệt đối, không có JS nào có thể lỗi
+   vì tính năng này — progressive enhancement đúng nghĩa).
+
+   Hiệu ứng chọn: fade + trượt nhẹ dọc + phóng to nhẹ (phối giữa "Fade"
+   và "Move" trong bộ sưu tập tham khảo) — đủ "có chuyển động" để thấy
+   chuyên nghiệp nhưng không chóng mặt/màu mè quá đà cho 1 app học tập
+   dùng nhiều lần trong ngày. Cùng easing cubic-bezier(.16,1,.3,1) đã
+   dùng nhất quán cho MỌI animation "xuất hiện" khác trong toàn app (xem
+   css/login.css, style.css...) để cảm giác chuyển động đồng bộ. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: ic3-page-out .32s cubic-bezier(.4,0,1,1) both;
+}
+::view-transition-new(root) {
+  animation: ic3-page-in .42s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes ic3-page-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(-16px) scale(.985); }
+}
+@keyframes ic3-page-in {
+  from { opacity: 0; transform: translateY(16px) scale(.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Thuộc tính [hidden] LUÔN thắng: nhiều chỗ JS ẩn/hiện bằng el.hidden, nhưng quy tắc
+   display:flex/grid/block của class cùng phần tử đè mất display:none mặc định của trình
+   duyệt → phần tử "đã ẩn" vẫn hiện (vd đồng hồ 50:00 ở chế độ Ôn luyện, bảng KPI rỗng
+   trước khi tải xong). Có ở theme.css + motion.css để phủ mọi trang. */
+[hidden] { display: none !important; }

@@ -1,0 +1,15 @@
+# Máy chủ trường (Docker): hàng đợi bài nộp + bản làm bài MOS — dữ liệu chạy, không đưa lên git.
+server-data/
+.env
+node_modules/
+
+# Ảnh chụp kiểm thử E2E (tests/e2e, E2E_SHOTS)
+.e2e-shots/
+
+# Bản rút gọn cho Firebase Hosting (scripts/build-hosting.mjs) — sinh lại mỗi lần deploy
+dist-hosting/
+# Thư mục tạm của "wrangler dev" (chạy thử Cloudflare trên máy)
+.wrangler/
+
+# Sao lưu trước khi triển khai (scripts/backup-before-deploy.mjs) — chỉ giữ trên máy
+backups/

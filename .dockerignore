@@ -1,0 +1,27 @@
+# Ảnh Docker chỉ cần mã trang + server/. Tệp đề MOS gắn từ máy chủ (volume) — không chép vào ảnh.
+.git
+.github
+.vscode
+.env
+**/__tests__
+tests
+**/__pycache__
+apps
+docs
+scripts
+server-data
+node_modules
+# Mã nguồn React 2.0 — máy chủ chỉ cần bản build app/ (đã commit)
+web
+mos/files
+mos/work
+mos/tools
+mos/Dockerfile
+mos/docker-compose.yml
+*.md
+firestore.rules
+firestore.indexes.json
+firebase.json
+Dockerfile
+docker-compose.yml
+dist-hosting

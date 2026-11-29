@@ -1,0 +1,348 @@
+/* ============================================================
+   ROSTER MANAGER — trang quản lý Khoá học / Lớp học / Học sinh
+   (chỉ admin & coordinator). Dùng chung css/theme.css cho biến màu,
+   tái sử dụng phần lớn class .btn/.badge/.toast giống admin-users.css
+   để giao diện đồng nhất trong hệ thống.
+   ============================================================ */
+
+
+body {
+  font-family: 'Baloo 2', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 3rem;
+}
+
+/* ---- Topbar (giống admin-users.html) ---- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.6rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.topbar h1 { font-size: 1.1rem; font-weight: 800 }
+.whoami { font-size: .8rem; color: var(--muted); font-weight: 700 }
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: .6rem 1.2rem;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+/* Neumorphism — nổi khối mềm thay vì nền phẳng + viền cứng. */
+.btn-ghost {
+  background: var(--neu-surface);
+  color: var(--text);
+  border: none;
+  box-shadow: var(--shadow-neu-flat);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+.btn-ghost:hover { box-shadow: var(--shadow-neu-raised) }
+.btn-ghost:active { box-shadow: var(--shadow-neu-pressed) }
+
+/* Nút chuyển sáng/tối + reset chung: css/admin-common.css */
+.btn-primary {
+  background: var(--purple);
+  color: #fff;
+  box-shadow: var(--shadow-btn);
+}
+.btn-primary:hover { filter: brightness(1.08) }
+.btn-secondary {
+  background: var(--teal-lt);
+  color: var(--teal);
+  border: 1.5px solid rgba(23,179,163,.35);
+}
+.btn-secondary:hover { background: var(--teal); color: #fff }
+.btn-danger-text {
+  background: none;
+  border: none;
+  color: var(--red);
+  font-weight: 800;
+  font-size: .88rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-edit-text {
+  background: none;
+  border: none;
+  color: var(--purple-ink);
+  font-weight: 800;
+  font-size: .88rem;
+  cursor: pointer;
+  white-space: nowrap;
+  margin-right: .8rem;
+}
+
+.wrap { max-width: 1440px; margin: 0 auto; padding: 2rem 1.6rem }
+
+.banner {
+  background: var(--purple-lt);
+  border: 1.5px solid rgba(47,64,178,.25);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.6rem;
+  font-size: .85rem;
+  line-height: 1.6;
+}
+
+/* ---- Tabs ---- */
+.tabs {
+  display: flex;
+  gap: .4rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1.5px solid var(--border);
+}
+.tab-btn {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: .9rem;
+  color: var(--muted);
+  padding: .7rem 1.1rem;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: var(--transition);
+}
+.tab-btn:hover { color: var(--text) }
+.tab-btn.active { color: var(--purple-ink); border-bottom-color: var(--purple) }
+
+.tab-panel { display: none }
+.tab-panel.active { display: block; animation: fadeIn .2s ease }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: none } }
+
+/* ---- Panel toolbar ---- */
+.panel-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.panel-toolbar-info { font-size: .8rem; color: var(--muted); font-weight: 700 }
+.panel-toolbar-filters { display: flex; gap: .6rem; flex: 1; flex-wrap: wrap }
+.panel-toolbar .btn { margin-left: auto }
+.panel-toolbar-filters + .btn { margin-left: 0 }
+#exportRosterJsonBtn { margin-left: 0 }
+
+.export-hint {
+  background: var(--purple-lt);
+  border: 1.5px solid rgba(47,64,178,.25);
+  border-radius: var(--radius-sm);
+  padding: .7rem 1rem;
+  margin: -.4rem 0 1rem;
+  font-size: .78rem;
+  line-height: 1.55;
+}
+.export-hint code {
+  background: rgba(0,0,0,.06);
+  border-radius: 4px;
+  padding: .1rem .35rem;
+  font-size: .76rem;
+}
+
+/* Neumorphism — ô nhập/dropdown LÕM XUỐNG (pressed). */
+#studentSearch, #studentClassFilter, #studentSchoolFilter, #studentTeacherFilter, #studentStatusFilter, select.form-input, input.form-input {
+  font-family: inherit;
+  font-size: .92rem;
+  padding: .7rem 1rem;
+  border-radius: 10px;
+  border: none;
+  background: var(--neu-surface);
+  color: var(--text);
+  box-shadow: var(--shadow-neu-pressed);
+}
+#studentSearch { min-width: 220px; flex: 1 }
+#studentSchoolFilter, #studentClassFilter, #studentTeacherFilter, #studentStatusFilter { min-width: 0 }
+
+/* ---- Table (giống admin-users.css) ---- */
+.table-scroll { overflow-x: auto; border-radius: var(--radius-sm) }
+table {
+  width: 100%;
+  /* Nâng từ 640px — bảng Học sinh có 8 cột (kể cả "Trường"/"GV phụ trách"
+     hay dài như "TiH Nguyễn Trung Ngạn"/"Nguyễn Tuyết Nhi"), 640px quá
+     chật khiến trình duyệt bóp các cột lại, rớt chữ xuống 2-3 dòng nhìn
+     rối — hẹp hơn mức này thì cuộn ngang (overflow-x: auto ở trên) thay vì
+     bóp cột. */
+  min-width: 920px;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+th, td { padding: 1.05rem 1.1rem; text-align: left; font-size: 1rem; border-bottom: 1px solid var(--border); vertical-align: middle }
+th { background: var(--card2); font-weight: 800; font-size: .8rem; text-transform: uppercase; color: var(--muted) }
+tr:last-child td { border-bottom: none }
+.empty-cell { text-align: center; color: var(--muted); padding: 1.6rem !important }
+
+/* Bảng "Học sinh" cụ thể: MSSV/Họ tên/Trường/GV phụ trách VẪN bị rớt dòng
+   dù đã khoá min-width riêng (180px/160px) — min-width trên <td> chỉ đặt
+   SÀN tối thiểu cho cột, không chặn được chữ tự xuống dòng nếu nội dung
+   thật rộng hơn sàn đó (mã "IC3 - 44" tự ngắt ở dấu cách, tên HS/trường/GV
+   dài hơn dự tính, vd "Nguyễn Phạm Thiên Chi"/"TiH Phan Chu Trinh"). Đổi
+   sang white-space: nowrap — CHẮC CHẮN không bao giờ xuống dòng nữa vì cột
+   sẽ tự nới rộng đúng bằng bề rộng chữ, hẹp hơn thì bảng cuộn ngang
+   (.table-scroll đã có overflow-x: auto) thay vì bóp/rớt dòng. */
+#studentsRosterTable td:nth-child(1),
+#studentsRosterTable td:nth-child(2),
+#studentsRosterTable td:nth-child(3),
+#studentsRosterTable td:nth-child(5) { white-space: nowrap }
+/* Bảng "Lớp học": "Giáo viên phụ trách" (cột 3) cùng lý do như trên. */
+#classesTable td:nth-child(3) { white-space: nowrap }
+
+.avatar-cell {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--purple-lt); color: var(--purple-ink);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: .92rem; overflow: hidden;
+}
+.avatar-cell img { width: 100%; height: 100%; object-fit: cover }
+
+.badge { display: inline-flex; padding: .32rem .8rem; border-radius: 999px; font-size: .76rem; font-weight: 800; white-space: nowrap }
+.badge.active   { background: var(--green-lt); color: #15653a } /* 11/2026: --green trên nền nhạt chỉ 2,5:1 */
+.badge.inactive { background: var(--red-lt);   color: #a8261c }
+[data-theme="dark"] .badge.active   { color: #7fdca2 }
+[data-theme="dark"] .badge.inactive { color: #ff9b91 }
+
+/* ---- Modal ---- */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 999;
+  background: var(--modal-overlay);
+  align-items: center; justify-content: center;
+  padding: 1rem;
+}
+.modal-overlay.show { display: flex }
+.modal-box {
+  background: var(--card);
+  border-radius: var(--radius);
+  width: 100%; max-width: 440px;
+  box-shadow: var(--shadow-lg);
+  max-height: 90vh;
+  display: flex; flex-direction: column;
+}
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 1.4rem; border-bottom: 1px solid var(--border);
+}
+.modal-header h3 { font-size: 1rem; font-weight: 800 }
+.modal-close {
+  background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--muted);
+}
+.modal-body { padding: 1.2rem 1.4rem; overflow-y: auto; display: flex; flex-direction: column; gap: .9rem }
+.modal-footer {
+  display: flex; justify-content: flex-end; gap: .7rem;
+  padding: 1rem 1.4rem; border-top: 1px solid var(--border);
+}
+.form-group { display: flex; flex-direction: column; gap: .35rem }
+.form-group label { font-size: .78rem; font-weight: 800; color: var(--muted) }
+.form-group .form-input { width: 100% }
+.form-hint { font-size: .72rem; color: var(--muted) }
+
+.toast {
+  position: fixed;
+  bottom: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: var(--bg);
+  padding: .75rem 1.3rem;
+  border-radius: 999px;
+  font-size: .82rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+  z-index: 1200;
+}
+
+@media (max-width: 640px) {
+  .panel-toolbar { flex-direction: column; align-items: stretch }
+  .panel-toolbar .btn { margin-left: 0 }
+}
+
+/* ---- Modal nạp Excel: bảng xem trước + tóm tắt ---- */
+#importModalOverlay .modal-box { max-width: 620px }
+.import-hint {
+  font-size: .8rem; line-height: 1.6; color: var(--muted);
+  background: var(--card2); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); padding: .8rem 1rem;
+}
+.import-hint b { color: var(--text) }
+.import-dropzone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.6rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: .85rem;
+}
+.import-dropzone:hover, .import-dropzone.drag-over { border-color: var(--teal); color: var(--teal); background: var(--teal-lt) }
+.import-summary { display: flex; gap: .6rem; flex-wrap: wrap }
+.import-stat {
+  flex: 1; min-width: 110px;
+  background: var(--card2); border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  padding: .7rem .8rem; text-align: center;
+}
+.import-stat b { display: block; font-size: 1.3rem; font-weight: 800; color: var(--text) }
+.import-stat span { font-size: .7rem; color: var(--muted); font-weight: 700 }
+.import-stat.ok b { color: var(--green) }
+.import-stat.warn b { color: var(--yellow) }
+.import-stat.err b { color: var(--red) }
+/* overflow-x thêm vào để chịu được cột "GV phụ trách" phát sinh khi nạp
+   file dạng "FORM QUẢN LÝ LỚP" (mỗi sheet 1 lớp) — modal chỉ rộng 620px
+   nên 6 cột dễ bị bóp, cuộn ngang an toàn hơn là cắt/che dữ liệu. */
+.import-preview-scroll { max-height: 240px; overflow-y: auto; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm) }
+.import-preview-scroll table { min-width: 0 }
+.import-preview-scroll th, .import-preview-scroll td { padding: .5rem .6rem; font-size: .76rem }
+.import-row-warn td { background: var(--yellow-lt) }
+.import-row-err td { background: var(--red-lt); color: var(--red) }
+.import-tag { font-size: .68rem; font-weight: 800; padding: .15rem .5rem; border-radius: 999px }
+.import-tag.new    { background: var(--green-lt); color: var(--green) }
+.import-tag.update { background: var(--blue-lt);  color: var(--blue) }
+.import-tag.skip   { background: var(--red-lt);   color: var(--red) }
+
+/* "Dữ liệu lúc HH:MM" cạnh nút Tải lại (js/roster-manager.js renderDataAge) */
+.data-age { font-size: 12px; color: var(--text-muted); white-space: nowrap; align-self: center; }
+
+/* ── 11/2026: tab Học sinh — lọc 1 hàng, thao tác 1 hàng, hướng dẫn gập, phân trang; bỏ cột avatar chữ cái ── */
+.st-filters { display: grid; grid-template-columns: minmax(220px, 2fr) repeat(4, minmax(140px, 1fr)); gap: .6rem; margin-bottom: .75rem; }
+.st-search { position: relative; display: block; }
+.st-search i { position: absolute; left: .8rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: .85rem; pointer-events: none; }
+.st-search input { width: 100%; padding-left: 2.2rem !important; }
+.st-filters select, .st-search input { min-width: 0; }
+.st-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.st-actions .btn { margin-left: 0; }
+.st-spacer { flex: 1; }
+.st-actions .panel-toolbar-info { font-size: .85rem; color: var(--muted); font-weight: 600; }
+.st-actions .panel-toolbar-info b { color: var(--text); font-size: 1rem; }
+.st-actions .data-age { margin-left: .5rem; font-weight: 500; }
+details.export-hint { margin: 0 0 .75rem; padding: .45rem .8rem; background: transparent; border: 1px solid var(--border); border-radius: 8px; font-size: .8rem; color: var(--muted); }
+details.export-hint summary { cursor: pointer; font-weight: 600; color: var(--text); }
+details.export-hint[open] summary { margin-bottom: .35rem; }
+.st-more { display: flex; align-items: center; gap: .8rem; justify-content: center; padding: .8rem 0; font-size: .82rem; color: var(--muted); }
+.st-more[hidden] { display: none; }
+#studentsRosterTable .row-acts { white-space: nowrap; text-align: right; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 900px) { .st-filters { grid-template-columns: 1fr 1fr; } .st-search { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .st-filters { grid-template-columns: 1fr; } .st-spacer { display: none; } }

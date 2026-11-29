@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<script src="js/page-transition-guard.js"></script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2f40b2">
+<title>Quản lý danh sách học sinh — EduQuiz</title>
+<link rel="stylesheet" href="lib/fonts/fonts.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/admin-common.css">
+<link rel="stylesheet" href="css/roster-manager.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="lib/fontawesome/css/fa.min.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a href="ic3-dashboard.html" class="btn btn-ghost">← Trang quản lý</a>
+  <h1><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Quản lý danh sách học sinh</h1>
+  <div class="spacer"></div>
+  <span class="whoami" id="whoami"></span>
+  <button type="button" class="theme-toggle" id="themeToggle" title="Chuyển đổi sáng/tối"></button>
+  <button type="button" class="btn btn-ghost" id="logoutBtn">Đăng xuất</button>
+</div>
+
+<div class="wrap">
+  <div class="banner">
+    Danh sách học sinh từng lớp của các trường. Học sinh chọn tên từ đây khi làm bài,
+    và trang Tổng quan dựa vào đây để biết <b>em nào chưa làm bài</b>.
+  </div>
+
+  <!-- ============ TABS ============ -->
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="courses" role="tab"><i class="fa-solid fa-school" aria-hidden="true"></i> Khoá học</button>
+    <button type="button" class="tab-btn" data-tab="classes" role="tab"><i class="fa-solid fa-users" aria-hidden="true"></i> Lớp học</button>
+    <button type="button" class="tab-btn" data-tab="students" role="tab"><i class="fa-solid fa-user" aria-hidden="true"></i> Học sinh</button>
+  </div>
+
+  <!-- ============ TAB: COURSES ============ -->
+  <section class="tab-panel active" id="panel-courses">
+    <div class="panel-toolbar">
+      <div class="panel-toolbar-info"><span id="courseCount">0</span> khoá học</div>
+      <button type="button" class="btn btn-primary" id="addCourseBtn"><i class="fa-solid fa-plus" aria-hidden="true"></i> Thêm khoá học</button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Tên khoá học</th><th>Cấp học</th><th>Số lớp</th><th></th></tr></thead>
+        <tbody id="courseRows"><tr><td colspan="4" class="empty-cell">Đang tải...</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ TAB: CLASSES ============ -->
+  <section class="tab-panel" id="panel-classes">
+    <div class="panel-toolbar">
+      <div class="panel-toolbar-info"><span id="classCount">0</span> lớp học</div>
+      <button type="button" class="btn btn-primary" id="addClassBtn"><i class="fa-solid fa-plus" aria-hidden="true"></i> Thêm lớp học</button>
+    </div>
+    <div class="table-scroll">
+      <table id="classesTable">
+        <thead><tr><th>Tên lớp</th><th>Trường</th><th>Khoá học</th><th>Giáo viên phụ trách</th><th>Sĩ số</th><th></th></tr></thead>
+        <tbody id="classRows"><tr><td colspan="6" class="empty-cell">Đang tải...</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ TAB: STUDENTS ============ -->
+  <section class="tab-panel" id="panel-students">
+    <!-- Hàng 1: lọc (mọi lọc chạy trên dữ liệu đã tải — không đọc Firebase). Hàng 2: số lượng + thao tác. -->
+    <div class="st-filters">
+      <label class="st-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" id="studentSearch" placeholder="Tìm tên, MSSV hoặc trường" autocomplete="off" aria-label="Tìm học sinh"></label>
+      <select id="studentSchoolFilter" aria-label="Lọc theo trường"><option value="">Tất cả trường</option></select>
+      <select id="studentClassFilter" aria-label="Lọc theo lớp"><option value="">Tất cả lớp</option></select>
+      <select id="studentTeacherFilter" aria-label="Lọc theo GV phụ trách"><option value="">Tất cả GV phụ trách</option></select>
+      <select id="studentStatusFilter" aria-label="Lọc theo trạng thái"><option value="">Mọi trạng thái</option><option value="active">Đang học</option><option value="inactive">Ngừng học</option></select>
+    </div>
+    <div class="st-actions">
+      <div class="panel-toolbar-info"><b id="studentCount">0</b> học sinh <span class="data-age" id="rosterDataAge"></span></div>
+      <span class="st-spacer"></span>
+      <button type="button" class="btn btn-ghost" id="reloadRosterBtn" title="Đọc lại dữ liệu mới nhất từ máy chủ — chỉ cần khi người khác vừa sửa trên máy khác (tốn lượt đọc Firebase)"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Tải lại</button>
+      <button type="button" class="btn btn-secondary" id="exportRosterJsonBtn"><i class="fa-solid fa-file-export" aria-hidden="true"></i> Xuất JSON</button>
+      <button type="button" class="btn btn-secondary" id="importExcelBtn"><i class="fa-solid fa-file-import" aria-hidden="true"></i> Nạp từ Excel</button>
+      <input type="file" id="importExcelInput" accept=".xlsx,.xls" hidden>
+      <button type="button" class="btn btn-secondary" id="publishRosterBtn" hidden><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Cập nhật cho học sinh</button>
+      <button type="button" class="btn btn-primary" id="addStudentBtn"><i class="fa-solid fa-plus" aria-hidden="true"></i> Thêm học sinh</button>
+    </div>
+    <details class="export-hint" id="exportRosterHint">
+      <summary>Học sinh thấy thay đổi khi nào?</summary>
+      Sau khi thêm/sửa/xoá/nạp Excel: Admin bấm <b>Cập nhật cho học sinh</b> — Apps Script đưa danh sách lên trang làm bài
+      (học sinh thấy sau 1–2 phút). Điều phối đào tạo bấm <b>Xuất JSON</b> rồi gửi file cho Admin (file dùng chung cho mọi trường).
+    </details>
+    <div class="table-scroll">
+      <table id="studentsRosterTable">
+        <thead><tr><th>MSSV</th><th>Họ tên</th><th>Trường</th><th>Lớp</th><th>GV phụ trách</th><th>Trạng thái</th><th><span class="sr-only">Thao tác</span></th></tr></thead>
+        <tbody id="studentRows"><tr><td colspan="7" class="empty-cell">Đang tải...</td></tr></tbody>
+      </table>
+    </div>
+    <div class="st-more" id="studentMore" hidden></div>
+  </section>
+</div>
+
+<!-- ============ MODAL: NẠP DANH SÁCH TỪ EXCEL ============ -->
+<div class="modal-overlay" id="importModalOverlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-file-import" aria-hidden="true"></i> Nạp học sinh từ Excel</h3>
+      <button type="button" class="modal-close" id="importModalCloseBtn">✕</button>
+    </div>
+    <div class="modal-body" id="importModalBody"><!-- điền động bằng JS --></div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-ghost" id="importCancelBtn">Huỷ bỏ</button>
+      <button type="button" class="btn btn-primary" id="importConfirmBtn"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Nạp danh sách</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL (dùng chung cho cả 3 loại form) ============ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modalTitle">Thêm mới</h3>
+      <button type="button" class="modal-close" id="modalCloseBtn">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"><!-- điền động bằng JS --></div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-ghost" id="modalCancelBtn">Huỷ bỏ</button>
+      <button type="button" class="btn btn-primary" id="modalSaveBtn"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Lưu</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- QUAN TRỌNG: phải khai báo EDU_ALLOWED_ROLES TRƯỚC js/auth-guard.js
+     (xem hướng dẫn trong chính file auth-guard.js) — chỉ admin và
+     coordinator (Điều phối đào tạo) được vào trang quản lý roster này. -->
+<script>window.EDU_ALLOWED_ROLES = ['admin', 'coordinator', 'school_admin'];</script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<!-- Apps Script: nhật ký hoạt động + nút "Cập nhật cho học sinh" (js/backend-config.js) -->
+<script src="js/backend-config.js"></script>
+<script src="js/services/backend-version-check.js"></script>
+<script src="js/services/apps-script-client.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/auth-guard.js"></script>
+<script src="js/idle-logout.js"></script>
+
+<!-- Nền tảng LMAP (Giai đoạn 1) -->
+<script src="js/core/rbac.js"></script>
+<script src="js/repositories/base-repository.js"></script>
+<script src="js/models/roster.model.js"></script>
+<script src="js/models/activity-log.model.js"></script>
+<script src="js/repositories/roster-repository.js"></script>
+<script src="js/repositories/activity-log-repository.js"></script>
+<script src="js/models/school.model.js"></script>
+<script src="js/repositories/user-repository.js"></script>
+<script src="js/services/activity-log-service.js"></script>
+<script src="js/services/data-cache-service.js"></script>
+<script src="js/services/roster-cache-service.js"></script>
+
+<!-- Đọc file Excel (.xlsx/.xls) ngay trên trình duyệt bằng SheetJS, dùng
+     cho tính năng "Nạp từ Excel" ở tab Học sinh (xem js/roster-manager.js). -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+<script src="js/roster-manager.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+/* index.html — script khởi tạo trang (tách từ inline <script>) */
+
+// Hiển thị dải XP/Streak/Huy hiệu ngay khi trang tải xong
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.EduGamification) EduGamification.renderInto('#lobbyGameStrip');
+});
+
+/* ── Ôn luyện MOS — khi Chương trình = MOS, hiện thêm 1 nút mở trang
+   mos/index.html (Excel/PowerPoint/Word: tải đề, làm trên Office thật,
+   chấm ngay) ngay dưới ô "Bài luyện tập" (bài trắc nghiệm vẫn giữ nguyên).
+   Chương trình khác: ẩn nút. Gọi từ js/quiz-engine.js § refreshMeta()
+   (mỗi lần đổi Chương trình/Cấp độ và lần tải trang đầu tiên). */
+function updateMosInlinePractice(catId, levelId) {
+  const isMos = catId === 'MOS';
+  const reviewBtn = document.getElementById('openMosReviewBtn');
+  if (reviewBtn) {
+    reviewBtn.hidden = !isMos;
+    // Mở sẵn đúng môn đang chọn (excel/powerpoint/word) trên trang mos/.
+    const subject = { Excel: 'excel', PowerPoint: 'powerpoint', Word: 'word' }[levelId];
+    reviewBtn.href = subject ? `mos/index.html#/s/${subject}` : 'mos/index.html';
+  }
+}
+window.updateMosInlinePractice = updateMosInlinePractice;
+
+/* ── Toggle Giới thiệu ⇄ Form (chỉ có tác dụng thấy được khi #lobby
+   thu về 1 cột ở màn hẹp ≤900px — xem media query trong style.css).
+   Ở màn rộng, cả 2 khối luôn hiện song song nên toggle bị ẩn và hàm
+   này chỉ đổi class/aria, không ảnh hưởng gì tới layout. Trạng thái
+   được nhớ lại bằng localStorage để khỏi phải bấm lại mỗi lần quay
+   lại trang (theo đúng khuôn mẫu try/catch của ic3_sidebar_collapsed
+   trong js/quiz-engine.js). */
+function setLobbyView(view) {
+  const lobby = document.getElementById('lobby');
+  if (!lobby) return;
+  const showIntro = view === 'intro';
+  lobby.classList.toggle('show-intro', showIntro);
+
+  const introBtn = document.getElementById('toggleIntroBtn');
+  const formBtn  = document.getElementById('toggleFormBtn');
+  introBtn?.classList.toggle('active', showIntro);
+  formBtn?.classList.toggle('active', !showIntro);
+  introBtn?.setAttribute('aria-selected', String(showIntro));
+  formBtn?.setAttribute('aria-selected', String(!showIntro));
+
+  try { localStorage.setItem('ic3_lobby_view', showIntro ? 'intro' : 'form'); }
+  catch (e) { /* localStorage có thể bị chặn — bỏ qua, không ảnh hưởng chức năng */ }
+}
+
+// Sảnh chỉ còn form (khối "Giới thiệu" đã gỡ khỏi index.html 10/2026) → luôn mở form.
+// Không đọc lại 'ic3_lobby_view' cũ: máy từng lưu 'intro' sẽ bị ẩn mất form ở màn hẹp.
+document.addEventListener('DOMContentLoaded', () => {
+  setLobbyView('form');
+});
+
+/* ── Bàn phím 3D nổi ở lobby-left: từ bản này trở đi là scene WebGL
+   thật (Three.js) sống trong js/keyboard-scene-3d.js — chuyện nghiêng
+   theo chuột, KÉO để xoay, và "flash" phím theo ký tự gõ đều do module
+   đó tự quản lý (nó tự nghe pointerdown/move trên #kbScene). File này
+   chỉ còn giữ vòng lặp gõ chữ trên màn hình mini bên dưới. ── */
+
+/* ── Hiệu ứng "đang gõ" trên màn hình mini phía trên bàn phím: lặp
+   qua các dòng code ngắn/phím tắt, gõ dần từng ký tự rồi xoá đi gõ
+   dòng tiếp theo (typewriter loop). Nếu người dùng bật "giảm chuyển
+   động" thì chỉ hiện tĩnh dòng đầu tiên, không chạy hiệu ứng. */
+document.addEventListener('DOMContentLoaded', () => {
+  const el = document.getElementById('kbTyped');
+  if (!el) return;
+
+  const LINES = [
+    'Ctrl + C  → Sao chép',
+    'Ctrl + V  → Dán',
+    'Ctrl + Z  → Hoàn tác',
+    'Ctrl + S  → Lưu tệp',
+    'print("Xin chào IC3!")',
+    'function hocTot() { return true; }',
+    'Ctrl + A  → Chọn tất cả',
+    'Ctrl + P  → In tài liệu',
+  ];
+
+  // Bàn phím giờ là mesh WebGL (js/keyboard-scene-3d.js), không còn
+  // phần tử DOM theo từng phím nữa, nên "flash" một ký tự = gọi API
+  // window.KB3D.flashKey(ch) mà module đó gắn lên window sau khi dựng
+  // xong scene. Nếu WebGL chưa kịp khởi tạo (hoặc lỗi/không hỗ trợ)
+  // thì bỏ qua trong im lặng — không ảnh hưởng gì tới việc gõ chữ trên
+  // màn hình mini bên trên.
+  function flashKey(ch) {
+    if (!ch) return;
+    window.KB3D?.flashKey(ch);
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = LINES[0];
+    return;
+  }
+
+  let lineIndex = 0, charIndex = 0, deleting = false;
+
+  function tick() {
+    const full = LINES[lineIndex];
+    if (!deleting) {
+      charIndex++;
+      el.textContent = full.slice(0, charIndex);
+      flashKey(full[charIndex - 1]); // đúng ký tự vừa gõ ra màn hình
+      if (charIndex >= full.length) {
+        deleting = true;
+        setTimeout(tick, 1400); // dừng lại cho đọc trước khi xoá
+        return;
+      }
+      setTimeout(tick, 55 + Math.random() * 45);
+    } else {
+      charIndex--;
+      el.textContent = full.slice(0, charIndex);
+      if (charIndex <= 0) {
+        deleting = false;
+        lineIndex = (lineIndex + 1) % LINES.length;
+        setTimeout(tick, 350);
+        return;
+      }
+      setTimeout(tick, 22);
+    }
+  }
+  tick();
+});
+

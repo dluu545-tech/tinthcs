@@ -1,0 +1,1405 @@
+/* ============================================================
+   TEACHING SCHEDULE MANAGER — trang "Lịch giảng dạy" (admin/coordinator
+   quản lý toàn đội; giáo viên tự cập nhật đúng lịch của mình).
+
+   Bố cục nền tảng (topbar/banner/tabs/table/modal/toast/import-*) kế thừa
+   quy ước chung của css/roster-manager.css để đồng bộ hệ thống, nhưng
+   phần "look" (màu sắc, độ nổi khối, tương tác hover) đã làm mới toàn bộ
+   cho hiện đại/chuyên nghiệp hơn — dùng lại đúng token màu thương hiệu có
+   sẵn trong css/theme.css (--gradient-hero, --glow-purple, --shadow-card),
+   KHÔNG tự bịa thêm màu ngoài hệ thống.
+   ============================================================ */
+
+
+/* ---- Cuộn ngang trên chạm (mobile/tablet) — dùng CHUNG cho MỌI khối cố
+   tình cuộn ngang trong trang (bảng dữ liệu dày: ma trận Tổng quan, lưới
+   Sửa lịch tuần, lưới TKB lớp, lưới thẻ ngày "Lịch của tôi"):
+   - -webkit-overflow-scrolling:touch → cuộn có đà (momentum) mượt trên
+     Safari iOS thay vì giật cứng từng khung như overflow mặc định.
+   - overscroll-behavior-x:contain → chặn cuộn ngang "tràn" ra ngoài kích
+     hoạt cử chỉ vuốt-lùi/vuốt-tới của trình duyệt (hay gặp trên Android
+     Chrome/iOS Safari khi vuốt hết mép bảng), tránh cảm giác "lỡ tay"
+     thoát trang giữa chừng khi đang xem bảng dài.
+   - scrollbar mỏng nhưng LUÔN thấy được (không đợi hover mới hiện như mặc
+     định desktop) → gợi ý rõ "còn nội dung, vuốt tiếp" trên màn cảm ứng,
+     tránh hiểu lầm bảng đã hiện hết/bị lỗi khi thật ra chỉ cần vuốt. ---- */
+.table-scroll, .dash-matrix-wrap, .sched-grid-wrap, .my-week-cards {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin; /* Firefox */
+}
+.table-scroll::-webkit-scrollbar, .dash-matrix-wrap::-webkit-scrollbar,
+.sched-grid-wrap::-webkit-scrollbar, .my-week-cards::-webkit-scrollbar { height: 8px }
+.table-scroll::-webkit-scrollbar-thumb, .dash-matrix-wrap::-webkit-scrollbar-thumb,
+.sched-grid-wrap::-webkit-scrollbar-thumb, .my-week-cards::-webkit-scrollbar-thumb {
+  background: var(--border); border-radius: 999px;
+}
+
+/* ---- Vùng chạm (touch target) — icon-only button trong bảng/modal vốn
+   chỉ vài px đệm, đủ cho chuột nhưng dễ bấm trượt bằng ngón tay. Dùng
+   media (pointer: coarse) — đúng cho MỌI thiết bị chạm chính (điện thoại
+   VÀ tablet, kể cả tablet màn rộng vẫn dùng ngón tay), khác hẳn cách bắt
+   theo bề rộng màn hình (max-width) vốn không phân biệt được chuột/chạm. ---- */
+@media (pointer: coarse) {
+  .dash-name-action-btn { padding: .5rem; font-size: .95rem }
+  .modal-close { width: 38px; height: 38px }
+  .pt-remove-btn { padding: .4rem .6rem }
+}
+
+body {
+  font-family: 'Baloo 2', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 3rem;
+  /* Lưới an toàn cho mobile/tablet: vài cụm phần tử "flex-shrink:0" (vd
+     #mainTabs, .tabs) không tự co theo màn hình hẹp — thiếu dòng này thì
+     phần tràn ra kéo CẢ TRANG cuộn ngang được (lệch bố cục, chạm ngoài ý
+     muốn). Không ảnh hưởng các khối CỐ TÌNH cuộn ngang (dash-matrix-wrap/
+     table-scroll/sched-grid-wrap/my-week-cards) vì chúng đã tự có
+     overflow-x:auto RIÊNG bên trong, độc lập với body. */
+  overflow-x: hidden;
+}
+
+/* ---- Topbar — dải gradient thương hiệu ở viền dưới thay vì đường kẻ
+   xám phẳng, để trang có điểm nhấn màu ngay từ cái nhìn đầu tiên. ---- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.6rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.topbar::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px;
+  background: var(--gradient-hero);
+}
+.topbar h1 {
+  font-size: 1.1rem; font-weight: 800; display: inline-flex; align-items: center; gap: .5rem;
+}
+/* Nút giới thiệu ngắn gọn (xem qua tooltip khi hover) — thay cho khối
+   banner 3 dòng cũ vốn chiếm hẳn 1 khối phía trên, đẩy nội dung quan
+   trọng nhất (lịch của cả đội) xuống dưới màn hình đầu tiên. */
+.info-btn {
+  background: none; border: none; font-size: .85rem; line-height: 1;
+  cursor: help; opacity: .55; padding: 0; transition: var(--transition);
+}
+.info-btn:hover { opacity: 1 }
+.whoami {
+  font-size: .78rem; color: var(--text); font-weight: 700;
+  background: var(--card2); border: 1.5px solid var(--border);
+  padding: .4rem .8rem; border-radius: 999px;
+}
+.whoami-chip { display: flex; align-items: center; gap: .5rem }
+.whoami-avatar {
+  width: 30px; height: 30px; border-radius: 50%; flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--purple); color: #fff; font-weight: 800; font-size: .75rem;
+  overflow: hidden;
+}
+.whoami-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50% }
+
+/* Nút chuyển sáng/tối + reset chung: css/admin-common.css */
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: .6rem 1.2rem;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+/* Neumorphism — nổi khối mềm thay vì nền phẳng + viền cứng. */
+.btn-ghost {
+  background: var(--neu-surface);
+  color: var(--text);
+  border: none;
+  box-shadow: var(--shadow-neu-flat);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+.btn-ghost:hover { box-shadow: var(--shadow-neu-raised) }
+.btn-ghost:active { box-shadow: var(--shadow-neu-pressed) }
+.btn-primary {
+  background: var(--purple);
+  color: #fff;
+  box-shadow: var(--shadow-btn);
+}
+.btn-primary:hover { filter: brightness(1.08); box-shadow: var(--glow-purple); transform: translateY(-1px) }
+.btn-primary:active { transform: translateY(0) }
+.btn-primary:disabled { opacity: .5; cursor: not-allowed; filter: none; box-shadow: var(--shadow-btn); transform: none }
+.btn-warn {
+  background: #f59e0b;
+  color: #1a1200;
+  box-shadow: var(--shadow-btn);
+  display: inline-flex; align-items: center; gap: .4rem; margin-right: auto;
+}
+.btn-warn:hover { filter: brightness(1.08); transform: translateY(-1px) }
+.btn-warn:disabled { opacity: .5; cursor: not-allowed; filter: none; transform: none }
+.btn-secondary {
+  background: var(--teal-lt);
+  color: var(--teal);
+  border: 1.5px solid rgba(23,179,163,.35);
+}
+.btn-secondary:hover { background: var(--teal); color: #fff; box-shadow: var(--glow-teal); transform: translateY(-1px) }
+.btn-danger-text {
+  background: none; border: none; color: var(--red);
+  font-weight: 800; font-size: .78rem; cursor: pointer; white-space: nowrap;
+}
+.btn-edit-text {
+  background: none; border: none; color: var(--purple-ink);
+  font-weight: 800; font-size: .78rem; cursor: pointer; margin-right: .8rem; white-space: nowrap;
+}
+
+/* Bỏ khoảng đệm trên lớn (2rem) vì admin/điều phối không còn khối banner
+   giới thiệu (đã thay bằng nút ở tiêu đề) — nội dung quan trọng nhất
+   (lịch cả đội) cần lên gần đầu màn hình nhất có thể. */
+/* Không giới hạn max-width (bản trước 1400px để trống 2 dải lớn 2 bên
+   trên màn hình rộng) — đây là trang quản lý dữ liệu dày đặc (ma trận cả
+   đội GV), càng rộng càng đọc được nhiều cột Thứ/chip cùng lúc mà không
+   phải cuộn ngang, nên tận dụng HẾT bề ngang màn hình, chỉ chừa 1 khoảng
+   đệm 2 bên (padding) cho thoáng mắt thay vì giới hạn cứng 1 khổ cố định. */
+.wrap { margin: 0 auto; padding: 1.2rem 2rem 2rem }
+
+
+/* ---- Tabs — segmented control hiện đại (track nền + pill active trượt
+   màu), thay cho 2 nút chữ gạch chân đơn điệu. Gộp chung hàng với thanh
+   công cụ (.panel-toolbar) nên không cần margin riêng, .panel-toolbar
+   đã có "gap" lo khoảng cách giữa các nhóm control. ---- */
+.tabs {
+  display: inline-flex; gap: .25rem; flex-shrink: 0;
+  background: var(--card2); border: 1.5px solid var(--border);
+  border-radius: 999px; padding: .3rem;
+}
+.tab-btn {
+  background: none; border: none; font-family: inherit; font-weight: 800;
+  font-size: .85rem; color: var(--muted); padding: .55rem 1.2rem; cursor: pointer;
+  border-radius: 999px; transition: var(--transition);
+}
+.tab-btn:hover { color: var(--text) }
+.tab-btn.active { color: #fff; background: var(--purple); box-shadow: var(--glow-purple) }
+/* #mainTabs (teaching-schedule.html) đứng ĐỘC LẬP ở đầu trang — không còn
+   gộp hàng với .panel-toolbar/.weekly-topbar-row (xem lý do trong HTML) —
+   nên cần margin riêng thay vì dựa vào "gap" của khối cha cũ. */
+.main-tabs { margin-bottom: .7rem }
+.tab-panel { display: none }
+.tab-panel.active { display: block; animation: fadeIn .25s ease }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+
+/* ---- Panel toolbar ---- */
+.panel-toolbar {
+  display: flex; align-items: center; gap: .7rem; flex-wrap: wrap;
+  margin-bottom: 1rem; background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: .8rem .9rem; box-shadow: var(--shadow);
+}
+.panel-toolbar-info { font-size: .8rem; color: var(--muted); font-weight: 700; white-space: nowrap }
+.panel-toolbar .push-right { margin-left: auto }
+
+/* Neumorphism — ô nhập/dropdown LÕM XUỐNG (pressed), không viền cứng. */
+select.form-input, input.form-input {
+  font-family: inherit;
+  font-size: .82rem;
+  padding: .55rem .8rem;
+  border-radius: 10px;
+  border: none;
+  background: var(--neu-surface);
+  color: var(--text);
+  box-shadow: var(--shadow-neu-pressed);
+  transition: var(--transition);
+}
+select.form-input:focus, input.form-input:focus {
+  outline: none; box-shadow: var(--shadow-neu-pressed), 0 0 0 3px var(--purple-lt);
+}
+#teacherSearch { min-width: 200px; flex: 1 }
+
+/* ---- Table — thẻ nổi khối rõ ràng, hàng highlight màu tím nhạt khi
+   hover để dễ dò theo mắt trên bảng nhiều cột. ---- */
+.table-scroll {
+  overflow-x: auto; border-radius: var(--radius-sm);
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+}
+table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+th, td { padding: .75rem .85rem; text-align: left; font-size: .82rem; border-bottom: 1px solid var(--border); vertical-align: middle }
+th {
+  background: var(--card2); font-weight: 800; font-size: .68rem; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--muted); white-space: nowrap;
+  position: sticky; top: 0; z-index: 1;
+}
+/* Bảng "Danh sách giáo viên": "Họ và tên"/"Địa chỉ nhà" (cột 2/4) hay dài
+   nhất trong bảng 6 cột — min-width không CHẶN được xuống dòng nếu nội
+   dung dài hơn dự tính, đổi sang nowrap để chắc chắn không bao giờ rớt
+   dòng (hẹp hơn thì cuộn ngang, .table-scroll đã có overflow-x: auto). */
+#teachersTable td:nth-child(1),
+#teachersTable td:nth-child(2),
+#teachersTable td:nth-child(4) { white-space: nowrap }
+tbody tr { transition: background .12s ease }
+tbody tr:hover { background: var(--purple-lt) }
+tr:last-child td { border-bottom: none }
+.empty-cell { text-align: center; color: var(--muted); padding: 1.6rem !important }
+
+.badge { display: inline-flex; padding: .25rem .65rem; border-radius: 999px; font-size: .68rem; font-weight: 800; white-space: nowrap }
+.badge.active   { background: var(--green-lt); color: var(--green) }
+.badge.inactive { background: var(--red-lt);   color: var(--red) }
+
+/* ---- Modal (dùng chung cho modal thêm/sửa GV, modal nhập Excel, modal lưới tuần) ---- */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: var(--modal-overlay); align-items: center; justify-content: center; padding: 1rem;
+}
+.modal-overlay.show { display: flex }
+.modal-box {
+  background: var(--card); border-radius: var(--radius);
+  width: 100%; max-width: 440px; box-shadow: var(--shadow-lg);
+  max-height: 92vh; display: flex; flex-direction: column;
+  border-top: 4px solid var(--purple);
+  animation: modalPop .18s ease;
+}
+@keyframes modalPop { from { opacity: 0; transform: translateY(8px) scale(.98) } to { opacity: 1; transform: none } }
+.modal-box.modal-wide { max-width: 1100px }
+/* Modal "Sửa lịch tuần" (schedGrid) cần rộng hơn hẳn — 2 cột nhãn (Buổi/
+   Loại hình-Địa điểm-Tiết) + 6 cột Thứ, mỗi cột cần đủ chỗ cho <select>
+   loại hình dài nhất ("Làm việc tại cty") mà không phải cuộn ngang liên tục. */
+.modal-box.modal-xwide { max-width: 1360px }
+.modal-header { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: 1.2rem 1.4rem; border-bottom: 1px solid var(--border) }
+.modal-header h3 { font-size: 1rem; font-weight: 800 }
+.modal-close {
+  background: var(--card2); border: none; font-size: 1rem; cursor: pointer; color: var(--muted);
+  width: 30px; height: 30px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+}
+.modal-close:hover { background: var(--red-lt); color: var(--red) }
+.modal-body { padding: 1.2rem 1.4rem; overflow-y: auto; display: flex; flex-direction: column; gap: .9rem }
+.modal-footer { display: flex; justify-content: flex-end; gap: .7rem; padding: 1rem 1.4rem; border-top: 1px solid var(--border) }
+.form-group { display: flex; flex-direction: column; gap: .35rem }
+.form-group label { font-size: .78rem; font-weight: 800; color: var(--muted) }
+.form-group .form-input { width: 100% }
+.form-row { display: flex; gap: .8rem; flex-wrap: wrap }
+.form-row .form-group { flex: 1; min-width: 160px }
+
+.toast {
+  position: fixed; bottom: 1.4rem; left: 50%; transform: translateX(-50%);
+  background: var(--text); color: var(--bg); padding: .75rem 1.3rem; border-radius: 999px;
+  font-size: .82rem; font-weight: 700; box-shadow: var(--shadow-lg);
+  opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 1200;
+}
+
+/* ---- Modal nhập Excel: thống kê tóm tắt ---- */
+#importModalOverlay .modal-box { max-width: 560px }
+.import-hint {
+  font-size: .8rem; line-height: 1.6; color: var(--muted);
+  background: var(--card2); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); padding: .8rem 1rem;
+}
+.import-hint b { color: var(--text) }
+.import-summary { display: flex; gap: .6rem; flex-wrap: wrap }
+.import-stat {
+  flex: 1; min-width: 100px; background: var(--card2); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); padding: .7rem .8rem; text-align: center;
+  transition: var(--transition);
+}
+.import-stat b { display: block; font-size: 1.3rem; font-weight: 800; color: var(--text) }
+.import-stat span { font-size: .68rem; color: var(--muted); font-weight: 700 }
+.import-stat.ok   { background: var(--green-lt); border-color: rgba(33,179,107,.3) }
+.import-stat.ok b { color: var(--green) }
+.import-stat.warn { background: var(--yellow-lt); border-color: rgba(246,167,35,.35) }
+.import-stat.warn b { color: var(--yellow) }
+
+/* Danh sách tên + lý do từng sheet bị bỏ qua khi Nhập lịch từ Excel — trước
+   đây chỉ hiện 1 con số ("7 Sheet bỏ qua"), người dùng không biết là sheet
+   nào/vì sao (xem parseWorkbookArrayBufferAndOpenImport() trong
+   js/teaching-schedule.js). */
+.import-skipped-list {
+  list-style: none; margin: .6rem 0 0; padding: 0;
+  max-height: 160px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: .3rem;
+}
+.import-skipped-list li {
+  background: var(--yellow-lt); border: 1px solid rgba(246,167,35,.3);
+  border-radius: var(--radius-sm); padding: .5rem .7rem;
+  font-size: .76rem; line-height: 1.5; color: var(--text);
+}
+.import-skipped-list li b { color: var(--yellow) }
+.import-skipped-list li.is-error { background: var(--red-lt); border-color: rgba(229,62,62,.3) }
+.import-skipped-list li.is-error b { color: var(--red) }
+
+/* Sheet bỏ qua — gọn trong <details>, sheet mẫu/hướng dẫn không chiếm chỗ. */
+.import-skipped { margin-top: .6rem; font-size: .78rem; color: var(--muted) }
+.import-skipped summary { cursor: pointer; font-weight: 700; padding: .2rem 0 }
+.import-skipped summary b { color: var(--yellow) }
+
+/* Chọn tuần cần nhập (mặc định: tuần mới + hiện tại/tương lai). */
+.import-weeks { margin-top: .8rem }
+.import-weeks-head {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  flex-wrap: wrap; font-size: .82rem; margin-bottom: .4rem; color: var(--text);
+}
+.import-weeks-actions { display: flex; gap: .6rem }
+.link-btn {
+  background: none; border: none; padding: 0; cursor: pointer;
+  font: inherit; font-size: .74rem; font-weight: 700; color: var(--blue, #3b5bdb);
+}
+.link-btn:hover { text-decoration: underline }
+.import-week-list {
+  display: flex; flex-direction: column; gap: .25rem;
+  max-height: 210px; overflow-y: auto;
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: .35rem;
+}
+.import-week-item {
+  display: flex; align-items: center; gap: .55rem; cursor: pointer;
+  padding: .4rem .5rem; border-radius: var(--radius-sm); font-size: .8rem; color: var(--text);
+}
+.import-week-item:hover { background: var(--card2) }
+.import-week-label { flex: 1; font-weight: 600; min-width: 0 }
+.import-week-meta { color: var(--muted); font-size: .72rem }
+.import-week-badge {
+  font-size: .66rem; font-weight: 800; padding: .1rem .45rem; border-radius: 999px;
+  background: var(--card2); color: var(--muted);
+}
+.import-week-badge.is-new { background: var(--green-lt); color: var(--green) }
+
+#importPlanSummary { margin-top: .8rem }
+
+/* Ô TKB lớp khác Excel — hiện TRƯỚC khi ghi, chọn giữ/ghi đè 1 lần. */
+.import-conflict {
+  margin-top: .8rem; padding: .7rem .8rem; border-radius: var(--radius-sm);
+  background: var(--yellow-lt); border: 1.5px solid rgba(246,167,35,.35);
+}
+.import-conflict-head { font-size: .85rem; color: var(--text) }
+.import-conflict-head b { color: var(--yellow) }
+.import-conflict-toggle {
+  display: flex; align-items: center; gap: .45rem; margin-top: .45rem;
+  font-size: .78rem; font-weight: 700; color: var(--text); cursor: pointer;
+}
+.import-conflict .import-skipped-list li { background: var(--card) }
+
+@media (max-width: 640px) {
+  .panel-toolbar { flex-direction: column; align-items: stretch }
+  .panel-toolbar .push-right { margin-left: 0 }
+  /* Lề trang 2rem mỗi bên (đúng khi màn rộng) ăn tới ~17% bề ngang 1
+     điện thoại 375px — bóp phần còn lại; giảm còn .8rem cho đủ chỗ. */
+  .wrap { padding: .9rem .8rem 1.4rem }
+  .topbar { padding: .8rem 1rem }
+  /* Track "Lịch tuần/TKB lớp/Giáo viên" vốn flex-shrink:0 + không wrap —
+     3 nút đủ dài để tràn khỏi màn hình hẹp (kéo cả trang cuộn ngang nếu
+     thiếu overflow-x:hidden ở body, và dù có overflow-x:hidden thì vẫn bị
+     CẮT MẤT nút thứ 3 nếu không cho tự co/wrap ở đây) — hạ cỡ chữ/đệm và
+     cho phép xuống dòng khi thật sự không đủ chỗ. */
+  .tabs { flex-wrap: wrap; justify-content: center; width: 100% }
+  .tab-btn { padding: .5rem .85rem; font-size: .78rem }
+}
+
+/* Ẩn cưỡng bức theo role (js/teaching-schedule.js → applyRoleUI()) — dùng
+   class riêng thay vì thuộc tính [hidden] vì 1 số phần tử bị ẩn (vd
+   .my-week-body) đã có "display:flex" trên chính class đó, cùng độ ưu
+   tiên CSS với UA-stylesheet của [hidden] nên không chắc thắng. */
+.force-hide { display: none !important; }
+
+/* Điều phối đào tạo (coordinator) — CHỈ XEM, ẩn MỌI nút thêm/sửa/xoá kể cả
+   những nút render ĐỘNG mỗi lần vẽ lại bảng/thẻ (data-edit-sched trên thẻ
+   GV lẫn ma trận Tổng quan, data-edit-teacher/data-del-teacher trên bảng
+   "Giáo viên") — gắn 1 class lên <body> (applyCoordinatorReadOnlyUI()
+   trong js/teaching-schedule.js) rồi chặn ở đây, không cần sửa từng hàm
+   render để tự gọi hide() lặp lại mỗi khi thêm nút mới sau này. Nút CHỈ
+   ĐỌC (Xuất PDF/Xuất Phiếu công tác, cả 1-GV lẫn tất cả) KHÔNG nằm trong
+   danh sách này — vẫn dùng bình thường. Quyền ghi thật sự luôn do
+   firestore.rules chốt (chỉ isAdmin()), đây chỉ là lớp UX. */
+body.role-teaching-coordinator #newWeekBtn,
+body.role-teaching-coordinator #importExcelBtn,
+body.role-teaching-coordinator #syncSharePointBtn,
+body.role-teaching-coordinator #addTeacherBtn,
+body.role-teaching-coordinator [data-edit-sched],
+body.role-teaching-coordinator [data-edit-teacher],
+body.role-teaching-coordinator [data-del-teacher] { display: none !important; }
+
+/* Checkbox lọc "chỉ hiện GV chưa có lịch" — cùng hàng menu với ô tìm
+   kiếm (căn thẳng đáy với ô nhập liệu qua .weekly-topbar-row > .chk-missing). */
+.chk-missing {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-size: .78rem; font-weight: 700; color: var(--muted);
+  white-space: nowrap; cursor: pointer; user-select: none;
+}
+.chk-missing input { cursor: pointer; accent-color: var(--purple) }
+
+/* ══════════════════════════════════════════════
+   PHẦN RIÊNG: lưới lịch tuần (weekly grid)
+   ══════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════
+   Lưới thẻ giáo viên — mỗi giáo viên 1 thẻ, TỰ XUỐNG DÒNG thay vì cuộn
+   ngang (bản "cover flow" cuộn ngang trước đây hay che mất 1 phần thẻ
+   cuối ở rìa màn hình khi số thẻ không vừa khít đúng bề rộng). Với
+   "auto-fit, minmax(...)" mỗi hàng LUÔN đủ nguyên vẹn số thẻ vừa khít —
+   không có thẻ nào bị cắt nửa chừng — và thẻ tự giãn (1fr) lấp hết
+   khoảng trống còn thừa trong hàng đó thay vì để trống. Nhiều giáo viên
+   thì xuống hàng mới, cuộn dọc theo trang như bình thường. */
+.weekly-cards-wrap { position: relative }
+.weekly-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.1rem; padding: .3rem .2rem 1.3rem;
+}
+.weekly-cards .empty-cell { grid-column: 1 / -1 }
+
+.teacher-card {
+  background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 1.3rem; display: flex; flex-direction: column; gap: 1rem;
+  box-shadow: var(--shadow); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  min-width: 0;
+}
+.teacher-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); z-index: 1 }
+.teacher-card.missing { border-color: var(--yellow) }
+.tc-missing-tag { color: #a97a00; font-weight: 800 }
+
+.teacher-card-header { display: flex; align-items: center; gap: .8rem }
+.teacher-avatar {
+  width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+  background: var(--gradient-hero); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: .95rem;
+  overflow: hidden;
+}
+/* Ảnh đại diện thật (tải lên ở Trang Social Media, gvlab_profiles) thay cho viết tắt
+   khi có — xem patchScheduleAvatars() trong js/teaching-schedule.js. */
+.teacher-avatar img, .dash-matrix-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50% }
+.teacher-card-title { min-width: 0 }
+.teacher-card-name { font-weight: 800; font-size: 1.02rem; line-height: 1.3 }
+.teacher-card-code { font-size: .76rem; color: var(--muted); font-weight: 700 }
+
+/* Lưới lịch trong tuần — 2 CỘT CỐ ĐỊNH Sáng/Chiều, mỗi Thứ 1 hàng, luôn
+   đủ 2 ô mỗi hàng (ô trống hiện "—" mờ, xem scheduleChipCell()) nên 2 cột
+   LUÔN thẳng hàng — không còn kiểu chip tự wrap lộn xộn, dài ngắn lẫn lộn
+   như bản trước. Chỉ hiện buổi thật sự có lịch (bỏ hẳn ngày trống) nên độ
+   dài thẻ vẫn tỉ lệ thuận với độ bận của từng giáo viên. */
+.tc-chip-head {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .4rem;
+  font-size: .62rem; font-weight: 800; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .04em; padding: 0 .15rem;
+}
+.tc-chip-list { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem }
+.tc-chip, .tc-chip-off {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .2rem;
+  width: 100%; box-sizing: border-box; min-width: 0;
+  padding: .65rem .75rem; border-radius: 10px;
+  font-size: .85rem; font-weight: 700; line-height: 1.4;
+}
+.tc-chip { color: #fff }
+.tc-chip b { font-size: .68rem; font-weight: 800; text-transform: uppercase; opacity: .9 }
+/* Cấu trúc nhiều dòng bên trong chip — GIỐNG HỆT ô trong tab "TKB lớp"
+   (Mã lớp đậm/Trường nhạt xếp dưới) để nhìn 1 lần là nhận ra ngay 2 nơi
+   cùng 1 kiểu trình bày, không cần đối chiếu qua lại. */
+.tc-chip-title { font-size: .68rem; font-weight: 800; text-transform: uppercase; opacity: .9 }
+.tc-chip-lop { font-size: .88rem; font-weight: 800; line-height: 1.25 }
+.tc-chip-truong { font-size: .7rem; font-weight: 500; opacity: .85; line-height: 1.25 }
+.tc-chip.main    { background: var(--teal) }
+.tc-chip.sub     { background: var(--purple) }
+.tc-chip.online  { background: var(--green) }
+.tc-chip.review  { background: var(--blue) }
+.tc-chip.assist  { background: var(--pink) }
+.tc-chip.demo    { background: var(--orange) }
+.tc-chip.prep    { background: var(--yellow); color: #4a3600 }
+.tc-chip.onsite, .tc-chip.health { background: var(--red) }
+.tc-chip.remote  { background: var(--red) }
+.tc-chip.leave   { background: var(--text); color: var(--bg) }
+/* Ô trống trong 1 hàng có buổi kia bận — mờ, viền đứt, phân biệt rõ với
+   chip màu thật để không nhầm là 1 loại hình phụ trách hợp lệ. */
+.tc-chip-off {
+  color: var(--muted); background: var(--card2); border: 1px dashed var(--border);
+  flex-direction: row; align-items: center;
+}
+.tc-empty-note { font-size: .78rem; color: var(--muted); font-style: italic }
+
+.teacher-card-stats { display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-size: .76rem; color: var(--muted) }
+.teacher-card-stats b { color: var(--text); font-size: .84rem }
+
+/* flex-wrap: wrap — thêm nút "Phiếu công tác" (chữ dài hơn hẳn 2 nút
+   còn lại) khiến 3 nút chia đều 1 hàng dễ bị bóp chữ trên thẻ hẹp; cho
+   phép tự xuống hàng thay vì ép vừa 1 hàng bằng mọi giá. */
+.teacher-card-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: auto }
+.teacher-card-actions .btn { flex: 1; min-width: 110px; padding: .55rem .7rem; font-size: .8rem }
+
+/* Nút chuyển "Tổng quan" ⇄ "Thẻ" — segmented control nhỏ, cùng
+   ngôn ngữ thiết kế với .tabs chính của trang. */
+.view-toggle {
+  display: inline-flex; gap: .2rem; background: var(--card2);
+  border: 1.5px solid var(--border); border-radius: 999px; padding: .25rem;
+}
+.view-toggle-btn {
+  background: none; border: none; font-family: inherit; font-weight: 800;
+  font-size: .78rem; color: var(--muted); padding: .45rem .9rem; cursor: pointer;
+  border-radius: 999px; transition: var(--transition); white-space: nowrap;
+}
+.view-toggle-btn:hover { color: var(--text) }
+.view-toggle-btn.active { color: #fff; background: var(--purple) }
+
+/* ══════════════════════════════════════════════
+   "Tổng quan" — dashboard cho điều phối đào tạo. Ma trận Thứ2-7 × mọi
+   giáo viên (chip màu gọn, ghim cột tên khi cuộn); hàng của GV chưa nhập
+   lịch tự tô nền vàng nhạt (.dash-row-missing) — thấy CẢ ĐỘI trong 1
+   màn hình, không cần khối KPI/"Cần chú ý" riêng.
+   ══════════════════════════════════════════════ */
+.dash-matrix-wrap {
+  overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); box-shadow: var(--shadow);
+  /* Chiếm gần trọn chiều cao còn lại của màn hình thay vì 1 khối cố định
+     640px — "lịch" (ma trận) là nội dung quan trọng nhất của trang nên
+     phải là thứ được ưu tiên không gian nhất, không phải cuộn trong 1 khối
+     nhỏ giữa nhiều khoảng trắng thừa phía dưới. */
+  max-height: calc(100vh - 230px); min-height: 420px; overflow-y: auto;
+}
+/* Ma trận giờ TÁCH THEO TIẾT (mỗi GV nhiều hàng, 1 hàng/tiết — xem
+   renderDashboardView() trong js/teaching-schedule.js), thêm 2 cột
+   "Buổi"/"Thời gian" ghim cạnh cột tên.
+   KHÔNG đặt min-width CỐ ĐỊNH cho cả bảng nữa (bản trước ép 1720px — lớn
+   hơn hẳn tổng min-width thật sự cần của từng cột cộng lại, nên ở màn
+   hình 100% zoom bảng bị ép rộng dư ra ngoài khung nhìn, đẩy Thứ 6/Thứ 7
+   khuất sau thanh cuộn ngang dù màn hình còn dư chỗ). Để table-layout
+   mặc định (auto) tự co theo tổng min-width của TỪNG Ô (xem các khai báo
+   min-width bên dưới) — bảng tự giãn lấp full bề ngang khi màn hình
+   rộng, và chỉ thật sự cần cuộn ngang khi màn hình hẹp hơn tổng tối
+   thiểu đó (xem thêm @media bên dưới để tự thu nhỏ tối thiểu ở màn hình
+   hẹp hơn). */
+.dash-matrix { width: 100%; border-collapse: collapse; background: var(--card) }
+.dash-matrix th, .dash-matrix td { padding: .55rem .7rem; border-bottom: 1px solid var(--border); vertical-align: middle }
+/* Header CAM (#E36C09) chữ trắng — ĐÚNG màu hàng tiêu đề trong file Excel
+   gốc "LỊCH GIẢNG DẠY TEAM GVTH..." (mẫu người dùng cung cấp) và bản PDF
+   xuất ra (js/export/teaching-schedule-pdf.js), thay cho nền xám trung
+   tính mặc định trước đây — đồng bộ nhận diện màu xuyên suốt web/PDF. */
+.dash-matrix th {
+  background: #E36C09; font-weight: 800; font-size: .72rem; letter-spacing: .03em;
+  text-transform: uppercase; color: #fff; text-align: center; white-space: nowrap;
+  position: sticky; top: 0; z-index: 2;
+}
+.dash-matrix tbody tr:hover { background: var(--purple-lt) }
+.dash-matrix tr.dash-row-missing { background: var(--yellow-lt) }
+.dash-matrix tr.dash-row-missing:hover { background: var(--yellow-lt) }
+/* Tô nền CẢ HÀNG theo buổi (vàng nhạt Sáng/xanh lá nhạt Chiều) — ĐÚNG màu
+   Excel gốc (FFF2CC/E2EFDA), gắn qua class trên <tr> (xem
+   renderDashboardView() trong js/teaching-schedule.js) thay vì chỉ tô mỗi
+   ô "Buổi" như bản trước. Ô trống ("—", .dash-chip-off) phải trong suốt
+   (xem thêm bên dưới) để màu nền hàng lộ ra xuyên qua; ô ĐÃ có lớp vẫn giữ
+   nguyên màu chip theo loại hình (không bị tint đè lên) — cách phối màu
+   này giữ được lợi ích "nhìn màu biết ngay loại hình" của bản dashboard
+   trong khi vẫn mang đúng cảm giác thị giác của tờ lịch giấy quen thuộc. */
+.dash-matrix tr.dash-row-sess-morning   > td { background: #FFF2CC }
+.dash-matrix tr.dash-row-sess-afternoon > td { background: #E2EFDA }
+.dash-matrix tr.dash-row-sess-morning   .dash-matrix-name-col,
+.dash-matrix tr.dash-row-sess-afternoon .dash-matrix-name-col { background: var(--card) }
+.dash-matrix tr.dash-row-missing.dash-row-sess-morning > td,
+.dash-matrix tr.dash-row-missing.dash-row-sess-afternoon > td { background: var(--yellow-lt) }
+.dash-matrix tbody tr.dash-row-sess-morning:hover > td,
+.dash-matrix tbody tr.dash-row-sess-afternoon:hover > td { background: var(--purple-lt) }
+/* Ghim cột Giáo viên/Buổi (đầu bảng) khi cuộn ngang — luôn biết đang xem
+   hàng của ai, buổi nào dù đã cuộn sang các Thứ cuối. Đã bỏ cột "Thời
+   gian" (thừa — mỗi chip trong ô Thứ×Tiết giờ tự hiện đủ tên loại hình,
+   xem dashPeriodCell() trong js/teaching-schedule.js) nên chỉ còn ghim 2
+   cột thay vì 3. CHỈ khai báo sticky/vị trí ở đây — MÀU NỀN của 2 cột này
+   do các rule ".dash-row-sess-*"/"dash-row-missing"/hover ở trên quyết
+   định (tránh khai báo trùng 2 nơi dễ lệch nhau khi 1 hàng vừa thiếu lịch
+   vừa đang hover). */
+.dash-matrix-name-col, .dash-matrix-buoi-cell,
+.dash-matrix th:nth-child(1), .dash-matrix th:nth-child(2) {
+  position: sticky; z-index: 1; background: var(--card); /* nền dự phòng — các rule ".dash-row-sess-*" ở trên đè lên khi áp dụng */
+  box-shadow: 2px 0 4px rgba(0,0,0,.05);
+}
+.dash-matrix-name-col, .dash-matrix th:nth-child(1) { left: 0; min-width: 196px }
+.dash-matrix-buoi-cell, .dash-matrix th:nth-child(2) { left: 196px; min-width: 78px; text-align: center }
+.dash-matrix th:nth-child(1), .dash-matrix th:nth-child(2) { z-index: 3; background: #E36C09 }
+/* Viền đậm phân tách khối hàng giữa 2 giáo viên liền kề (mỗi GV nhiều
+   hàng gộp qua rowspan cột tên) — gắn ở hàng ĐẦU TIÊN của GV (trừ GV đầu
+   bảng), xem "dash-teacher-start" trong renderDashboardView(). */
+.dash-matrix tr.dash-teacher-start > td { border-top: 2px solid var(--purple) }
+/* Ô Giáo viên rowspan CAO NGUYÊN CỘT (~9 hàng/GV) — avatar + số liệu tuần
+   để lấp khoảng trắng, thay vì 2 dòng chữ nổi lơ lửng giữa ô rất cao
+   trông như "bỏ trống" (phản hồi vùng trống không hợp lý).
+   Dùng FLEX (không phải grid 2 hàng cố định như bản trước) vì tên dài
+   cần xuống 2 dòng — với grid, avatar ghim cứng "hàng 1-2" nên khi tên
+   wrap xuống dòng 3 thì avatar+tên lệch nhau (avatar trôi lên cao hơn
+   khối tên/mã NV, nhìn như "rớt dòng"); flex + align-items:center luôn
+   canh avatar đúng giữa khối tên dù tên ngắn/dài/wrap mấy dòng. Nút
+   /(trước đây là 1 cột "hành động" riêng ở rìa phải bảng) giờ nằm
+   NGAY TRONG ô tên — xem renderDashboardView() trong js/teaching-schedule.js. */
+/* Cỡ chữ/avatar TĂNG hẳn (34→46px, tên .8rem→1.05rem...) + đổi tên sang
+   font Baloo 2 (font "đặc sắc" đã dùng cho tiêu đề/thương hiệu khắp app,
+   xem teaching-schedule.html) thay vì kế thừa Inter mặc định — người dùng
+   phản hồi chữ nhỏ/font không có điểm nhấn, khó nhận diện ngay ai là ai.
+   Số liệu tuần chuyển thành 2 "thẻ" nền màu (không còn chữ nổi trần) để
+   LẤP khoảng trắng còn dư dưới avatar/tên một cách có chủ đích, thay vì
+   để trống — cả khối giờ cân đối, không còn cảm giác "lửng lơ giữa ô cao". */
+.dash-matrix-teacher {
+  display: flex; align-items: center; gap: .7rem; text-align: left;
+}
+.dash-matrix-avatar {
+  flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%;
+  background: var(--gradient-hero); color: #fff; font-weight: 800; font-size: .95rem;
+  font-family: 'Baloo 2', sans-serif;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+/* Nút "Sửa lịch" của hàng KHÔNG PHẢI chính mình khi đăng nhập là giáo
+   viên — giữ vẫn hiện (để biết đồng nghiệp có nút này) nhưng khoá lại,
+   quyền ghi thật sự đã chốt ở firestore.rules (chỉ teacherCode == chính
+   mình), đây chỉ thêm lớp UX rõ ràng thay vì để bấm xong mới báo lỗi. */
+.dash-name-action-btn[disabled], .teacher-card-actions .btn[disabled] {
+  opacity: .35; cursor: not-allowed;
+}
+.dash-matrix-name-info { flex: 1; min-width: 0 }
+.dash-matrix-name {
+  font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 1.05rem;
+  line-height: 1.3; color: var(--text); overflow-wrap: break-word;
+}
+.dash-matrix-code { font-size: .78rem; color: var(--muted); font-weight: 700; margin-top: .15rem }
+.dash-matrix-name-actions { display: flex; flex-direction: column; gap: .25rem; flex-shrink: 0 }
+.dash-name-action-btn {
+  background: var(--card2); border: none; cursor: pointer; padding: .35rem .4rem;
+  font-size: 1rem; line-height: 1; border-radius: 7px; transition: var(--transition);
+}
+.dash-name-action-btn:hover { background: var(--purple-lt) }
+.dash-matrix-stats { display: flex; gap: .5rem; margin-top: 1rem }
+.dash-matrix-stat-card {
+  flex: 1; min-width: 0; background: var(--card2); border-radius: 10px;
+  padding: .5rem .6rem; text-align: center;
+}
+.dash-matrix-stat-card b {
+  display: block; font-family: 'Baloo 2', sans-serif; font-weight: 700;
+  font-size: 1.15rem; color: var(--text); line-height: 1.2;
+}
+.dash-matrix-stat-card span { font-size: .68rem; font-weight: 700; color: var(--muted) }
+.dash-matrix-stat-card.stat-main { background: var(--teal-lt) }
+.dash-matrix-stat-card.stat-main b { color: var(--teal) }
+.dash-matrix-stat-card.stat-sub { background: var(--purple-lt) }
+.dash-matrix-stat-card.stat-sub b { color: var(--purple-ink) }
+/* Cột "Buổi" — chữ cam (Sáng)/xanh lá đậm (Chiều) ĐÚNG màu chữ "SÁNG"/
+   "CHIỀU" trong Excel gốc (ED7D31/375623) và bản PDF xuất ra. Nền không
+   khai báo riêng ở đây nữa — dùng chung nền tint cả hàng (.dash-row-sess-*
+   ở đầu file) để nhất quán màu giữa cột "Buổi" và các ô Thứ trong CÙNG 1
+   hàng, tránh 2 nơi khai báo nền dễ lệch màu nhau. */
+.dash-matrix-buoi-cell { font-weight: 800; font-size: .74rem; white-space: nowrap }
+.dash-matrix-buoi-cell.dash-sess-morning   { color: #ED7D31 }
+.dash-matrix-buoi-cell.dash-sess-afternoon { color: #375623 }
+/* min-width TĂNG (158→186px) — chip giờ hiện NGUYÊN VĂN tên loại hình đầy
+   đủ (vd "Làm việc tại cty · 5/2") thay vì viết tắt, cần chỗ rộng hơn để
+   không bị bóp chữ quá chật. */
+.dash-matrix-cell { text-align: center; min-width: 186px }
+
+/* Thu nhỏ tối thiểu của TỪNG CỘT khi màn hình không đủ ~1320px (tổng
+   min-width mặc định ở trên) — mục tiêu là bảng vẫn co vừa đủ 6 cột Thứ
+   2-7 KHÔNG bị cuộn ngang che khuất trên các màn hình laptop phổ biến
+   (1366/1280...), thay vì luôn cuộn ngang dù màn hình đã dư chỗ. */
+@media (max-width: 1400px) {
+  .dash-matrix-name-col, .dash-matrix th:nth-child(1) { min-width: 164px }
+  .dash-matrix-buoi-cell, .dash-matrix th:nth-child(2) { left: 164px; min-width: 62px }
+  .dash-matrix-cell { min-width: 140px }
+  .dash-matrix th, .dash-matrix td { padding: .45rem .45rem }
+  .dash-matrix-avatar { width: 36px; height: 36px; font-size: .8rem }
+  .dash-matrix-name { font-size: .92rem }
+  .dash-chip, .dash-chip-off { font-size: .7rem; padding: .35rem .35rem }
+}
+
+/* Cột "hôm nay" (chỉ khi tuần đang xem CHỨA ngày hôm nay) — viền dưới +
+   tint rất nhẹ ở thân cột, đủ để định vị nhanh mà không thêm màu nền gắt
+   gây rối mắt. Header giờ nền CAM (#E36C09) — trước đây đổi màu CHỮ header
+   sang tím (var(--purple)) khi là cột hôm nay, tím trên nền cam nhìn như
+   1 vệt xanh lạc màu/gạch chân lỗi — giữ NGUYÊN chữ
+   trắng như mọi cột khác, CHỈ thêm viền dưới trắng dày để vẫn nổi bật mà
+   không đụng màu. */
+/* CHỈ viền dưới header — bỏ hẳn nền tím phủ lên thân cột (trước đây tô
+   var(--purple-lt) cho MỌI ô cột "hôm nay", đè lên đúng chỗ nền vàng/xanh
+   lá của hàng, tạo ra từng mảng trắng/tím lạc tông ngay giữa cột — phản
+   hồi người dùng). Chỉ cần 1 dấu hiệu ở header là đủ nhận ra cột nào là
+   hôm nay, không cần tô lại toàn bộ thân cột. */
+.dash-matrix th.today-col { box-shadow: inset 0 -3px 0 #fff }
+
+/* Mỗi ô Thứ×Tiết giờ CHỈ còn đúng 1 chip (mã lớp của ĐÚNG tiết đó, hoặc
+   loại hình nếu là buổi không tách tiết như Cty/WFH) — Buổi đã có cột
+   riêng bên trái nên không cần nhồi thêm gì vào đây nữa. Chip hiện NGUYÊN
+   VĂN tên loại hình đầy đủ (không viết tắt) nên CHO XUỐNG DÒNG thay vì cắt
+   "..." (white-space: nowrap + ellipsis trước đây) — nội dung dài hơn hẳn
+   viết tắt cũ, cắt bớt sẽ mất đúng phần chữ cần đọc đầy đủ. */
+.dash-chip, .dash-chip-off {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 100%; box-sizing: border-box; min-width: 0;
+  padding: .4rem .5rem; border-radius: 8px;
+  font-size: .76rem; font-weight: 800; line-height: 1.3;
+  white-space: normal; word-break: break-word; text-align: center;
+}
+.dash-chip { color: #fff }
+/* Nền TRONG SUỐT (trước đây var(--card2) đặc) — để màu tint cả hàng theo
+   buổi (vàng/xanh lá nhạt, xem .dash-row-sess-* ở trên) lộ ra xuyên qua ô
+   trống, đúng cảm giác "cả ô tô màu buổi" của tờ lịch Excel gốc thay vì
+   từng ô trống có 1 khối xám riêng biệt cắt giữa nền màu. */
+.dash-chip-off {
+  color: var(--muted); background: transparent; border: 1px dashed var(--border); font-weight: 400;
+}
+/* Bảng màu loại hình — theo đúng quy ước người dùng chốt: Dạy Trám = tím,
+   Soạn bài = cam vàng, WFH/Làm việc tại cty = đỏ (đều "không đến trường"
+   nên cùng 1 màu cảnh báo cho dễ nhớ), Ôn Thi đổi sang xanh dương (nhường
+   chỗ tím cho Dạy Trám, tránh trùng màu 2 loại hình khác nhau). */
+.dash-chip.main    { background: var(--teal) }
+.dash-chip.sub     { background: var(--purple) }
+.dash-chip.online  { background: var(--green) }
+.dash-chip.review  { background: var(--blue) }
+.dash-chip.assist  { background: var(--pink) }
+.dash-chip.demo    { background: var(--orange) }
+.dash-chip.prep    { background: var(--yellow); color: #4a3600 }
+.dash-chip.onsite, .dash-chip.health { background: var(--red) }
+.dash-chip.remote  { background: var(--red) }
+.dash-chip.leave   { background: var(--text); color: var(--bg) }
+
+/* ══════════════════════════════════════════════
+   Bố cục menu NẰM NGANG Ở TRÊN, 2 HÀNG CÂN ĐỐI — mỗi hàng luôn chia rõ
+   trái/phải bằng "margin-left:auto" thay vì để trống lệch 1 bên như bản
+   trước (KPI/"Cần chú ý" đã bỏ hẳn nên không còn kéo dài chiều cao):
+     · Hàng 1: tab điều hướng (trái)  ↔  chế độ xem Tổng quan/Thẻ (phải)
+     · Hàng 2: tuần + tìm kiếm/lọc (trái)  ↔  nhóm nút hành động (phải)
+   + khối chính bên dưới (ma trận/thẻ) CHIẾM TRỌN bề rộng màn hình.
+   ══════════════════════════════════════════════ */
+/* Thu gọn khối toolbar đầu trang (trước đây 2 hàng, hàng "Tổng quan/Thẻ"
+   đứng riêng đẩy sát phải bỏ trống cả nửa trái) — giờ gộp còn 1 hàng (xem
+   HTML), nên padding/gap cũng giảm theo cho tương xứng, đỡ chiếm chỗ. */
+.weekly-layout { display: flex; flex-direction: column; gap: .8rem }
+
+.weekly-sidebar {
+  display: flex; flex-direction: column; gap: .6rem;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: .7rem 1rem; box-shadow: var(--shadow);
+}
+
+.weekly-topbar-row { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap }
+.weekly-topbar-row > :last-child { margin-left: auto }
+@media (max-width: 720px) {
+  .weekly-topbar-row > :last-child { margin-left: 0 }
+}
+/* "Tổng quan/Thẻ" đứng ĐẦU hàng chung với Tuần/Tìm kiếm/hành động (trước
+   đây tách hẳn 1 hàng riêng) — thêm viền dọc để vẫn phân biệt rõ đây là
+   nhóm "chế độ xem" khác với nhóm "bộ lọc/hành động" bên cạnh. */
+#viewToggle { padding-right: .9rem; border-right: 1.5px solid var(--border) }
+
+/* "Tuần" và "Tìm kiếm" dùng CHUNG cấu trúc nhãn-trên/ô-dưới nên 2 ô luôn
+   ngang hàng nhau (trước đây ô tìm kiếm không có nhãn phía trên nên bị
+   lệch thấp hơn so với ô chọn tuần). */
+.sidebar-group { display: flex; flex-direction: column; gap: .3rem }
+.sidebar-group label { font-size: .7rem; font-weight: 800; color: var(--muted) }
+.sidebar-group .form-input { width: auto; min-width: 170px }
+/* Ô tìm kiếm rộng hơn hẳn để đọc trọn placeholder, không bị cắt chữ. */
+#weeklyFiltersWrap #teacherSearch { min-width: 280px; flex: none }
+
+/* Checkbox "Chỉ hiện GV chưa có lịch" không có khung nhãn phía trên như 2
+   ô cạnh nó — ghim xuống ngang hàng với Ô NHẬP LIỆU (không phải ngang
+   hàng với nhãn phía trên) để mắt vẫn thấy thẳng hàng với nội dung. */
+.weekly-topbar-row > .chk-missing { align-self: flex-end; margin-bottom: .55rem }
+
+.sidebar-actions { display: flex; flex-direction: row; gap: .6rem; flex-wrap: wrap }
+.sidebar-actions .btn { width: auto; white-space: nowrap }
+
+.weekly-main { min-width: 0 }
+
+/* Modal lưới tuần của 1 giáo viên: bảng 8 cột (Buổi + Loại hình/Địa
+   điểm/Tiết + Thứ2..7) — phỏng THEO ĐÚNG bố cục file Excel gốc (cột
+   "Buổi" tô màu riêng SÁNG=cam/CHIỀU=xanh lá, viền kẻ đủ mọi ô, mỗi cột
+   Thứ rộng bằng nhau) để dễ đối chiếu, không còn kiểu canh lệch/ô to nhỏ
+   khác nhau giữa các hàng. */
+.sched-grid-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border) }
+.sched-grid { width: 100%; border-collapse: collapse; min-width: 900px; table-layout: fixed }
+.sched-grid th, .sched-grid td { border: 1px solid var(--border); padding: .5rem .55rem; font-size: .8rem; vertical-align: middle }
+.sched-grid th { background: var(--card2); font-weight: 800; text-align: center }
+.sched-grid col.sched-col-buoi { width: 44px }
+.sched-grid col.sched-col-label { width: 108px }
+/* Cột nhãn thứ 2 ("Loại hình"/"Địa điểm"/"Tiết N") — CĂN TRÁI (không phải
+   phải như bản trước) để đọc tự nhiên hơn, cùng 1 điểm bắt đầu cho mọi
+   nhãn dù ngắn dài khác nhau, tránh cảm giác "lệch" khi nhãn ngắn/dài xen kẽ. */
+.sched-grid td.sched-row-label {
+  background: var(--card2); font-weight: 800; color: var(--muted);
+  white-space: nowrap; text-align: left; font-size: .74rem;
+}
+/* Cột "Buổi" (SÁNG/CHIỀU, rowspan 7) — tô màu + CHỮ ĐỨNG (viết dọc) như
+   trong file Excel gốc, giúp phân định rõ khối Sáng/Chiều dù bảng dài
+   phải cuộn qua nhiều Thứ. */
+.sched-grid td.sched-buoi-label {
+  text-align: center; font-weight: 800; font-size: .78rem; letter-spacing: .05em;
+  writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg);
+  padding: .8rem .4rem;
+}
+.sched-grid td.sched-buoi-label.morning   { background: var(--orange-lt); color: var(--orange) }
+.sched-grid td.sched-buoi-label.afternoon { background: var(--green-lt);  color: var(--green) }
+.sched-grid tr.sched-session-start td { border-top: 2px solid var(--border) }
+.sched-grid select.sched-type, .sched-grid input.sched-loc {
+  width: 100%; box-sizing: border-box; font-family: inherit; font-size: .78rem;
+  height: 34px; padding: 0 .5rem; border-radius: 6px; border: 1.5px solid var(--border);
+  background: var(--card); color: var(--text);
+}
+.sched-grid select.sched-type:focus, .sched-grid input.sched-loc:focus {
+  outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px var(--purple-lt);
+}
+/* Tiết 1-5: gõ THẲNG mã lớp đang dạy (để trống = không dạy tiết đó) —
+   không còn chỉ tích chọn có/không như bản trước, vì điều phối cần biết
+   NGAY đang dạy lớp nào mà không phải mở riêng tab "TKB lớp". */
+.sched-grid td.sched-period-cell { text-align: center; padding: .3rem !important }
+.sched-grid input.sched-period {
+  width: 100%; box-sizing: border-box; text-align: center;
+  font-family: inherit; font-size: .78rem; font-weight: 700; color: var(--text);
+  height: 32px; padding: 0 .3rem; border-radius: 6px; border: 1.5px solid var(--border);
+  background: var(--card);
+}
+.sched-grid input.sched-period:focus {
+  outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px var(--purple-lt);
+}
+.sched-grid input.sched-period::placeholder { color: var(--border) }
+/* Gợi ý trong hộp Sửa lịch (xem paintSchedHints()): số tiết/ngày dưới nhãn Thứ,
+   ô tiết đã gõ lớp tô nhẹ, buổi có lớp mà chưa chọn Loại hình viền đỏ. */
+.sched-grid th .sched-day-count { display: block; font-size: .68rem; font-weight: 700; color: var(--purple-ink); min-height: 1em }
+.sched-grid input.sched-period.has-value { background: var(--purple-lt); border-color: var(--purple) }
+.sched-grid select.sched-type.is-missing { border-color: var(--red); background: var(--red-lt) }
+/* Chế độ "chỉ xem" (giáo viên) — làm mờ nhẹ + đổi con trỏ để rõ ràng đây
+   là dữ liệu không sửa được, tránh nhầm tưởng ô bị lỗi/không phản hồi. */
+.sched-grid select.sched-type:disabled, .sched-grid input:disabled {
+  background: var(--card2); color: var(--muted); cursor: not-allowed; opacity: .85;
+}
+
+.sched-stats-bar {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: .6rem; margin-top: 1rem;
+}
+.sched-stats-bar .import-stat b { font-size: 1.1rem }
+
+/* Thanh tiến độ "đã nhập lịch / tổng số GV" — tự động tính từ dữ liệu
+   thật (computeWeekStats/hasAnySchedule), không lưu số liệu tĩnh. Vệt
+   tiến độ dùng gradient thương hiệu thay vì 1 màu xanh phẳng. */
+.week-progress-bar {
+  display: flex; align-items: center; gap: .8rem; flex-wrap: wrap;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: .7rem 1rem; margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+}
+.wk-progress-track {
+  flex: 1; min-width: 120px; height: 10px; border-radius: 999px;
+  background: var(--card2); border: 1px solid var(--border); overflow: hidden;
+}
+.wk-progress-fill { height: 100%; background: var(--gradient-hero); border-radius: 999px; transition: width .3s ease }
+.wk-progress-label { font-size: .78rem; font-weight: 700; color: var(--muted); white-space: nowrap }
+.wk-progress-label b { color: var(--text) }
+.wk-progress-warn { color: #a97a00 !important }
+
+/* ══════════════════════════════════════════════
+   "LỊCH CỦA TÔI" — khối riêng cho role giáo viên: lưới thẻ theo ngày
+   (Thứ2→Thứ7), sửa/lưu trực tiếp ngay tại trang, không cần modal — dễ
+   dùng hơn bảng 10 cột vì giáo viên chỉ quản lý đúng 1 "hàng" của mình.
+   ══════════════════════════════════════════════ */
+.my-week-empty {
+  background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  padding: 1.6rem; text-align: center; color: var(--muted); font-size: .85rem; line-height: 1.6;
+  box-shadow: var(--shadow);
+}
+.my-week-body { display: flex; flex-direction: column; gap: 1.2rem }
+.my-week-cards {
+  /* LUÔN đúng 6 cột (Thứ 2 → Thứ 7, cố định — không đổi số ngày) trên 1
+     hàng duy nhất — "auto-fit, minmax(260px,1fr)" trước đây làm Thứ 7 bị
+     đẩy rớt xuống hàng riêng lẻ. "repeat(6,1fr)" (không sàn tối thiểu) lại
+     ra lỗi NGƯỢC: trên màn hình không đủ rộng, 6 cột bị ép quá hẹp khiến
+     ô Tiết (T1-T5, lồng thêm 1 lưới 5 cột NỮA bên trong mỗi thẻ ngày) hẹp
+     tới mức chữ mã lớp bị cắt (vd "5.1" chỉ còn thấy "5."), kể cả trên
+     màn hình lớn nếu cửa sổ trình duyệt chưa đủ rộng.
+     Sửa đúng: đặt SÀN tối thiểu 230px/thẻ (đủ chỗ cho lưới 5 ô Tiết bên
+     trong không bị cắt chữ) + overflow-x auto — đủ rộng thì 6 thẻ vẫn
+     luôn nằm 1 hàng khít đẹp (accepted trên đa số màn hình), chỉ khi cửa
+     sổ hẹp hơn 6×230px mới cuộn ngang thay vì tiếp tục ép hẹp làm mất
+     chữ. */
+  display: grid; grid-template-columns: repeat(6, minmax(230px, 1fr));
+  gap: .7rem;
+  overflow-x: auto; padding-bottom: .3rem;
+}
+.day-card {
+  background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 1rem; display: flex; flex-direction: column; gap: .8rem;
+  box-shadow: var(--shadow); transition: box-shadow .2s ease, transform .2s ease;
+}
+.day-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px) }
+.day-card-title {
+  font-weight: 800; font-size: .82rem; color: var(--purple-ink);
+  text-transform: uppercase; letter-spacing: .03em;
+}
+/* Mỗi buổi (Sáng/Chiều) là 1 khối riêng, TỰ ĐỔI MÀU theo "loại hình phụ
+   trách" đang chọn — cùng bảng màu với dải chấm mini (tc-chip) trong thẻ
+   giáo viên bên bảng admin, để cùng 1 loại hình luôn ra cùng 1 màu ở mọi
+   nơi trong trang. Không chọn gì (trống/nghỉ) thì giữ màu trung tính mặc định. */
+.day-card-session {
+  display: flex; flex-direction: column; gap: .5rem;
+  padding: .7rem; border-radius: 10px;
+  background: var(--card2); border: 1.5px solid var(--border);
+  transition: background .15s ease, border-color .15s ease;
+}
+.day-card-session-label {
+  font-size: .68rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .03em;
+}
+.day-card-session.sess-main    { background: var(--teal-lt);   border-color: rgba(23,179,163,.35) }
+.day-card-session.sess-sub     { background: var(--purple-lt); border-color: rgba(47,64,178,.35) }
+.day-card-session.sess-online  { background: var(--green-lt);  border-color: rgba(33,179,107,.35) }
+.day-card-session.sess-review  { background: var(--blue-lt);   border-color: rgba(46,140,240,.35) }
+.day-card-session.sess-assist  { background: rgba(221,79,166,.14); border-color: rgba(221,79,166,.4) }
+.day-card-session.sess-demo    { background: var(--orange-lt); border-color: rgba(255,138,61,.4) }
+.day-card-session.sess-prep   { background: var(--yellow-lt); border-color: rgba(246,167,35,.4) }
+.day-card-session.sess-onsite, .day-card-session.sess-health { background: var(--red-lt); border-color: rgba(240,72,62,.35) }
+.day-card-session.sess-remote { background: var(--red-lt); border-color: rgba(240,72,62,.35) }
+.day-card-session.sess-leave  { background: var(--card2); border-color: var(--text) }
+
+/* Ô nhập luôn nền TRẮNG/tối (--card, không phải --card2) để nổi rõ trên
+   khối buổi đã được tô màu phía sau, tránh 2 lớp nền trùng màu khó phân biệt. */
+.day-card select.my-week-type, .day-card input.my-week-loc {
+  width: 100%; font-family: inherit; font-size: .78rem;
+  padding: .5rem .6rem; border-radius: 8px; border: 1.5px solid var(--border);
+  background: var(--card); color: var(--text);
+}
+.day-card select.my-week-type:focus, .day-card input.my-week-loc:focus {
+  outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px var(--purple-lt);
+}
+/* Tiết 1-5: gõ THẲNG mã lớp đang dạy (để trống = không dạy tiết đó) —
+   nhãn T1..T5 cố định phía trên từng ô, viền tô đậm khi đã có lớp
+   (.has-value, xem renderMyWeekCards()) để dễ liếc thấy tiết nào đã điền. */
+.periods-caption { font-size: .68rem; color: var(--muted); margin-top: .1rem }
+.day-card-periods { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .3rem }
+.period-cell {
+  display: flex; flex-direction: column; align-items: center; gap: .3rem;
+  padding: .35rem .1rem; border-radius: 8px;
+  background: var(--card); border: 1.5px solid var(--border);
+  min-width: 0; /* item lưới CSS mặc định min-width:auto, không cho input co hẹp hơn nội dung mặc định của trình duyệt → phải ép về 0 mới co đúng theo cột */
+  transition: border-color .15s ease, background .15s ease;
+}
+.period-cell.has-value { border-color: var(--purple); background: var(--purple-lt) }
+.period-num { font-size: .64rem; font-weight: 800; color: var(--muted); white-space: nowrap }
+.period-cell input {
+  width: 100%; min-width: 0; box-sizing: border-box; text-align: center; font-family: inherit;
+  font-size: .78rem; font-weight: 700; color: var(--text);
+  padding: .32rem .1rem; border-radius: 6px; border: 1.5px solid var(--border); background: var(--card);
+}
+.period-cell input:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px var(--purple-lt) }
+.period-cell input::placeholder { color: var(--border) }
+
+/* Thanh thống kê + nút Lưu — đặt trong 1 khối nổi bật (card riêng) ngay
+   dưới lưới thẻ ngày, nút Lưu tách hàng riêng bên dưới thống kê để luôn
+   rõ ràng, không lẫn vào giữa các số liệu. */
+.my-week-footer {
+  display: flex; flex-direction: column; gap: .9rem;
+  background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 1rem 1.1rem; box-shadow: var(--shadow);
+}
+.my-week-footer .sched-stats-bar { margin-top: 0 }
+.my-week-footer-actions { display: flex; justify-content: flex-end; gap: .7rem }
+
+@media (max-width: 720px) {
+  .my-week-footer-actions { flex-direction: column-reverse }
+  .my-week-footer-actions .btn { width: 100% }
+}
+/* Màn hẹp (điện thoại/tablet dọc): ép đủ 6 cột sẽ bóp ô Tiết quá nhỏ để
+   đọc — quay lại auto-fit tự xuống dòng, mỗi thẻ vẫn đủ rộng để đọc rõ mã
+   lớp thay vì cố giữ nguyên 1 hàng. */
+@media (max-width: 900px) {
+  .my-week-cards { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) }
+}
+
+/* Tablet ĐÚNG DẢI 641-900px (vd iPad dọc) — CỐ Ý dùng min-width kèm theo
+   để KHÔNG lấn vào dải điện thoại ≤640px đã có mức bóp riêng, mạnh hơn,
+   ở @media (max-width: 640px) phía trên: nếu chỉ dùng max-width:900px như
+   khối my-week-cards ở trên, block này (đứng SAU trong file) sẽ THẮNG
+   cascade và ghi đè nhầm padding .wrap tưởng "tinh chỉnh cho điện thoại"
+   ngược lại thành mức lỏng hơn dành cho tablet — dùng min-width chặn hẳn
+   khả năng chồng lấn đó, không phụ thuộc thứ tự khai báo trong file.
+   Lề 2rem mặc định + tổng min-width ~982px của ma trận Tổng quan (@media
+   1400px ở trên) vẫn buộc cuộn ngang gần hết bề rộng trên tablet — bóp
+   thêm lần nữa để đọc được 3-4 cột Thứ mà không phải vuốt liên tục. */
+@media (min-width: 641px) and (max-width: 900px) {
+  .wrap { padding: 1rem 1rem 1.6rem }
+  .dash-matrix-name-col, .dash-matrix th:nth-child(1) { min-width: 132px }
+  .dash-matrix-buoi-cell, .dash-matrix th:nth-child(2) { left: 132px; min-width: 48px }
+  .dash-matrix-cell { min-width: 110px }
+  .dash-matrix th, .dash-matrix td { padding: .38rem .35rem }
+  .dash-chip, .dash-chip-off { font-size: .66rem; padding: .3rem .3rem }
+}
+
+/* ══════════════════════════════════════════════
+   TAB "TKB LỚP" — thời khoá biểu dạng LƯỚI TIẾT HỌC (Buổi/Tiết/Thời
+   gian × Thứ2-7), phỏng theo mẫu thời khoá biểu giấy nhà trường (banner
+   "IG VIỆT NAM") — mỗi Thứ 1 màu riêng cho vui mắt/dễ định vị như bản
+   giấy gốc, ô nhập mã lớp tự do cho từng tiết.
+   ══════════════════════════════════════════════ */
+.tt-empty {
+  background: var(--card); border: 1.5px dashed var(--border); border-radius: var(--radius-sm);
+  padding: 2rem; text-align: center; color: var(--muted); font-size: .88rem;
+}
+.tt-poster-head { text-align: center; margin-bottom: 1rem }
+.tt-poster-title { font-size: 1.15rem; font-weight: 800; color: var(--text) }
+.tt-poster-sub { font-size: .82rem; color: var(--muted); font-weight: 700; margin-top: .2rem }
+
+.tt-grid { width: 100%; min-width: 920px; border-collapse: collapse; background: var(--card) }
+.tt-grid th, .tt-grid td { border: 1px solid var(--border); padding: .5rem .55rem; font-size: .82rem; text-align: center; vertical-align: middle }
+.tt-grid thead th { background: var(--card2); font-weight: 800; color: var(--text) }
+/* Mỗi Thứ 1 màu riêng — giống bản giấy gốc, giúp lướt mắt định vị nhanh
+   cột đang cần, đặc biệt hữu ích khi bảng dài phải cuộn ngang. */
+.tt-day-head.tt-day-0 { background: var(--blue-lt);   color: var(--blue) }
+.tt-day-head.tt-day-1 { background: var(--teal-lt);   color: var(--teal) }
+.tt-day-head.tt-day-2 { background: var(--purple-lt); color: var(--purple-ink) }
+.tt-day-head.tt-day-3 { background: var(--orange-lt); color: var(--orange) }
+.tt-day-head.tt-day-4 { background: rgba(221,79,166,.16); color: var(--pink) }
+.tt-day-head.tt-day-5 { background: var(--green-lt);  color: var(--green) }
+
+.tt-buoi-cell {
+  font-weight: 800; font-size: .8rem; line-height: 1.5; white-space: nowrap;
+  width: 64px;
+}
+.tt-sess-morning   { background: var(--yellow-lt); color: #a97a00 }
+.tt-sess-afternoon { background: var(--purple-lt); color: var(--purple-ink) }
+.tt-tiet-cell { font-weight: 800; color: var(--muted); width: 44px }
+
+/* Chú thích huy hiệu cấp học — đặt ngay trên lưới, KHỚP màu với
+   .tt-level-badge bên dưới để đối chiếu nhanh. */
+.tt-legend {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .9rem;
+  margin-bottom: .7rem; font-size: .76rem; color: var(--muted); font-weight: 700;
+}
+.tt-legend-item { display: inline-flex; align-items: center; gap: .35rem }
+.tt-legend-warn { color: #a97a00 }
+.tt-break-row td.tt-break-label {
+  background: var(--card2); color: var(--muted); font-weight: 700; font-size: .76rem;
+  padding: .35rem;
+}
+/* Ranh giới rõ ràng giữa khối SÁNG và khối CHIỀU — trước đây 2 khối nối
+   liền không có gì phân tách, nhìn như 1 dòng trống lạc chỗ ở điểm nối.
+   Vạch màu thương hiệu dày + khoảng trắng 2 bên, KHÔNG dùng border ô bảng
+   thường (dễ bị nhầm là 1 dòng dữ liệu). */
+.tt-session-divider td {
+  border: none !important; padding: 0 !important; height: 14px;
+  background: var(--card) !important;
+}
+.tt-session-divider td::before {
+  content: ''; display: block; height: 4px; margin: 5px 0;
+  background: var(--line, #d9dce6);
+  border-radius: 3px;
+}
+/* Mỗi ô Thứ×Tiết giờ xếp CHỒNG 2 ô nhập (Mã lớp trên, Trường dưới) — 1
+   giáo viên có thể dạy nhiều trường khác nhau, kể cả đổi trường giữa các
+   tiết trong cùng 1 buổi, nên "trường" phải tách theo TỪNG TIẾT thay vì
+   gộp chung như field "địa điểm" cấp buổi ở tab Lịch tuần.
+   QUAN TRỌNG: display:flex phải đặt trên .tt-cell-inner (1 <div> con),
+   TUYỆT ĐỐI không đặt thẳng lên .tt-cell (chính là <td>) — 1 <td> bị đổi
+   display khác "table-cell" sẽ khiến trình duyệt loại nó khỏi thuật toán
+   layout bảng, vỡ toàn bộ độ rộng cột (từng bị 1 cột phình to nuốt hết
+   nội dung các cột Thứ khác). */
+.tt-cell { padding: .3rem !important; min-width: 108px }
+.tt-cell-inner { display: flex; flex-direction: column; gap: .25rem }
+.tt-input {
+  width: 100%; box-sizing: border-box; text-align: center; font-family: inherit;
+  font-size: .82rem; font-weight: 700; color: var(--text);
+  padding: .4rem .3rem; border-radius: 6px; border: 1.5px solid transparent;
+  background: var(--card2);
+}
+.tt-input:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px var(--purple-lt); background: var(--card) }
+.tt-input::placeholder { color: var(--border) }
+/* Giáo viên chỉ XEM TKB của mình (không sửa được) — ô readonly bỏ con trỏ
+   text để không trông như đang chờ gõ, xem applyTeacherReadOnlyUI() trong
+   js/teaching-timetable.js. */
+.tt-input[readonly] { cursor: default }
+/* Ô "Trường" — nhạt/nhỏ hơn hẳn ô "Mã lớp" để mắt vẫn ưu tiên đọc mã lớp
+   trước (thông tin chính), trường là chú thích phụ thêm. */
+.tt-input-truong {
+  font-size: .68rem; font-weight: 600; color: var(--muted); padding: .3rem .3rem;
+  background: transparent; border-style: dashed; border-color: var(--border);
+}
+.tt-input-truong:focus { background: var(--card) }
+/* Trường + huy hiệu cấp học nằm CÙNG 1 hàng, sát nhau — huy hiệu tự nhận
+   diện cấp học ("TiH.../THCS..." — xem inferSchoolLevel()) để đối chiếu
+   nhanh với cột "Thời gian", KHÔNG chiếm thêm hàng riêng làm ô cao hơn. */
+.tt-truong-row { display: flex; align-items: center; gap: .3rem }
+.tt-truong-row .tt-input-truong { flex: 1; min-width: 0 }
+.tt-level-badge-slot:empty { display: none }
+.tt-level-badge {
+  display: inline-flex; align-items: center; flex-shrink: 0;
+  font-size: .6rem; font-weight: 800; letter-spacing: .02em;
+  padding: .15rem .35rem; border-radius: 999px; white-space: nowrap;
+  cursor: default;
+}
+.tt-level-badge.tt-level-tieuHoc { background: #e3faf6; color: #0f857a }
+.tt-level-badge.tt-level-thcs    { background: #e7f2fe; color: #1e64be }
+/* Lệch với khung giờ đang áp dụng cho cả tuần (vd tuần đang để 35’/tiết
+   nhưng ô này là lớp THCS chuẩn 45’) — đổi màu cảnh báo để bắt mắt hơn
+   huy hiệu bình thường, tooltip (title, gắn ở JS) nói rõ giờ thực tế. */
+.tt-level-badge.tt-level-mismatch { background: #fff1cf; color: #a97a00 }
+/* Ô vừa được TỰ ĐỘNG điền Mã lớp/Trường từ tab "Lịch tuần" (xem
+   applyScheduleAutoFill() trong js/teaching-timetable.js) — viền xanh lá
+   nhạt để phân biệt với ô gõ tay/dán thủ công, vẫn sửa được bình thường. */
+.tt-cell-auto { outline: 1.5px dashed var(--green, #2e9e5b); outline-offset: 2px; border-radius: 8px }
+/* Ô Thứ không có đủ tiết (buổi đó ở Thứ này ít tiết hơn Thứ khác trong
+   tuần, vd chỉ 4 tiết Sáng thay vì 5) — khoá hẳn, không có ô nhập, tránh
+   hiểu lầm "còn tiết trống chưa xếp lớp". */
+.tt-cell-disabled { background: repeating-linear-gradient(45deg, var(--card2), var(--card2) 6px, var(--card) 6px, var(--card) 12px) }
+.tt-cell-inner-disabled { display: flex; align-items: center; justify-content: center; color: var(--border); font-weight: 800; min-height: 2.6rem }
+/* Giờ THỰC riêng của 1 Thứ khi khác cột "Thời gian" tham chiếu (vd Thứ 3
+   cấu hình khung THCS 45’ trong khi cột chung đang hiện giờ Tiểu học
+   35’ của Thứ 2) — hiện ngay trong ô, không phụ thuộc cột dùng chung. */
+.tt-cell-own-time {
+  font-size: .64rem; font-weight: 800; color: var(--purple-ink);
+  background: var(--purple-lt); border-radius: 5px; padding: .1rem .3rem;
+  align-self: center;
+}
+
+/* ---- Modal "Giờ tiết" — 2 cột Sáng/Chiều, mỗi tiết 1 hàng giờ vào/ra
+   có thể thêm/bớt (số tiết mỗi trường không nhất thiết giống nhau). ---- */
+/* Tab chọn Thứ đang sửa — MỖI THỨ 1 khung giờ riêng (xem
+   js/teaching-timetable.js openPeriodTimesModal()), chỉ Thứ đang chọn mới
+   hiện/sửa được ở phần thân modal bên dưới. */
+.pt-day-tabs { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1rem }
+.pt-day-tab {
+  border: 1.5px solid var(--border); background: var(--card2); color: var(--muted);
+  font-weight: 800; font-size: .8rem; padding: .45rem .9rem; border-radius: 999px;
+  cursor: pointer; transition: all .15s ease;
+}
+.pt-day-tab:hover { border-color: var(--purple) }
+.pt-day-tab-active { background: var(--purple); border-color: var(--purple); color: #fff }
+.pt-copy-all-btn { margin-top: 1rem; font-size: .78rem }
+
+/* Hàng tham số TỰ SINH giờ tiết (giờ vào/số phút mỗi tiết/chuyển tiết/
+   nghỉ giải lao) — mỗi trường quy định giờ vào và giờ ra chơi khác nhau
+   (7h hoặc 7h30 vào, nghỉ giải lao dài ngắn khác nhau, buổi chiều vào giờ
+   khác nữa) nên các ô này LUÔN sửa tay được, nút preset 35’/45’ bên dưới
+   chỉ gợi ý SỐ PHÚT MỖI TIẾT (đặc trưng thật sự cố định theo cấp học),
+   không còn tự áp nguyên khung giờ cố định như trước (xem
+   generatePeriodTimes() ở js/models/teaching-timetable.model.js). */
+.pt-gen-row { display: flex; gap: .6rem; flex-wrap: wrap }
+.pt-gen-field { display: flex; flex-direction: column; gap: .2rem; flex: 1; min-width: 110px }
+.pt-gen-field span { font-size: .7rem; font-weight: 700; color: var(--muted) }
+.pt-gen-field .form-input { width: 100%; box-sizing: border-box }
+
+/* Mỗi buổi (Sáng/Chiều) có nút preset RIÊNG — CỐ TÌNH không gộp 1 hàng
+   nút chung áp cho cả 2 buổi, vì giáo viên dạy Sáng Tiểu học/Chiều THCS
+   (hoặc ngược lại) rất phổ biến, áp chung sẽ làm sai buổi kia. */
+.pt-preset-row { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .3rem }
+.pt-preset-btn { font-size: .74rem; padding: .35rem .7rem }
+.pt-cols { display: flex; gap: 1rem; flex-wrap: wrap }
+.pt-col { flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: .5rem }
+.pt-col-title { font-weight: 800; font-size: .85rem }
+.pt-row { display: flex; align-items: center; gap: .4rem }
+.pt-row-num { font-size: .74rem; font-weight: 700; color: var(--muted); width: 52px; flex-shrink: 0 }
+.pt-row .form-input { flex: 1; min-width: 0 }
+.pt-remove-btn {
+  background: none; border: none; color: var(--red); font-weight: 800; cursor: pointer;
+  padding: .2rem .4rem; flex-shrink: 0;
+}
+.pt-add-btn { align-self: flex-start; margin-top: .2rem }
+
+/* ---- Nút "In" KHÔNG còn dùng window.print() nữa (đã đổi sang xuất
+   thẳng .pdf bằng jsPDF, xem js/export/teaching-timetable-pdf.js) — lý do:
+   hộp thoại in của Chrome/Edge tự chèn header/footer (ngày giờ/tiêu đề/
+   URL/số trang) mà không cách nào tắt được từ CSS/JS trang web. Vì vậy
+   class .tt-printing + khối "@media print" đi kèm ĐÃ BỊ XOÁ khỏi file
+   này (không còn nơi nào gắn class đó vào <body> nữa) — nếu sau này có ý
+   định quay lại window.print(), nhớ đọc lại comment này trước để hiểu vì
+   sao nó từng bị bỏ. ---- */
+/* ---- Modal "Nhập TKB lớp từ Excel" + mẹo dán bảng trực tiếp — dùng
+   lại đúng .import-hint/.import-summary/.import-stat đã có sẵn (giống
+   modal "Nhập từ Excel" của tab Lịch tuần) để đồng bộ giao diện. ---- */
+#ttImportFileInput { margin-top: .6rem }
+#ttImportFileInput ~ .tt-import-progress { margin-top: .6rem }
+.tt-import-progress {
+  font-size: .8rem; font-weight: 700; color: var(--purple-ink);
+  display: flex; align-items: center; gap: .5rem;
+}
+.tt-import-progress::before {
+  content: ''; width: 14px; height: 14px; border-radius: 50%;
+  border: 2.5px solid var(--purple-lt); border-top-color: var(--purple);
+  animation: ttImportSpin .7s linear infinite; flex-shrink: 0;
+}
+@keyframes ttImportSpin { to { transform: rotate(360deg) } }
+/* ---- Khối kiểm duyệt (giờ tiết/trường lệch so với dữ liệu đã lưu) —
+   LUÔN hiện thẳng (không giấu trong <details>) để thấy ngay trước khi
+   bấm "Nhập dữ liệu", mỗi dòng 1 cảnh báo, màu vàng cảnh báo. ---- */
+.tt-import-checks { display: flex; flex-direction: column; gap: .4rem }
+.tt-import-check-row {
+  display: flex; align-items: flex-start; gap: .5rem;
+  font-size: .8rem; line-height: 1.5; padding: .5rem .7rem;
+  border-radius: 8px; border: 1.5px solid rgba(246,167,35,.35); background: var(--yellow-lt);
+}
+.tt-import-check-row b { color: var(--text) }
+.tt-import-errors-details { font-size: .76rem; color: var(--muted) }
+.tt-import-errors-details summary { cursor: pointer; font-weight: 700 }
+.tt-import-errors-text {
+  width: 100%; min-height: 90px; margin-top: .5rem; font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: .74rem; padding: .6rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border);
+  background: var(--card2); color: var(--text); resize: vertical;
+}
+
+/* ══════════════════════════════════════════════
+   TAB "BÁO CÁO" — biểu đồ (Chart.js) + pivot table tổng hợp nhiều tuần,
+   xem js/teaching-schedule-report.js. Bố cục thẻ biểu đồ theo ĐÚNG quy
+   ước đã dùng ở css/dashboard.css (report-charts-grid/chart-card...) cho
+   trang Báo cáo kết quả, nhưng đổi sang token màu riêng của FILE NÀY
+   (--card/--border/--radius/--shadow, không phải --bg-card/--shadow-card
+   của theme trang kia) để nhất quán với toàn bộ phần còn lại của trang
+   Lịch giảng dạy.
+   ══════════════════════════════════════════════ */
+.report-empty {
+  background: var(--card); border: 1.5px dashed var(--border); border-radius: var(--radius-sm);
+  padding: 2rem; text-align: center; color: var(--muted); font-size: .88rem;
+}
+.report-pivot-head {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem;
+  margin: 1.4rem 0 .8rem;
+}
+.report-pivot-head h3 { font-size: .95rem; font-weight: 800 }
+
+.report-charts-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-bottom: 1.4rem;
+}
+.chart-card {
+  background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 1rem 1.2rem;
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+.chart-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px) }
+.chart-card-wide { grid-column: 1 / -1 }
+.chart-card-title { font-weight: 800; font-size: .85rem; margin-bottom: .8rem }
+.chart-card-body { position: relative; height: 260px }
+.chart-empty {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: .82rem; text-align: center; padding: 1rem 1.4rem;
+}
+@media (max-width: 780px) {
+  .report-charts-grid { grid-template-columns: 1fr }
+}
+
+/* Pivot table — giáo viên × loại hình phụ trách, cột/hàng "Tổng" tô đậm
+   để tách khỏi số liệu chi tiết, khớp cảm giác 1 bảng pivot Excel quen
+   thuộc với người dùng làm báo cáo. */
+.report-pivot { width: 100%; min-width: 640px; border-collapse: collapse; background: var(--card) }
+.report-pivot th, .report-pivot td {
+  padding: .6rem .75rem; border-bottom: 1px solid var(--border); text-align: center; font-size: .82rem;
+}
+.report-pivot thead th {
+  background: var(--card2); font-weight: 800; font-size: .7rem; letter-spacing: .03em;
+  text-transform: uppercase; color: var(--muted); white-space: nowrap;
+  position: sticky; top: 0;
+}
+.report-pivot thead th:first-child, .report-pivot td.report-pivot-name { text-align: left }
+.report-pivot td.report-pivot-name { font-weight: 700; white-space: nowrap }
+.report-pivot td.report-pivot-total { font-weight: 800; color: var(--purple-ink); background: var(--purple-lt) }
+.report-pivot tr.report-pivot-footer { font-weight: 800; background: var(--card2) }
+.report-pivot tr.report-pivot-footer td.report-pivot-total { background: var(--purple) ; color: #fff }
+.report-pivot tbody tr:hover { background: var(--purple-lt) }
+
+/* Tab "Hỗ trợ xăng xe" — ô km nhập tay trong bảng khoảng cách + tô màu
+   ô tiền hỗ trợ theo trạng thái (0đ/có hỗ trợ/thiếu dữ liệu km) để liếc
+   nhanh biết ngay dòng nào cần bổ sung khoảng cách. */
+.travel-km-input {
+  width: 90px; box-sizing: border-box; text-align: center; font-family: inherit;
+  font-size: .82rem; font-weight: 700; color: var(--text);
+  padding: .35rem .3rem; border-radius: 6px; border: 1.5px solid var(--border); background: var(--card2);
+}
+.travel-km-input:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px var(--purple-lt); background: var(--card) }
+.travel-km-input[readonly] { background: var(--card2); cursor: default; opacity: .7 }
+.report-pivot td.travel-cell-zero { color: var(--border) }
+.report-pivot td.travel-cell-paid { background: var(--green-lt); color: var(--green); font-weight: 800 }
+.report-pivot td.travel-cell-warn { background: var(--yellow-lt); color: #a97a00; font-weight: 800; cursor: help }
+
+/* ============================================================
+   ĐIỆN THOẠI THẬT (≤480px) — ma trận "Tổng quan" và lưới "TKB lớp" vẫn
+   dùng min-width dành cho tablet (@media 641-900px ở trên) vì trước đây
+   KHÔNG có mốc nào hẹp hơn 640px, nên trên điện thoại thật (~360-412px)
+   bảng phải cuộn ngang gần hết chiều dài ngay lập tức — bóp thêm 1 nấc
+   cuối riêng cho điện thoại (min-width vẫn > viewport nên vẫn cuộn được,
+   nhưng thấy nhiều cột hơn trong 1 lần nhìn, đỡ cảm giác "vỡ" khi vừa mở
+   trang). */
+@media (max-width: 480px) {
+  .dash-matrix-name-col, .dash-matrix th:nth-child(1) { min-width: 108px }
+  .dash-matrix-buoi-cell, .dash-matrix th:nth-child(2) { left: 108px; min-width: 40px }
+  .dash-matrix-cell { min-width: 92px }
+  .dash-matrix th, .dash-matrix td { padding: .32rem .28rem }
+  .dash-chip, .dash-chip-off { font-size: .6rem; padding: .26rem .26rem }
+  .dash-matrix-avatar { width: 30px; height: 30px; font-size: .7rem }
+
+  .tt-grid { min-width: 620px }
+  .tt-cell { min-width: 82px !important }
+  .tt-grid th, .tt-grid td { padding: .35rem .3rem; font-size: .74rem }
+  .tt-input { font-size: .74rem; padding: .32rem .25rem }
+  .tt-input-truong { font-size: .62rem }
+
+  table { min-width: 460px }
+  .report-pivot { min-width: 460px }
+
+  /* .weekly-cards dùng sàn 320px/thẻ (xem khai báo gốc, tab "Lịch
+     tuần") — không có mốc hẹp nào override trước đây, tràn ngang trên
+     điện thoại thật. */
+  .weekly-cards { grid-template-columns: 1fr }
+}
+
+/* Chuyển tuần nhanh (10/11/2026): ‹ tuần › + "Tuần này" — tuần đã xem rồi mở lại 0 lượt đọc (bản đệm). */
+.week-nav { display: flex; align-items: center; gap: .3rem }
+.week-nav .form-input { min-width: 150px }
+.week-nav-btn, .week-nav-today {
+  height: 2.35rem; border: 1px solid var(--border); background: var(--card); color: var(--text);
+  border-radius: 8px; cursor: pointer; font: inherit; font-size: .8rem; font-weight: 700;
+}
+.week-nav-btn { width: 2.1rem; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--muted) }
+.week-nav-today { padding: 0 .7rem; white-space: nowrap }
+.week-nav-btn:hover:not(:disabled), .week-nav-today:hover:not(:disabled) { border-color: var(--purple); color: var(--purple-ink) }
+.week-nav-btn:disabled, .week-nav-today:disabled { opacity: .4; cursor: default }
+.search-count { font-size: .7rem; color: var(--muted); font-weight: 600; min-height: 1em }
+
+/* ---- Tab "Nghỉ phép" (js/teaching-schedule-leave.js) ---- */
+.lv-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 1rem; align-items: start }
+.lv-side { display: grid; gap: 1rem }
+.lv-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; box-shadow: var(--shadow) }
+.lv-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .6rem }
+.lv-head h3 { margin: 0; font-size: 1.02rem; display: flex; gap: .45rem; align-items: center }
+.lv-head .form-input { width: auto }
+.lv-tag { font-size: .72rem; font-weight: 800; color: var(--purple-ink); background: var(--purple-lt); padding: .15rem .6rem; border-radius: 999px }
+.lv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem .8rem }
+.lv-grid label { display: flex; flex-direction: column; gap: .25rem; font-size: .74rem; font-weight: 800; color: var(--muted) }
+.lv-grid .span2 { grid-column: span 2 }
+.lv-grid label.lv-check { flex-direction: row; align-items: center; gap: .45rem; padding-top: 1.2rem }
+.lv-sub { font-size: .74rem; font-weight: 800; color: var(--muted); margin: .9rem 0 .4rem }
+.lv-trow { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 5.2rem auto minmax(0, 1fr) 5.2rem 4.8rem; gap: .4rem; align-items: center;
+  padding: .3rem .45rem; border-radius: var(--radius-sm); margin-bottom: .2rem }
+.lv-trow:not(.on) .form-input { opacity: .35 }
+.lv-trow.on { background: var(--purple-lt) }
+.lv-tname { display: flex; align-items: center; gap: .45rem; font-weight: 700; cursor: pointer }
+.lv-arrow { color: var(--muted) }
+.lv-tot { font-weight: 800; font-size: .82rem; text-align: right }
+.lv-tot.bad, .lv-bad { color: var(--red) }
+.lv-summary { margin: .9rem 0 .2rem }
+.lv-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem }
+.lv-stats > div { background: var(--card2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .5rem .7rem }
+.lv-stats span { display: block; font-size: .7rem; font-weight: 800; color: var(--muted) }
+.lv-stats b { font-size: 1.05rem }
+.lv-affect { margin-top: .6rem; background: var(--yellow-lt); border: 1px solid var(--yellow); border-radius: var(--radius-sm); padding: .55rem .75rem; font-size: .84rem }
+.lv-affect ul { margin: .3rem 0 0; padding-left: 1.1rem }
+.lv-muted { color: var(--muted); font-size: .8rem; margin: .4rem 0 }
+.lv-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem }
+.lv-sign { display: block; width: 100%; max-width: 360px; height: 120px; border: 1px dashed var(--border); border-radius: var(--radius-sm); background: #fff; touch-action: none; cursor: crosshair; margin-bottom: .4rem }
+.lv-statrow { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .5rem }
+.lv-chip { font-size: .74rem; background: var(--card2); border: 1px solid var(--border); border-radius: 999px; padding: .15rem .6rem }
+.lv-chip.strong { background: var(--green-lt); border-color: var(--green) }
+.lv-history { list-style: none; margin: 0; padding: 0; max-height: 360px; overflow: auto }
+.lv-history li { display: grid; grid-template-columns: 1fr auto; gap: .3rem .5rem; padding: .55rem 0; border-bottom: 1px solid var(--border); font-size: .84rem }
+.lv-history li .lv-muted { margin: .1rem 0 0 }
+.lv-history .lv-st { width: auto; font-size: .78rem; padding: .2rem .4rem }
+.lv-acts { grid-column: span 2; display: flex; gap: .25rem }
+.lv-acts .btn { padding: .3rem .55rem }
+.lv-preview { width: 100%; height: 80vh; border: 0; border-radius: var(--radius-sm) }
+#lvPreviewWrap { margin-top: 1rem }
+@media (max-width: 1100px) { .lv-layout { grid-template-columns: 1fr } }
+@media (max-width: 700px) {
+  .lv-trow { grid-template-columns: 1fr 1fr 5rem; }
+  .lv-trow .lv-tname, .lv-trow .lv-tot { grid-column: span 3 } .lv-arrow { display: none }
+  .lv-grid, .lv-stats { grid-template-columns: 1fr } .lv-grid .span2 { grid-column: auto }
+}

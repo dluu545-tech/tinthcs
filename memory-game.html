@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trí Nhớ Thiết Bị & Phần Mềm — Mini Game</title>
+  <link rel="stylesheet" href="lib/fonts/fonts.css">
+  <link rel="stylesheet" href="css/memory-game.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="lib/fontawesome/css/fa.min.css">
+</head>
+
+<body class="mg-body game-dark-bg" data-backdrop="classroom">
+<link rel="stylesheet" href="css/theme-toggle-quick.css">
+<link rel="stylesheet" href="css/game-backdrop.css">
+<button type="button" class="theme-toggle-quick" id="themeToggleQuick" title="Chuyển đổi sáng/tối"></button>
+<script src="js/theme-toggle-quick.js"></script>
+
+  <!-- Trí nhớ thiết bị: chọn chủ đề (ảnh trong img/memory-game/), lật 2 thẻ tìm cặp. Chủ đề khai báo trong js/memory-game.js (CATEGORIES). -->
+
+  <div class="mg-wrap">
+    <div class="mg-header">
+      <div class="mg-title"><i class="fa-solid fa-brain" aria-hidden="true"></i> Trí Nhớ Thiết Bị &amp; Phần Mềm</div>
+      <div class="mg-subtitle" id="mgSubtitle">Chọn 1 chủ đề để bắt đầu lật thẻ tìm cặp</div>
+    </div>
+
+    <!-- Màn hình chọn chủ đề -->
+    <div class="mg-picker" id="mgPicker"></div>
+
+    <!-- Màn hình chơi -->
+    <div class="mg-play" id="mgPlay" style="display:none;">
+      <div class="mg-hud">
+        <div class="mg-stat">
+          <div class="mg-stat-label">Lượt lật</div>
+          <div class="mg-stat-value" id="mgMoves">0</div>
+        </div>
+        <div class="mg-stat">
+          <div class="mg-stat-label">Cặp đúng</div>
+          <div class="mg-stat-value" id="mgMatches">0 / 10</div>
+        </div>
+        <div class="mg-stat">
+          <div class="mg-stat-label">Thời gian</div>
+          <div class="mg-stat-value" id="mgTimer">00:00</div>
+        </div>
+      </div>
+
+      <div class="mg-board-outer">
+        <div class="mg-board" id="mgBoard"></div>
+        <div class="mg-toast" id="mgToast"></div>
+
+        <!-- Win overlay -->
+        <div class="mg-overlay" id="mgOverlay">
+          <div class="mg-overlay-card">
+            <div class="mg-overlay-icon" id="mgOverlayIcon">🏆</div>
+            <div class="mg-overlay-title" id="mgOverlayTitle">Hoàn thành!</div>
+            <div class="mg-overlay-sub" id="mgOverlaySub"></div>
+            <button type="button" class="mg-btn mg-btn-primary" id="mgOverlayRestartBtn"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Chơi lại</button>
+            <button type="button" class="mg-btn" id="mgOverlayPickerBtn"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> Đổi chủ đề</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mg-footer">
+        <button type="button" class="mg-btn" id="mgRestartBtn"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Chơi lại</button>
+        <button type="button" class="mg-btn" id="mgPickerBtn"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> Đổi chủ đề</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/game-sfx.js"></script>
+  <script src="js/game-fx.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/minigame-arena-bridge.js"></script>
+  <script src="js/memory-game.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/name-picker/np-art.js"></script>
+<script src="js/game-backdrop.js"></script>
+</body>
+
+</html>
